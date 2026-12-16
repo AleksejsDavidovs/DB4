@@ -14,12 +14,12 @@ Plan hash value: 3491175759
 |   1 |  SORT ORDER BY		|		   |	57G|	19G  (2)|
 |   2 |   HASH GROUP BY 	|		   |	57G|	19G  (2)|
 |   3 |    NESTED LOOPS 	|		   |	57G|	19G  (2)|
-|   4 |     MERGE JOIN CARTESIAN|		   |   709M|	63M  (1)|
+|   4 |     MERGE JOIN CARTESIAN|		   |   705M|	63M  (1)|
 |   5 |      NESTED LOOPS	|		   |  2450K|   820K  (1)|
 |   6 |       TABLE ACCESS FULL | REZERVACIJAS_XML | 30000 |   308   (1)|
 |*  7 |       XPATH EVALUATION	|		   |	   |		|
-|   8 |      BUFFER SORT	|		   |   290 |	63M  (1)|
-|   9 |       TABLE ACCESS FULL | VIESNICAS_XML    |   290 |	26   (0)|
+|   8 |      BUFFER SORT	|		   |   288 |	63M  (1)|
+|   9 |       TABLE ACCESS FULL | VIESNICAS_XML    |   288 |	26   (0)|
 |* 10 |     XPATH EVALUATION	|		   |	   |		|
 -------------------------------------------------------------------------
 

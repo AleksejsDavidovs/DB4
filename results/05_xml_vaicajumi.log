@@ -26,7 +26,7 @@ RINDU_SKAITS
 ------------
           10
 
-Elapsed: 00:00:32.47
+Elapsed: 00:00:28.71
 
 PILSETA      REZERVACIJU_SKAITS   KOPSUMMA VID_NAKTIS
 ------------ ------------------ ---------- ----------
@@ -41,7 +41,7 @@ Liepāja                    1788 1598633.46       5.45
 
 8 rows selected.
 
-Elapsed: 00:00:32.92
+Elapsed: 00:00:28.16
 ===== Q1 (XMLQuery): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
 
 RINDU_SKAITS
@@ -52,14 +52,14 @@ Elapsed: 00:00:00.03
 
 KOPSAVILKUMS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-<kopsavilkums id="V0011" pilseta="Tallina"><nosaukums>Saules Osta</nosaukums><numuru_skaits>15</numuru_skaits><min_cena>42.44</min_cena><max_cena>271.82</max_cena></kopsavilkums>
-<kopsavilkums id="V0012" pilseta="Rīga"><nosaukums>Meža Parks</nosaukums><numuru_skaits>21</numuru_skaits><min_cena>46.6</min_cena><max_cena>319.39</max_cena></kopsavilkums>
-<kopsavilkums id="V0013" pilseta="Kauņa"><nosaukums>Vidzemes Osta</nosaukums><numuru_skaits>39</numuru_skaits><min_cena>34.99</min_cena><max_cena>272.38</max_cena></kopsavilkums>
-<kopsavilkums id="V0014" pilseta="Tallina"><nosaukums>Saules Zvaigzne</nosaukums><numuru_skaits>13</numuru_skaits><min_cena>45.45</min_cena><max_cena>292.56</max_cena></kopsavilkums>
 <kopsavilkums id="V0015" pilseta="Ventspils"><nosaukums>Jūras Rezidence</nosaukums><numuru_skaits>11</numuru_skaits><min_cena>33.29</min_cena><max_cena>235.52</max_cena></kopsavilkums>
 <kopsavilkums id="V0016" pilseta="Sigulda"><nosaukums>Dzintara Pils</nosaukums><numuru_skaits>34</numuru_skaits><min_cena>29.95</min_cena><max_cena>229.48</max_cena></kopsavilkums>
 <kopsavilkums id="V0017" pilseta="Viļņa"><nosaukums>Rīgas Nams</nosaukums><numuru_skaits>20</numuru_skaits><min_cena>43.85</min_cena><max_cena>338.09</max_cena></kopsavilkums>
 <kopsavilkums id="V0018" pilseta="Kauņa"><nosaukums>Meža Rezidence</nosaukums><numuru_skaits>21</numuru_skaits><min_cena>43.4</min_cena><max_cena>329.73</max_cena></kopsavilkums>
+<kopsavilkums id="V0001" pilseta="Rīga"><nosaukums>Rīgas Pērle</nosaukums><numuru_skaits>3</numuru_skaits><min_cena>75</min_cena><max_cena>240</max_cena></kopsavilkums>
+<kopsavilkums id="V0002" pilseta="Jūrmala"><nosaukums>Zelta Nams</nosaukums><numuru_skaits>26</numuru_skaits><min_cena>38.68</min_cena><max_cena>308.68</max_cena></kopsavilkums>
+<kopsavilkums id="V0003" pilseta="Viļņa"><nosaukums>Vidzemes Rezidence</nosaukums><numuru_skaits>40</numuru_skaits><min_cena>35.14</min_cena><max_cena>265.93</max_cena></kopsavilkums>
+<kopsavilkums id="V0004" pilseta="Viļņa"><nosaukums>Dzintara Nams</nosaukums><numuru_skaits>29</numuru_skaits><min_cena>39.73</min_cena><max_cena>297.22</max_cena></kopsavilkums>
 
 8 rows selected.
 
@@ -70,26 +70,10 @@ RINDU_SKAITS
 ------------
         3841
 
-Elapsed: 00:00:00.23
+Elapsed: 00:00:00.21
 
 REZULTATS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-<spa_rezervacija id="R0000085" viesnica="V0173">
-  <uzvards>Jansons</uzvards>
-  <valsts>Norvēģija</valsts>
-  <pakalpojums kods="SPA" daudzums="8">45.00</pakalpojums>
-  <summa valuta="EUR">918.28</summa>
-</spa_rezervacija>
-
-
-<spa_rezervacija id="R0000098" viesnica="V0158">
-  <uzvards>Bērziņš</uzvards>
-  <valsts>Norvēģija</valsts>
-  <pakalpojums kods="SPA" daudzums="15">45.00</pakalpojums>
-  <summa valuta="EUR">1783.00</summa>
-</spa_rezervacija>
-
-
 <spa_rezervacija id="R0000112" viesnica="V0122">
   <uzvards>Johansson</uzvards>
   <valsts>Somija</valsts>
@@ -138,6 +122,22 @@ REZULTATS
 </spa_rezervacija>
 
 
+<spa_rezervacija id="R0000053" viesnica="V0234">
+  <uzvards>Kļaviņš</uzvards>
+  <valsts>Francija</valsts>
+  <pakalpojums kods="SPA" daudzums="1">45.00</pakalpojums>
+  <summa valuta="EUR">362.60</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000054" viesnica="V0110">
+  <uzvards>Zariņa</uzvards>
+  <valsts>Zviedrija</valsts>
+  <pakalpojums kods="SPA" daudzums="4">45.00</pakalpojums>
+  <summa valuta="EUR">1005.42</summa>
+</spa_rezervacija>
+
+
 
 8 rows selected.
 
@@ -148,7 +148,7 @@ RINDU_SKAITS
 ------------
           63
 
-Elapsed: 00:00:00.01
+Elapsed: 00:00:00.00
 
 ID       NOSAUKUMS              PILSETA      EPASTS
 -------- ---------------------- ------------ ----------------------------
@@ -170,7 +170,7 @@ RINDU_SKAITS
 ------------
           10
 
-Elapsed: 00:00:00.15
+Elapsed: 00:00:00.13
 
 VALSTS               SKAITS   KOPSUMMA VID_NAKTIS
 ---------------- ---------- ---------- ----------
@@ -185,4 +185,4 @@ Lielbritānija          1722 1464730.93       5.55
 
 8 rows selected.
 
-Elapsed: 00:00:00.15
+Elapsed: 00:00:00.13

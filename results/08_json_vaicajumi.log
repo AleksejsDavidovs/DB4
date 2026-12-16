@@ -26,7 +26,7 @@ RINDU_SKAITS
 ------------
           10
 
-Elapsed: 00:00:05.20
+Elapsed: 00:00:04.52
 
 PILSETA      REZERVACIJU_SKAITS   KOPSUMMA VID_NAKTIS
 ------------ ------------------ ---------- ----------
@@ -41,14 +41,14 @@ Liepāja                    1788 1598633.46       5.45
 
 8 rows selected.
 
-Elapsed: 00:00:05.36
+Elapsed: 00:00:04.64
 ===== Q1 (JSON_OBJECT + JSON_TABLE): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
 
 RINDU_SKAITS
 ------------
          300
 
-Elapsed: 00:00:00.01
+Elapsed: 00:00:00.02
 
 KOPSAVILKUMS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -70,22 +70,22 @@ RINDU_SKAITS
 ------------
         3841
 
-Elapsed: 00:00:00.06
+Elapsed: 00:00:00.05
 
 REZULTATS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-{"id":"R0000049","viesnica":"V0257","uzvards":"Johansson","valsts":"Lietuva","spa":{"kods":"SPA","daudzums":9,"cena":45},"summa":925.84}
-{"id":"R0000053","viesnica":"V0234","uzvards":"Kļaviņš","valsts":"Francija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":362.6}
-{"id":"R0000054","viesnica":"V0110","uzvards":"Zariņa","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1005.42}
 {"id":"R0000068","viesnica":"V0047","uzvards":"Johansson","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":335.4}
 {"id":"R0000071","viesnica":"V0172","uzvards":"Jansons","valsts":"Francija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1653.3}
 {"id":"R0000011","viesnica":"V0037","uzvards":"Krūmiņš","valsts":"Lielbritānija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":528.04}
 {"id":"R0000019","viesnica":"V0008","uzvards":"Vītola","valsts":"Francija","spa":{"kods":"SPA","daudzums":3,"cena":45},"summa":2718.3}
-{"id":"R0000137","viesnica":"V0021","uzvards":"Bērziņš","valsts":"Vācija","spa":{"kods":"SPA","daudzums":2,"cena":45},"summa":466.47}
+{"id":"R0000049","viesnica":"V0257","uzvards":"Johansson","valsts":"Lietuva","spa":{"kods":"SPA","daudzums":9,"cena":45},"summa":925.84}
+{"id":"R0000053","viesnica":"V0234","uzvards":"Kļaviņš","valsts":"Francija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":362.6}
+{"id":"R0000054","viesnica":"V0110","uzvards":"Zariņa","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1005.42}
+{"id":"R0000098","viesnica":"V0158","uzvards":"Bērziņš","valsts":"Norvēģija","spa":{"kods":"SPA","daudzums":15,"cena":45},"summa":1783}
 
 8 rows selected.
 
-Elapsed: 00:00:00.00
+Elapsed: 00:00:00.01
 ===== C1 (JSON_VALUE): Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana =====
 
 RINDU_SKAITS
@@ -114,7 +114,7 @@ RINDU_SKAITS
 ------------
           10
 
-Elapsed: 00:00:00.03
+Elapsed: 00:00:00.05
 
 VALSTS               SKAITS   KOPSUMMA VID_NAKTIS
 ---------------- ---------- ---------- ----------
@@ -129,4 +129,4 @@ Lielbritānija          1722 1464730.93       5.55
 
 8 rows selected.
 
-Elapsed: 00:00:00.03
+Elapsed: 00:00:00.05

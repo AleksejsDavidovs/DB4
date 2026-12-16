@@ -1,117 +1,117 @@
 
 Table truncated.
 
-T1 XML	   nr=0 rindas=1181 laiks_ms=37.2 cpu_ms=30 lr=1371
-T1 JSON    nr=0 rindas=1181 laiks_ms=12.3 cpu_ms=10 lr=166
-T1 XML	   nr=1 rindas=1181 laiks_ms=16.5 cpu_ms=20 lr=99
-T1 JSON    nr=1 rindas=1181 laiks_ms=10.8 cpu_ms=10 lr=166
-T1 JSON    nr=2 rindas=1181 laiks_ms=8.8 cpu_ms=10 lr=158
-T1 XML	   nr=2 rindas=1181 laiks_ms=16.9 cpu_ms=20 lr=99
-T1 XML	   nr=3 rindas=1181 laiks_ms=16.3 cpu_ms=10 lr=99
-T1 JSON    nr=3 rindas=1181 laiks_ms=9 cpu_ms=10 lr=158
-T1 JSON    nr=4 rindas=1181 laiks_ms=8.8 cpu_ms=10 lr=158
-T1 XML	   nr=4 rindas=1181 laiks_ms=16.5 cpu_ms=10 lr=99
-T1 XML	   nr=5 rindas=1181 laiks_ms=16.4 cpu_ms=10 lr=99
-T1 JSON    nr=5 rindas=1181 laiks_ms=9.9 cpu_ms=10 lr=158
-T1 JSON    nr=6 rindas=1181 laiks_ms=9 cpu_ms=0 lr=158
-T1 XML	   nr=6 rindas=1181 laiks_ms=16.9 cpu_ms=10 lr=99
-T1 XML	   nr=7 rindas=1181 laiks_ms=16.4 cpu_ms=10 lr=99
-T1 JSON    nr=7 rindas=1181 laiks_ms=8.9 cpu_ms=10 lr=158
+T1 XML	   nr=0 rindas=1181 laiks_ms=50.1 cpu_ms=50 lr=1348
+T1 JSON    nr=0 rindas=1181 laiks_ms=19.6 cpu_ms=20 lr=150
+T1 XML	   nr=1 rindas=1181 laiks_ms=26 cpu_ms=30 lr=99
+T1 JSON    nr=1 rindas=1181 laiks_ms=15.6 cpu_ms=20 lr=150
+T1 JSON    nr=2 rindas=1181 laiks_ms=15.9 cpu_ms=20 lr=142
+T1 XML	   nr=2 rindas=1181 laiks_ms=30.5 cpu_ms=30 lr=99
+T1 XML	   nr=3 rindas=1181 laiks_ms=24.4 cpu_ms=30 lr=99
+T1 JSON    nr=3 rindas=1181 laiks_ms=16.9 cpu_ms=20 lr=142
+T1 JSON    nr=4 rindas=1181 laiks_ms=15.5 cpu_ms=20 lr=142
+T1 XML	   nr=4 rindas=1181 laiks_ms=24.5 cpu_ms=30 lr=99
+T1 XML	   nr=5 rindas=1181 laiks_ms=24.6 cpu_ms=20 lr=99
+T1 JSON    nr=5 rindas=1181 laiks_ms=12.6 cpu_ms=20 lr=142
+T1 JSON    nr=6 rindas=1181 laiks_ms=13.3 cpu_ms=10 lr=142
+T1 XML	   nr=6 rindas=1181 laiks_ms=24.3 cpu_ms=20 lr=99
+T1 XML	   nr=7 rindas=1181 laiks_ms=24 cpu_ms=30 lr=99
+T1 JSON    nr=7 rindas=1181 laiks_ms=12.9 cpu_ms=10 lr=142
 
 PL/SQL procedure successfully completed.
 
-T2 XML	   nr=0 rindas=10 laiks_ms=32448.9 cpu_ms=32430 lr=1614
-T2 JSON    nr=0 rindas=10 laiks_ms=5359.4 cpu_ms=5360 lr=2311
-T2 XML	   nr=1 rindas=10 laiks_ms=32653.8 cpu_ms=32650 lr=1229
-T2 JSON    nr=1 rindas=10 laiks_ms=5114.6 cpu_ms=5120 lr=2311
-T2 JSON    nr=2 rindas=10 laiks_ms=5127.8 cpu_ms=5120 lr=2297
-T2 XML	   nr=2 rindas=10 laiks_ms=32505.1 cpu_ms=32490 lr=1229
-T2 XML	   nr=3 rindas=10 laiks_ms=32590.1 cpu_ms=32580 lr=1229
-T2 JSON    nr=3 rindas=10 laiks_ms=5145.3 cpu_ms=5150 lr=2297
-T2 JSON    nr=4 rindas=10 laiks_ms=5070.3 cpu_ms=5070 lr=2297
-T2 XML	   nr=4 rindas=10 laiks_ms=34371.3 cpu_ms=34230 lr=1229
-T2 XML	   nr=5 rindas=10 laiks_ms=33284.8 cpu_ms=33270 lr=1229
-T2 JSON    nr=5 rindas=10 laiks_ms=5084.6 cpu_ms=5090 lr=2297
-T2 JSON    nr=6 rindas=10 laiks_ms=5121.8 cpu_ms=5120 lr=2297
-T2 XML	   nr=6 rindas=10 laiks_ms=32386.5 cpu_ms=32380 lr=1229
-T2 XML	   nr=7 rindas=10 laiks_ms=32152.9 cpu_ms=32150 lr=1229
-T2 JSON    nr=7 rindas=10 laiks_ms=5093.2 cpu_ms=5100 lr=2297
+T2 XML	   nr=0 rindas=10 laiks_ms=27873.8 cpu_ms=27860 lr=1601
+T2 JSON    nr=0 rindas=10 laiks_ms=4491.1 cpu_ms=4490 lr=2333
+T2 XML	   nr=1 rindas=10 laiks_ms=27950.6 cpu_ms=27940 lr=1229
+T2 JSON    nr=1 rindas=10 laiks_ms=4519.2 cpu_ms=4520 lr=2295
+T2 JSON    nr=2 rindas=10 laiks_ms=4553.4 cpu_ms=4550 lr=2281
+T2 XML	   nr=2 rindas=10 laiks_ms=28149.9 cpu_ms=28130 lr=1229
+T2 XML	   nr=3 rindas=10 laiks_ms=27996.8 cpu_ms=27990 lr=1229
+T2 JSON    nr=3 rindas=10 laiks_ms=4479.5 cpu_ms=4480 lr=2281
+T2 JSON    nr=4 rindas=10 laiks_ms=4496.6 cpu_ms=4490 lr=2281
+T2 XML	   nr=4 rindas=10 laiks_ms=27920.8 cpu_ms=27910 lr=1229
+T2 XML	   nr=5 rindas=10 laiks_ms=29177.6 cpu_ms=29170 lr=1229
+T2 JSON    nr=5 rindas=10 laiks_ms=5031.2 cpu_ms=5020 lr=2281
+T2 JSON    nr=6 rindas=10 laiks_ms=4475.5 cpu_ms=4470 lr=2281
+T2 XML	   nr=6 rindas=10 laiks_ms=27940.3 cpu_ms=27920 lr=1229
+T2 XML	   nr=7 rindas=10 laiks_ms=28136.9 cpu_ms=28120 lr=1229
+T2 JSON    nr=7 rindas=10 laiks_ms=4504.1 cpu_ms=4510 lr=2281
 
 PL/SQL procedure successfully completed.
 
-Q1 XML	   nr=0 rindas=300 laiks_ms=69.5 cpu_ms=70 lr=1595
-Q1 JSON    nr=0 rindas=300 laiks_ms=8.8 cpu_ms=10 lr=180
-Q1 XML	   nr=1 rindas=300 laiks_ms=38.2 cpu_ms=40 lr=304
-Q1 JSON    nr=1 rindas=300 laiks_ms=6.8 cpu_ms=10 lr=158
-Q1 JSON    nr=2 rindas=300 laiks_ms=6.4 cpu_ms=10 lr=158
-Q1 XML	   nr=2 rindas=300 laiks_ms=38 cpu_ms=40 lr=304
-Q1 XML	   nr=3 rindas=300 laiks_ms=37.4 cpu_ms=40 lr=304
-Q1 JSON    nr=3 rindas=300 laiks_ms=7.1 cpu_ms=10 lr=158
-Q1 JSON    nr=4 rindas=300 laiks_ms=5.8 cpu_ms=0 lr=158
-Q1 XML	   nr=4 rindas=300 laiks_ms=37.4 cpu_ms=40 lr=304
-Q1 XML	   nr=5 rindas=300 laiks_ms=37.8 cpu_ms=40 lr=304
-Q1 JSON    nr=5 rindas=300 laiks_ms=6.1 cpu_ms=10 lr=158
-Q1 JSON    nr=6 rindas=300 laiks_ms=5.9 cpu_ms=10 lr=158
-Q1 XML	   nr=6 rindas=300 laiks_ms=37.2 cpu_ms=40 lr=304
-Q1 XML	   nr=7 rindas=300 laiks_ms=36.8 cpu_ms=30 lr=304
-Q1 JSON    nr=7 rindas=300 laiks_ms=6.1 cpu_ms=0 lr=158
+Q1 XML	   nr=0 rindas=300 laiks_ms=65.6 cpu_ms=70 lr=1595
+Q1 JSON    nr=0 rindas=300 laiks_ms=8.8 cpu_ms=10 lr=164
+Q1 XML	   nr=1 rindas=300 laiks_ms=32.2 cpu_ms=30 lr=304
+Q1 JSON    nr=1 rindas=300 laiks_ms=6.3 cpu_ms=10 lr=142
+Q1 JSON    nr=2 rindas=300 laiks_ms=5.7 cpu_ms=10 lr=142
+Q1 XML	   nr=2 rindas=300 laiks_ms=32.4 cpu_ms=30 lr=304
+Q1 XML	   nr=3 rindas=300 laiks_ms=31.7 cpu_ms=30 lr=304
+Q1 JSON    nr=3 rindas=300 laiks_ms=5.8 cpu_ms=10 lr=142
+Q1 JSON    nr=4 rindas=300 laiks_ms=5.6 cpu_ms=10 lr=142
+Q1 XML	   nr=4 rindas=300 laiks_ms=31.4 cpu_ms=30 lr=304
+Q1 XML	   nr=5 rindas=300 laiks_ms=31.7 cpu_ms=30 lr=304
+Q1 JSON    nr=5 rindas=300 laiks_ms=5.9 cpu_ms=0 lr=142
+Q1 JSON    nr=6 rindas=300 laiks_ms=5.7 cpu_ms=10 lr=142
+Q1 XML	   nr=6 rindas=300 laiks_ms=32.6 cpu_ms=30 lr=304
+Q1 XML	   nr=7 rindas=300 laiks_ms=32 cpu_ms=40 lr=304
+Q1 JSON    nr=7 rindas=300 laiks_ms=5.7 cpu_ms=0 lr=142
 
 PL/SQL procedure successfully completed.
 
-Q2 XML	   nr=0 rindas=3841 laiks_ms=687.2 cpu_ms=680 lr=5679
-Q2 JSON    nr=0 rindas=3841 laiks_ms=68 cpu_ms=70 lr=5741
-Q2 XML	   nr=1 rindas=3841 laiks_ms=659.4 cpu_ms=660 lr=4844
-Q2 JSON    nr=1 rindas=3841 laiks_ms=70.9 cpu_ms=80 lr=5722
-Q2 JSON    nr=2 rindas=3841 laiks_ms=65.4 cpu_ms=60 lr=5716
-Q2 XML	   nr=2 rindas=3841 laiks_ms=678.2 cpu_ms=680 lr=4844
-Q2 XML	   nr=3 rindas=3841 laiks_ms=665.6 cpu_ms=670 lr=4844
-Q2 JSON    nr=3 rindas=3841 laiks_ms=65.2 cpu_ms=70 lr=5716
-Q2 JSON    nr=4 rindas=3841 laiks_ms=65.3 cpu_ms=60 lr=5716
-Q2 XML	   nr=4 rindas=3841 laiks_ms=661.7 cpu_ms=670 lr=4844
-Q2 XML	   nr=5 rindas=3841 laiks_ms=657.7 cpu_ms=660 lr=4844
-Q2 JSON    nr=5 rindas=3841 laiks_ms=66.4 cpu_ms=60 lr=5716
-Q2 JSON    nr=6 rindas=3841 laiks_ms=69.2 cpu_ms=70 lr=5716
-Q2 XML	   nr=6 rindas=3841 laiks_ms=662.8 cpu_ms=660 lr=4844
-Q2 XML	   nr=7 rindas=3841 laiks_ms=670.8 cpu_ms=670 lr=4844
-Q2 JSON    nr=7 rindas=3841 laiks_ms=68.2 cpu_ms=70 lr=5716
+Q2 XML	   nr=0 rindas=3841 laiks_ms=526.4 cpu_ms=520 lr=5677
+Q2 JSON    nr=0 rindas=3841 laiks_ms=57.9 cpu_ms=60 lr=5741
+Q2 XML	   nr=1 rindas=3841 laiks_ms=504.7 cpu_ms=510 lr=4844
+Q2 JSON    nr=1 rindas=3841 laiks_ms=57.6 cpu_ms=60 lr=5722
+Q2 JSON    nr=2 rindas=3841 laiks_ms=54.1 cpu_ms=50 lr=5716
+Q2 XML	   nr=2 rindas=3841 laiks_ms=545.2 cpu_ms=550 lr=4844
+Q2 XML	   nr=3 rindas=3841 laiks_ms=504 cpu_ms=500 lr=4844
+Q2 JSON    nr=3 rindas=3841 laiks_ms=54.8 cpu_ms=50 lr=5716
+Q2 JSON    nr=4 rindas=3841 laiks_ms=60.7 cpu_ms=60 lr=5716
+Q2 XML	   nr=4 rindas=3841 laiks_ms=507.4 cpu_ms=500 lr=4844
+Q2 XML	   nr=5 rindas=3841 laiks_ms=497.8 cpu_ms=500 lr=4844
+Q2 JSON    nr=5 rindas=3841 laiks_ms=55.5 cpu_ms=60 lr=5716
+Q2 JSON    nr=6 rindas=3841 laiks_ms=54.2 cpu_ms=60 lr=5716
+Q2 XML	   nr=6 rindas=3841 laiks_ms=505.2 cpu_ms=500 lr=4844
+Q2 XML	   nr=7 rindas=3841 laiks_ms=501.2 cpu_ms=510 lr=4844
+Q2 JSON    nr=7 rindas=3841 laiks_ms=54.5 cpu_ms=50 lr=5716
 
 PL/SQL procedure successfully completed.
 
-C1 XML	   nr=0 rindas=63 laiks_ms=5.9 cpu_ms=0 lr=103
-C1 JSON    nr=0 rindas=63 laiks_ms=3.1 cpu_ms=10 lr=187
-C1 XML	   nr=1 rindas=63 laiks_ms=2.8 cpu_ms=0 lr=99
-C1 JSON    nr=1 rindas=63 laiks_ms=3.2 cpu_ms=0 lr=164
-C1 JSON    nr=2 rindas=63 laiks_ms=1.5 cpu_ms=0 lr=158
-C1 XML	   nr=2 rindas=63 laiks_ms=4.4 cpu_ms=10 lr=99
-C1 XML	   nr=3 rindas=63 laiks_ms=4.2 cpu_ms=0 lr=99
-C1 JSON    nr=3 rindas=63 laiks_ms=.9 cpu_ms=10 lr=158
-C1 JSON    nr=4 rindas=63 laiks_ms=.8 cpu_ms=0 lr=158
-C1 XML	   nr=4 rindas=63 laiks_ms=2.8 cpu_ms=0 lr=99
-C1 XML	   nr=5 rindas=63 laiks_ms=2.8 cpu_ms=10 lr=99
-C1 JSON    nr=5 rindas=63 laiks_ms=.8 cpu_ms=0 lr=158
-C1 JSON    nr=6 rindas=63 laiks_ms=.7 cpu_ms=0 lr=158
-C1 XML	   nr=6 rindas=63 laiks_ms=2.8 cpu_ms=10 lr=99
-C1 XML	   nr=7 rindas=63 laiks_ms=2.7 cpu_ms=0 lr=99
-C1 JSON    nr=7 rindas=63 laiks_ms=.8 cpu_ms=0 lr=158
+C1 XML	   nr=0 rindas=63 laiks_ms=6.9 cpu_ms=0 lr=103
+C1 JSON    nr=0 rindas=63 laiks_ms=3.4 cpu_ms=10 lr=171
+C1 XML	   nr=1 rindas=63 laiks_ms=2.6 cpu_ms=0 lr=99
+C1 JSON    nr=1 rindas=63 laiks_ms=2.5 cpu_ms=0 lr=148
+C1 JSON    nr=2 rindas=63 laiks_ms=.8 cpu_ms=0 lr=142
+C1 XML	   nr=2 rindas=63 laiks_ms=2.5 cpu_ms=0 lr=99
+C1 XML	   nr=3 rindas=63 laiks_ms=2.5 cpu_ms=10 lr=99
+C1 JSON    nr=3 rindas=63 laiks_ms=.7 cpu_ms=0 lr=142
+C1 JSON    nr=4 rindas=63 laiks_ms=.7 cpu_ms=0 lr=142
+C1 XML	   nr=4 rindas=63 laiks_ms=2.5 cpu_ms=0 lr=99
+C1 XML	   nr=5 rindas=63 laiks_ms=2.4 cpu_ms=10 lr=99
+C1 JSON    nr=5 rindas=63 laiks_ms=.6 cpu_ms=0 lr=142
+C1 JSON    nr=6 rindas=63 laiks_ms=.6 cpu_ms=0 lr=142
+C1 XML	   nr=6 rindas=63 laiks_ms=2.4 cpu_ms=10 lr=99
+C1 XML	   nr=7 rindas=63 laiks_ms=2.4 cpu_ms=0 lr=99
+C1 JSON    nr=7 rindas=63 laiks_ms=.6 cpu_ms=0 lr=142
 
 PL/SQL procedure successfully completed.
 
-C2 XML	   nr=0 rindas=10 laiks_ms=148.6 cpu_ms=140 lr=1134
-C2 JSON    nr=0 rindas=10 laiks_ms=52 cpu_ms=50 lr=2149
-C2 XML	   nr=1 rindas=10 laiks_ms=147.4 cpu_ms=150 lr=1130
-C2 JSON    nr=1 rindas=10 laiks_ms=52.1 cpu_ms=50 lr=2147
-C2 JSON    nr=2 rindas=10 laiks_ms=49.6 cpu_ms=50 lr=2139
-C2 XML	   nr=2 rindas=10 laiks_ms=149.9 cpu_ms=150 lr=1130
-C2 XML	   nr=3 rindas=10 laiks_ms=148.5 cpu_ms=140 lr=1130
-C2 JSON    nr=3 rindas=10 laiks_ms=49.3 cpu_ms=50 lr=2139
-C2 JSON    nr=4 rindas=10 laiks_ms=49.5 cpu_ms=50 lr=2139
-C2 XML	   nr=4 rindas=10 laiks_ms=145.8 cpu_ms=140 lr=1130
-C2 XML	   nr=5 rindas=10 laiks_ms=146.3 cpu_ms=140 lr=1130
-C2 JSON    nr=5 rindas=10 laiks_ms=49.7 cpu_ms=50 lr=2139
-C2 JSON    nr=6 rindas=10 laiks_ms=49.2 cpu_ms=50 lr=2139
-C2 XML	   nr=6 rindas=10 laiks_ms=147.8 cpu_ms=140 lr=1130
-C2 XML	   nr=7 rindas=10 laiks_ms=150.5 cpu_ms=150 lr=1130
-C2 JSON    nr=7 rindas=10 laiks_ms=48.8 cpu_ms=50 lr=2139
+C2 XML	   nr=0 rindas=10 laiks_ms=130.6 cpu_ms=130 lr=1134
+C2 JSON    nr=0 rindas=10 laiks_ms=45.4 cpu_ms=40 lr=2149
+C2 XML	   nr=1 rindas=10 laiks_ms=125.8 cpu_ms=130 lr=1130
+C2 JSON    nr=1 rindas=10 laiks_ms=47.8 cpu_ms=50 lr=2147
+C2 JSON    nr=2 rindas=10 laiks_ms=42.4 cpu_ms=40 lr=2139
+C2 XML	   nr=2 rindas=10 laiks_ms=126.1 cpu_ms=130 lr=1130
+C2 XML	   nr=3 rindas=10 laiks_ms=126.3 cpu_ms=130 lr=1130
+C2 JSON    nr=3 rindas=10 laiks_ms=43.5 cpu_ms=40 lr=2139
+C2 JSON    nr=4 rindas=10 laiks_ms=42 cpu_ms=40 lr=2139
+C2 XML	   nr=4 rindas=10 laiks_ms=129.1 cpu_ms=130 lr=1130
+C2 XML	   nr=5 rindas=10 laiks_ms=127.3 cpu_ms=130 lr=1130
+C2 JSON    nr=5 rindas=10 laiks_ms=42.3 cpu_ms=40 lr=2139
+C2 JSON    nr=6 rindas=10 laiks_ms=42.7 cpu_ms=50 lr=2139
+C2 XML	   nr=6 rindas=10 laiks_ms=127.9 cpu_ms=130 lr=1130
+C2 XML	   nr=7 rindas=10 laiks_ms=129.3 cpu_ms=130 lr=1130
+C2 JSON    nr=7 rindas=10 laiks_ms=41.9 cpu_ms=40 lr=2139
 
 PL/SQL procedure successfully completed.
 

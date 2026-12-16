@@ -48,10 +48,10 @@ Commit complete.
 
 FORMAT TABULA		    METODE	     RINDAS    LAIKS_S RINDAS_SEKUNDE
 ------ -------------------- ------------ ---------- ---------- --------------
-JSON   REZERVACIJAS_JSON    SQL*Loader	      29997	 7.525		 3986
-XML    REZERVACIJAS_XML     SQL*Loader	      29997	15.772		 1902
-JSON   VIESNICAS_JSON	    SQL*Loader		297	   .56		  530
-XML    VIESNICAS_XML	    SQL*Loader		297	 4.828		   62
+JSON   REZERVACIJAS_JSON    SQL*Loader	      29997	  1.58		18985
+XML    REZERVACIJAS_XML     SQL*Loader	      29997	 14.56		 2060
+JSON   VIESNICAS_JSON	    SQL*Loader		297	  .252		 1179
+XML    VIESNICAS_XML	    SQL*Loader		297	 3.797		   78
 
 
 PL/SQL procedure successfully completed.
