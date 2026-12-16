@@ -225,7 +225,7 @@ def db_design():
             rows.append('<tr><td align="left">%s</td><td align="left"><font color="#555555">%s</font></td></tr>' % (esc(c), esc(t)))
         return '%s [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">%s</table>>];' % (nid, "".join(rows))
 
-    L = ['digraph G { rankdir=LR; nodesep=0.35; ranksep=0.7; compound=true;',
+    L = ['digraph G { rankdir=TB; nodesep=0.3; ranksep=0.6; compound=true;',
          'node [shape=plaintext fontname="%s" fontsize=10]; edge [fontname="%s" fontsize=9 color="#555555"];' % (FONT, FONT)]
     L.append('subgraph cluster_xml { label="XML glabāšana (XMLType, BINARY XML + XML shēma)"; fontname="%s"; style=rounded; color="#2e75b6";' % FONT)
     L.append(tbl("vx", "VIESNICAS_XML  (of XMLType)", "#2e75b6",
