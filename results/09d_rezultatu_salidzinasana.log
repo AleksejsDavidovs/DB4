@@ -1,24 +1,167 @@
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:31:52 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:31:51 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set sqlblanklines on
+SQL> set linesize 200 pagesize 100
+SQL> whenever sqlerror continue
+SQL> 
+SQL> prompt ===== T1 =====
 ===== T1 =====
+SQL> with x as (
+  2  select v.nosaukums, v.pilseta, v.zvaigznes, n.nr, n.tips, n.cena
+  3    from VIESNICAS_XML x,
+  4  	    XMLTable('/viesnica' PASSING x.OBJECT_VALUE
+  5  	      COLUMNS nosaukums varchar2(60) PATH 'nosaukums',
+  6  		      pilseta	varchar2(30) PATH 'adrese/pilseta',
+  7  		      zvaigznes number(1)    PATH '@zvaigznes',
+  8  		      numuri	XMLType      PATH 'numuri') v,
+  9  	    XMLTable('/numuri/numurs' PASSING v.numuri
+ 10  	      COLUMNS nr   number(4)	PATH '@nr',
+ 11  		      tips varchar2(20) PATH '@tips',
+ 12  		      cena number(8,2)	PATH 'cena') n
+ 13   where v.zvaigznes >= 4
+ 14  	and n.cena > 150
+ 15  
+ 16  ), j as (
+ 17  select j.nosaukums, j.pilseta, j.zvaigznes, j.nr, j.tips, j.cena
+ 18    from VIESNICAS_JSON x,
+ 19  	    JSON_TABLE(x.DOKUMENTS, '$'
+ 20  	      COLUMNS (nosaukums varchar2(60) PATH '$.nosaukums',
+ 21  		       pilseta	 varchar2(30) PATH '$.adrese.pilseta',
+ 22  		       zvaigznes number(1)    PATH '$.zvaigznes',
+ 23  		       NESTED PATH '$.numuri[*]'
+ 24  			 COLUMNS (nr   number(4)    PATH '$.nr',
+ 25  				  tips varchar2(20) PATH '$.tips',
+ 26  				  cena number(8,2)  PATH '$.cena'))) j
+ 27   where j.zvaigznes >= 4
+ 28  	and j.cena > 150
+ 29  
+ 30  )
+ 31  select 'T1' KODS, (select count(*) from x) XML_RINDAS, (select count(*) from j) JSON_RINDAS,
+ 32  	    (select count(*) from (select * from x minus select * from j)) + (select count(*) from (select * from j minus select * from x)) ATSKIRIBAS
+ 33    from dual;
 
 KO XML_RINDAS JSON_RINDAS ATSKIRIBAS
 -- ---------- ----------- ----------
 T1	 1181	     1181	   0
 
+SQL> 
+SQL> prompt ===== T2 =====
 ===== T2 =====
+SQL> with x as (
+  2  select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+  3  	    round(avg(r.naktis), 2) vid_naktis
+  4    from REZERVACIJAS_XML rx,
+  5  	    XMLTable('/rezervacija' PASSING rx.DOKUMENTS
+  6  	      COLUMNS viesnica_id varchar2(10)	PATH 'viesnica_id',
+  7  		      statuss	  varchar2(20)	PATH '@statuss',
+  8  		      naktis	  number(3)	PATH 'periods/naktis',
+  9  		      summa	  number(10,2)	PATH 'summa') r,
+ 10  	    VIESNICAS_XML vx,
+ 11  	    XMLTable('/viesnica' PASSING vx.OBJECT_VALUE
+ 12  	      COLUMNS id      varchar2(10) PATH '@id',
+ 13  		      pilseta varchar2(30) PATH 'adrese/pilseta') v
+ 14   where r.viesnica_id = v.id
+ 15  	and r.statuss = 'apstiprināta'
+ 16   group by v.pilseta
+ 17  
+ 18  ), j as (
+ 19  select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+ 20  	    round(avg(r.naktis), 2) vid_naktis
+ 21    from REZERVACIJAS_JSON rj,
+ 22  	    JSON_TABLE(rj.DOKUMENTS, '$'
+ 23  	      COLUMNS (viesnica_id varchar2(10) PATH '$.viesnica_id',
+ 24  		       statuss	   varchar2(20) PATH '$.statuss',
+ 25  		       naktis	   number(3)	PATH '$.periods.naktis',
+ 26  		       summa	   number(10,2) PATH '$.summa')) r,
+ 27  	    VIESNICAS_JSON vj,
+ 28  	    JSON_TABLE(vj.DOKUMENTS, '$'
+ 29  	      COLUMNS (id      varchar2(10) PATH '$.id',
+ 30  		       pilseta varchar2(30) PATH '$.adrese.pilseta')) v
+ 31   where r.viesnica_id = v.id
+ 32  	and r.statuss = 'apstiprināta'
+ 33   group by v.pilseta
+ 34  
+ 35  )
+ 36  select 'T2' KODS, (select count(*) from x) XML_RINDAS, (select count(*) from j) JSON_RINDAS,
+ 37  	    (select count(*) from (select * from x minus select * from j)) + (select count(*) from (select * from j minus select * from x)) ATSKIRIBAS
+ 38    from dual;
 
 KO XML_RINDAS JSON_RINDAS ATSKIRIBAS
 -- ---------- ----------- ----------
 T2	   10	       10	   0
 
+SQL> 
+SQL> prompt ===== C1 =====
 ===== C1 =====
+SQL> with x as (
+  2  select XMLCast(XMLQuery('/viesnica/@id' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(10)) id,
+  3  	    XMLCast(XMLQuery('/viesnica/nosaukums' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(60)) nosaukums,
+  4  	    XMLCast(XMLQuery('/viesnica/adrese/pilseta' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(30)) pilseta,
+  5  	    XMLCast(XMLQuery('/viesnica/kontakti/epasts' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(60)) epasts
+  6    from VIESNICAS_XML x
+  7   where XMLCast(XMLQuery('/viesnica/@zvaigznes' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS number) = 5
+  8  	and XMLCast(XMLQuery('/viesnica/adrese/valsts' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(30)) = 'Latvija'
+  9  
+ 10  ), j as (
+ 11  select json_value(x.DOKUMENTS, '$.id' RETURNING varchar2(10)) id,
+ 12  	    json_value(x.DOKUMENTS, '$.nosaukums' RETURNING varchar2(60)) nosaukums,
+ 13  	    json_value(x.DOKUMENTS, '$.adrese.pilseta' RETURNING varchar2(30)) pilseta,
+ 14  	    json_value(x.DOKUMENTS, '$.kontakti.epasts' RETURNING varchar2(60)) epasts
+ 15    from VIESNICAS_JSON x
+ 16   where json_value(x.DOKUMENTS, '$.zvaigznes' RETURNING number) = 5
+ 17  	and json_value(x.DOKUMENTS, '$.adrese.valsts' RETURNING varchar2(30)) = 'Latvija'
+ 18  
+ 19  )
+ 20  select 'C1' KODS, (select count(*) from x) XML_RINDAS, (select count(*) from j) JSON_RINDAS,
+ 21  	    (select count(*) from (select * from x minus select * from j)) + (select count(*) from (select * from j minus select * from x)) ATSKIRIBAS
+ 22    from dual;
 
 KO XML_RINDAS JSON_RINDAS ATSKIRIBAS
 -- ---------- ----------- ----------
 C1	   63	       63	   0
 
+SQL> 
+SQL> prompt ===== C2 =====
 ===== C2 =====
+SQL> with x as (
+  2  select XMLCast(XMLQuery('/rezervacija/klients/valsts' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(30)) valsts,
+  3  	    count(*) skaits,
+  4  	    sum(XMLCast(XMLQuery('/rezervacija/summa' PASSING rx.DOKUMENTS RETURNING CONTENT) AS number(12,2))) kopsumma,
+  5  	    round(avg(XMLCast(XMLQuery('/rezervacija/periods/naktis' PASSING rx.DOKUMENTS RETURNING CONTENT) AS number)), 2) vid_naktis
+  6    from REZERVACIJAS_XML rx
+  7   where XMLCast(XMLQuery('/rezervacija/@statuss' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(20)) = 'apstiprināta'
+  8   group by XMLCast(XMLQuery('/rezervacija/klients/valsts' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(30))
+  9  
+ 10  ), j as (
+ 11  select json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30)) valsts,
+ 12  	    count(*) skaits,
+ 13  	    sum(json_value(rj.DOKUMENTS, '$.summa' RETURNING number(12,2))) kopsumma,
+ 14  	    round(avg(json_value(rj.DOKUMENTS, '$.periods.naktis' RETURNING number)), 2) vid_naktis
+ 15    from REZERVACIJAS_JSON rj
+ 16   where json_value(rj.DOKUMENTS, '$.statuss' RETURNING varchar2(20)) = 'apstiprināta'
+ 17   group by json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30))
+ 18  
+ 19  )
+ 20  select 'C2' KODS, (select count(*) from x) XML_RINDAS, (select count(*) from j) JSON_RINDAS,
+ 21  	    (select count(*) from (select * from x minus select * from j)) + (select count(*) from (select * from j minus select * from x)) ATSKIRIBAS
+ 22    from dual;
 
 KO XML_RINDAS JSON_RINDAS ATSKIRIBAS
 -- ---------- ----------- ----------
 C2	   10	       10	   0
 
+SQL> 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

@@ -1,10 +1,59 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:55 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:54 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 220 pagesize 200 long 100000 longchunksize 100000
+SQL> set trimspool on tab off
+SQL> column XML format a200
+SQL> column XML_DOKUMENTS format a200
+SQL> column JSON_DOKUMENTS format a200
+SQL> whenever sqlerror continue
+SQL> 
+SQL> -- 9.1. Viena rinda -> viens XML elements (XMLElement, XMLAttributes, XMLForest)
+SQL> select XMLSerialize(CONTENT
+  2           XMLElement("viesnica",
+  3             XMLAttributes(v.ID as "id", v.ZVAIGZNES as "zvaigznes"),
+  4             XMLForest(v.NOSAUKUMS as "nosaukums", v.PILSETA as "pilseta", v.EPASTS as "epasts"))
+  5           AS CLOB) XML
+  6    from VIESNICAS_REL v
+  7   where v.ID <= 'V0003'
+  8   order by v.ID;
+
 XML
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 <viesnica id="V0001" zvaigznes="4"><nosaukums>Rīgas Pērle</nosaukums><pilseta>Rīga</pilseta><epasts>info@rigasperle.lv</epasts></viesnica>
 <viesnica id="V0002" zvaigznes="4"><nosaukums>Zelta Nams</nosaukums><pilseta>Jūrmala</pilseta><epasts>info@viesnica0002.lv</epasts></viesnica>
 <viesnica id="V0003" zvaigznes="3"><nosaukums>Vidzemes Rezidence</nosaukums><pilseta>Viļņa</pilseta><epasts>info@viesnica0003.lv</epasts></viesnica>
 
+SQL> 
+SQL> -- 9.2. Hierarhisks dokuments: viesnīca ar tās numuriem (apakšvaicājums ar XMLAgg)
+SQL> select XMLSerialize(DOCUMENT
+  2           XMLRoot(
+  3             XMLElement("viesnica",
+  4               XMLAttributes(v.ID as "id", v.ZVAIGZNES as "zvaigznes"),
+  5               XMLElement("nosaukums", v.NOSAUKUMS),
+  6               XMLElement("adrese", XMLForest(v.IELA as "iela", v.PILSETA as "pilseta", v.VALSTS as "valsts")),
+  7               XMLElement("numuri",
+  8                 (select XMLAgg(
+  9                           XMLElement("numurs",
+ 10                             XMLAttributes(n.NR as "nr", n.TIPS as "tips"),
+ 11                             XMLForest(n.VIETAS as "vietas", n.CENA as "cena"))
+ 12                           order by n.NR)
+ 13                    from NUMURI_REL n
+ 14                   where n.VIESNICA_ID = v.ID))),
+ 15             VERSION '1.0')
+ 16           AS CLOB INDENT SIZE = 2) XML_DOKUMENTS
+ 17    from VIESNICAS_REL v
+ 18   where v.ID = 'V0001';
 
 XML_DOKUMENTS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -33,6 +82,26 @@ XML_DOKUMENTS
 
 
 
+SQL> 
+SQL> -- 9.3. Agregēts pārskats: pilsētas ar viesnīcu skaitu un rezervāciju summām
+SQL> select XMLSerialize(DOCUMENT
+  2           XMLElement("parskats",
+  3             XMLAttributes(to_char(sysdate, 'YYYY-MM-DD') as "datums"),
+  4             XMLAgg(
+  5               XMLElement("pilseta",
+  6                 XMLAttributes(p.PILSETA as "nosaukums"),
+  7                 XMLForest(p.VIESNICU_SKAITS as "viesnicas",
+  8                           p.REZERVACIJU_SKAITS as "rezervacijas",
+  9                           p.KOPSUMMA as "ienemumi"))
+ 10               order by p.KOPSUMMA desc))
+ 11           AS CLOB INDENT SIZE = 2) XML_DOKUMENTS
+ 12    from (select v.PILSETA,
+ 13                 count(distinct v.ID) VIESNICU_SKAITS,
+ 14                 count(r.ID) REZERVACIJU_SKAITS,
+ 15                 sum(r.SUMMA) KOPSUMMA
+ 16            from VIESNICAS_REL v
+ 17            left join REZERVACIJAS_REL r on r.VIESNICA_ID = v.ID and r.STATUSS = 'apstiprināta'
+ 18           group by v.PILSETA) p;
 
 XML_DOKUMENTS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -91,22 +160,82 @@ XML_DOKUMENTS
 
 
 
+SQL> 
+SQL> -- 9.4. XMLConcat: vairāku elementu apvienošana vienā fragmentā
+SQL> select XMLSerialize(CONTENT
+  2           XMLConcat(XMLElement("klients", r.VARDS || ' ' || r.UZVARDS),
+  3                     XMLElement("periods", to_char(r.IERASANAS, 'YYYY-MM-DD') || ' - ' ||
+  4                                           to_char(r.IZBRAUKSANA, 'YYYY-MM-DD')),
+  5                     XMLElement("summa", r.SUMMA)) AS CLOB) XML
+  6    from REZERVACIJAS_REL r
+  7   where r.ID in ('R0000001','R0000002')
+  8   order by r.ID;
 
 XML
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 <klients>Anna Bērziņa</klients><periods>2026-03-12 - 2026-03-15</periods><summa>495</summa>
 <klients>Anna Kalniņa</klients><periods>2026-06-21 - 2026-06-28</periods><summa>592.52</summa>
 
+SQL> 
+SQL> -- 9.5. Objektu tips ar metodēm: numura objekts, kas pats sevi attēlo XML un JSON formātā
+SQL> begin
+  2    execute immediate 'drop type T_NUMURS force';
+  3  exception when others then null;
+  4  end;
+  5  /
 
 PL/SQL procedure successfully completed.
 
+SQL> create or replace type T_NUMURS as object (
+  2    VIESNICA_ID varchar2(10),
+  3    NR          number(4),
+  4    TIPS        varchar2(20),
+  5    VIETAS      number(2),
+  6    CENA        number(8,2),
+  7    member function CENA_AR_PVN return number,        -- cena ar 12 % PVN (izmitināšana)
+  8    member function KA_XML return XMLType,             -- objekts -> XML elements
+  9    member function KA_JSON return varchar2            -- objekts -> JSON objekts
+ 10  );
+ 11  /
 
 Type created.
 
+SQL> create or replace type body T_NUMURS as
+  2    member function CENA_AR_PVN return number is
+  3    begin
+  4      return round(CENA * 1.12, 2);
+  5    end;
+  6    member function KA_XML return XMLType is
+  7      v XMLType;
+  8    begin
+  9      select XMLElement("numurs",
+ 10               XMLAttributes(SELF.VIESNICA_ID as "viesnica", SELF.NR as "nr", SELF.TIPS as "tips"),
+ 11               XMLForest(SELF.VIETAS as "vietas", SELF.CENA as "cena", SELF.CENA_AR_PVN() as "cena_ar_pvn"))
+ 12        into v from dual;
+ 13      return v;
+ 14    end;
+ 15    member function KA_JSON return varchar2 is
+ 16      v varchar2(4000);
+ 17    begin
+ 18      select JSON_OBJECT('viesnica' value SELF.VIESNICA_ID, 'nr' value SELF.NR, 'tips' value SELF.TIPS,
+ 19                         'vietas' value SELF.VIETAS, 'cena' value SELF.CENA,
+ 20                         'cena_ar_pvn' value SELF.CENA_AR_PVN())
+ 21        into v from dual;
+ 22      return v;
+ 23    end;
+ 24  end;
+ 25  /
 
 Type body created.
 
+SQL> show errors
 No errors.
+SQL> 
+SQL> select XMLSerialize(CONTENT T_NUMURS(n.VIESNICA_ID, n.NR, n.TIPS, n.VIETAS, n.CENA).KA_XML() AS CLOB) XML,
+  2         T_NUMURS(n.VIESNICA_ID, n.NR, n.TIPS, n.VIETAS, n.CENA).KA_JSON() JSON_DOKUMENTS
+  3    from NUMURI_REL n
+  4   where n.VIESNICA_ID = 'V0001'
+  5   order by n.NR;
 
 XML
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -122,9 +251,20 @@ JSON_DOKUMENTS
 {"viesnica":"V0001","nr":501,"tips":"Lukss","vietas":4,"cena":240,"cena_ar_pvn":268.8}
 
 
+SQL> 
+SQL> -- Objektu skats: relāciju rindas kā objekti; XML dokuments no objektu kolekcijas
+SQL> create or replace view V_NUMURI_OBJ of T_NUMURS with object identifier (VIESNICA_ID, NR) as
+  2    select n.VIESNICA_ID, n.NR, n.TIPS, n.VIETAS, n.CENA from NUMURI_REL n;
 
 View created.
 
+SQL> 
+SQL> select XMLSerialize(DOCUMENT
+  2           XMLElement("numuri", XMLAttributes('V0002' as "viesnica"),
+  3             XMLAgg(value(o).KA_XML() order by o.NR))
+  4           AS CLOB INDENT SIZE = 2) XML_DOKUMENTS
+  5    from V_NUMURI_OBJ o
+  6   where o.VIESNICA_ID = 'V0002' and o.TIPS = 'Lukss';
 
 XML_DOKUMENTS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -183,3 +323,6 @@ XML_DOKUMENTS
 
 
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

@@ -1,10 +1,27 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:26:36 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set linesize 200 pagesize 100
+SQL> whenever sqlerror continue
+SQL> 
+SQL> select banner_full from v$version;
+
 BANNER_FULL
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
 
+SQL> select name, value from v$parameter
+  2   where name in ('sga_target','pga_aggregate_target','cpu_count','db_block_size','compatible');
 
 NAME
 --------------------------------------------------------------------------------
@@ -26,27 +43,42 @@ pga_aggregate_target
 536870912
 
 
+SQL> 
+SQL> -- Katalogs, kurā glabājas XML/JSON faili un shēmas (konteinerā piemontēts kataloga work saturs)
+SQL> create or replace directory XML_DIR as '/opt/oracle/xml_dati';
 
 Directory created.
 
+SQL> grant read, write on directory XML_DIR to DB4;
 
 Grant succeeded.
 
+SQL> 
+SQL> -- Tiesības lietotājam DB4
+SQL> grant create session, create table, create view, create type, create procedure,
+  2  	   create sequence, create synonym to DB4;
 
 Grant succeeded.
 
+SQL> alter user DB4 quota unlimited on users;
 
 User altered.
 
+SQL> -- Ātrdarbības mērījumiem: sesijas statistika (loģiskie lasījumi, CPU laiks)
+SQL> grant select on sys.v_$mystat to DB4;
 
 Grant succeeded.
 
+SQL> grant select on sys.v_$statname to DB4;
 
 Grant succeeded.
 
+SQL> grant select on sys.v_$version to DB4;
 
 Grant succeeded.
 
+SQL> 
+SQL> select directory_name, directory_path from dba_directories where directory_name = 'XML_DIR';
 
 DIRECTORY_NAME
 --------------------------------------------------------------------------------------------------------------------------------
@@ -56,3 +88,6 @@ XML_DIR
 /opt/oracle/xml_dati
 
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

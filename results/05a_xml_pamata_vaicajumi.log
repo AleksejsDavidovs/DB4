@@ -1,4 +1,29 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:05 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:04 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 220 pagesize 200 long 4000 longchunksize 4000
+SQL> set trimspool on tab off
+SQL> column COLUMN_VALUE format a120
+SQL> column REZULTATS format a160
+SQL> column NOSAUKUMS format a30
+SQL> whenever sqlerror continue
+SQL> 
+SQL> -- XMLTable bez COLUMNS: katrs atbilstošais mezgls ir atsevišķa rinda (COLUMN_VALUE)
+SQL> select b.COLUMN_VALUE
+  2    from VIESNICAS_XML a,
+  3         XMLTable('/viesnica/numuri/numurs' PASSING a.OBJECT_VALUE) b
+  4   where XMLExists('/viesnica[@id="V0001"]' PASSING a.OBJECT_VALUE);
+
 COLUMN_VALUE
 ------------------------------------------------------------------------------------------------------------------------
 <numurs nr="101" tips="Standarta" stavs="1">
@@ -32,6 +57,12 @@ COLUMN_VALUE
 </numurs>
 
 
+SQL> 
+SQL> -- Aizstājējzīme (*): dažāda veida mezgli
+SQL> select b.COLUMN_VALUE
+  2    from VIESNICAS_XML a,
+  3         XMLTable('/viesnica/adrese/*' PASSING a.OBJECT_VALUE) b
+  4   where XMLExists('/viesnica[@id="V0001"]' PASSING a.OBJECT_VALUE);
 
 COLUMN_VALUE
 ------------------------------------------------------------------------------------------------------------------------
@@ -40,6 +71,12 @@ COLUMN_VALUE
 <pasta_indekss>LV-1010</pasta_indekss>
 <valsts>Latvija</valsts>
 
+SQL> 
+SQL> -- Teksta mezgli ar pozicionālu predikātu
+SQL> select b.COLUMN_VALUE
+  2    from VIESNICAS_XML a,
+  3         XMLTable('/viesnica/numuri/numurs[2]/ertibas/ertiba/text()' PASSING a.OBJECT_VALUE) b
+  4   where XMLExists('/viesnica[@id="V0001"]' PASSING a.OBJECT_VALUE);
 
 COLUMN_VALUE
 ------------------------------------------------------------------------------------------------------------------------
@@ -47,12 +84,26 @@ TV
 Wi-Fi
 Minibārs
 
+SQL> 
+SQL> -- XMLTable ar COLUMNS un FLWOR izteiksmi
+SQL> select k.*
+  2    from VIESNICAS_XML a,
+  3         XMLTable('for $n in /viesnica/numuri/numurs where $n/cena > 100 return $n'
+  4                  PASSING a.OBJECT_VALUE
+  5                  COLUMNS NR number PATH '@nr', TIPS varchar2(20) PATH '@tips',
+  6                          CENA number PATH 'cena', ERTIBA1 varchar2(20) PATH 'ertibas/ertiba[1]',
+  7                          ERTIBA2 varchar2(20) PATH 'ertibas/ertiba[2]') k
+  8   where XMLExists('/viesnica[@id="V0001"]' PASSING a.OBJECT_VALUE);
 
         NR TIPS                       CENA ERTIBA1              ERTIBA2
 ---------- -------------------- ---------- -------------------- --------------------
        205 Komforta                    110 TV                   Wi-Fi
        501 Lukss                       240 TV                   Wi-Fi
 
+SQL> 
+SQL> -- XMLQuery: ceļa izteiksme un FLWOR ar elementu konstruktoru un if-then-else
+SQL> select XMLQuery('/viesnica/pakalpojumi' PASSING OBJECT_VALUE RETURNING CONTENT) REZULTATS
+  2    from VIESNICAS_XML where XMLExists('/viesnica[@id="V0001"]' PASSING OBJECT_VALUE);
 
 REZULTATS
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -63,6 +114,15 @@ REZULTATS
 </pakalpojumi>
 
 
+SQL> 
+SQL> select XMLQuery(
+  2           'for $n in /viesnica/numuri/numurs
+  3            return <NUMURS nr="{$n/@nr}">
+  4                     {$n/cena}
+  5                     {if ($n/cena > 100) then "dārgs" else "lēts"}
+  6                   </NUMURS>'
+  7           PASSING OBJECT_VALUE RETURNING CONTENT) REZULTATS
+  8    from VIESNICAS_XML where XMLExists('/viesnica[@id="V0001"]' PASSING OBJECT_VALUE);
 
 REZULTATS
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -72,16 +132,30 @@ dārgs</NUMURS><NUMURS nr="501"><cena valuta="EUR">240.00</cena>
 dārgs</NUMURS>
 
 
+SQL> 
+SQL> -- XMLExists: dokumentu skaits, kas atbilst nosacījumam
+SQL> select count(*) AR_SPA from VIESNICAS_XML
+  2   where XMLExists('$p/viesnica/pakalpojumi/pakalpojums[@kods="SPA"]' PASSING OBJECT_VALUE as "p");
 
     AR_SPA
 ----------
        203
 
+SQL> select count(*) RIGA_5_ZVAIGZNES from VIESNICAS_XML
+  2   where XMLExists('$p/viesnica[@zvaigznes=5 and adrese/pilseta="Rīga"]' PASSING OBJECT_VALUE as "p");
 
 RIGA_5_ZVAIGZNES
 ----------------
               11
 
+SQL> 
+SQL> -- XMLCast: XML fragmenta skalārā vērtība SQL datu tipā
+SQL> select XMLCast(XMLQuery('/viesnica/nosaukums' PASSING OBJECT_VALUE RETURNING CONTENT) as varchar2(30)) NOSAUKUMS,
+  2         XMLCast(XMLQuery('count(/viesnica/numuri/numurs)' PASSING OBJECT_VALUE RETURNING CONTENT) as number) NUMURI,
+  3         XMLCast(XMLQuery('sum(/viesnica/numuri/numurs/cena)' PASSING OBJECT_VALUE RETURNING CONTENT) as number(10,2)) CENU_SUMMA
+  4    from VIESNICAS_XML
+  5   where XMLCast(XMLQuery('/viesnica/@id' PASSING OBJECT_VALUE RETURNING CONTENT) as varchar2(10)) <= 'V0005'
+  6   order by 1;
 
 NOSAUKUMS                          NUMURI CENU_SUMMA
 ------------------------------ ---------- ----------
@@ -91,3 +165,6 @@ Rīgas Pērle                             3        425
 Vidzemes Rezidence                     40    4706.13
 Zelta Nams                             26    3995.39
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

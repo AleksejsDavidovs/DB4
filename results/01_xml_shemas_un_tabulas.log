@@ -1,32 +1,138 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:26:36 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 220 pagesize 200 long 20000 longchunksize 20000
+SQL> set trimspool on tab off
+SQL> column SCHEMA_URL format a40
+SQL> column TABLE_NAME format a22
+SQL> column XMLSCHEMA format a36
+SQL> column STORAGE_TYPE format a14
+SQL> column COLUMN_NAME format a16
+SQL> column DATA_TYPE format a12
+SQL> column ELEMENT_NAME format a14
+SQL> whenever sqlerror continue
+SQL> 
+SQL> -- Iepriekšējās izpildes objektu dzēšana (lai skriptu var izpildīt atkārtoti)
+SQL> begin
+  2    for t in (select table_name from user_tables
+  3               where table_name in ('VIESNICAS_XML','REZERVACIJAS_XML','XML_FAILI')) loop
+  4      execute immediate 'drop table ' || t.table_name || ' cascade constraints purge';
+  5    end loop;
+  6    for s in (select schema_url from user_xml_schemas) loop
+  7      dbms_xmlschema.deleteSchema(s.schema_url, dbms_xmlschema.DELETE_CASCADE_FORCE);
+  8    end loop;
+  9  end;
+ 10  /
+
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 3.1. XML shēmu reģistrēšana binārajam XML glabāšanas variantam
+SQL> --      (OPTIONS => DBMS_XMLSCHEMA.REGISTER_BINARYXML)
+SQL> -- ---------------------------------------------------------------------
+SQL> begin
+  2    dbms_xmlschema.registerSchema(
+  3      SCHEMAURL => 'http://www.db4.lv/xml/viesnica.xsd',
+  4      SCHEMADOC => bfilename('XML_DIR', 'viesnica.xsd'),
+  5      LOCAL     => TRUE,
+  6      GENTYPES  => FALSE,
+  7      GENTABLES => FALSE,
+  8      CSID      => nls_charset_id('AL32UTF8'),
+  9      OPTIONS   => DBMS_XMLSCHEMA.REGISTER_BINARYXML);
+ 10  end;
+ 11  /
 
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> begin
+  2    dbms_xmlschema.registerSchema(
+  3      SCHEMAURL => 'http://www.db4.lv/xml/rezervacija.xsd',
+  4      SCHEMADOC => bfilename('XML_DIR', 'rezervacija.xsd'),
+  5      LOCAL     => TRUE,
+  6      GENTYPES  => FALSE,
+  7      GENTABLES => FALSE,
+  8      CSID      => nls_charset_id('AL32UTF8'),
+  9      OPTIONS   => DBMS_XMLSCHEMA.REGISTER_BINARYXML);
+ 10  end;
+ 11  /
 
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> -- Pārbaude, vai shēmas reģistrētas
+SQL> select SCHEMA_URL, LOCAL, BINARY, HIER_TYPE
+  2    from USER_XML_SCHEMAS
+  3   order by SCHEMA_URL;
 
 SCHEMA_URL                               LOC BIN HIER_TYPE
 ---------------------------------------- --- --- -----------
 http://www.db4.lv/xml/rezervacija.xsd    YES YES CONTENTS
 http://www.db4.lv/xml/viesnica.xsd       YES YES CONTENTS
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 3.2. 1. tabula: XMLType objektu tabula VIESNICAS_XML
+SQL> --      (binārā glabāšana, ierobežota ar shēmu viesnica.xsd)
+SQL> -- ---------------------------------------------------------------------
+SQL> create table VIESNICAS_XML of XMLType
+  2    XMLTYPE STORE AS SECUREFILE BINARY XML
+  3    XMLSCHEMA "http://www.db4.lv/xml/viesnica.xsd"
+  4    ELEMENT "viesnica"
+  5    DISALLOW NONSCHEMA;
 
 Table created.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 3.3. 2. tabula: relāciju tabula REZERVACIJAS_XML ar XMLType kolonu
+SQL> --      (binārā glabāšana, ierobežota ar shēmu rezervacija.xsd)
+SQL> -- ---------------------------------------------------------------------
+SQL> create table REZERVACIJAS_XML (
+  2    ID             number        constraint REZ_XML_PK primary key,
+  3    IELADES_VEIDS  varchar2(10)  not null,
+  4    IELADES_LAIKS  timestamp     default systimestamp,
+  5    DOKUMENTS      XMLType       not null)
+  6    XMLTYPE COLUMN DOKUMENTS STORE AS SECUREFILE BINARY XML
+  7    XMLSCHEMA "http://www.db4.lv/xml/rezervacija.xsd"
+  8    ELEMENT "rezervacija";
 
 Table created.
 
+SQL> 
+SQL> -- Palīgtabula failu ielādei BLOB veidā (4. uzdevums, BLOB variants)
+SQL> create table XML_FAILI (
+  2    FAILS   varchar2(60) constraint XML_FAILI_PK primary key,
+  3    SATURS  BLOB);
 
 Table created.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 3.4. Metadatu izvade no datu vārdnīcas
+SQL> -- ---------------------------------------------------------------------
+SQL> select a.TABLE_NAME, a.XMLSCHEMA, a.ELEMENT_NAME, a.STORAGE_TYPE
+  2    from USER_XML_TABLES a
+  3   order by a.TABLE_NAME;
 
 TABLE_NAME             XMLSCHEMA                            ELEMENT_NAME   STORAGE_TYPE
 ---------------------- ------------------------------------ -------------- --------------
 VIESNICAS_XML          http://www.db4.lv/xml/viesnica.xsd   viesnica       BINARY
 
+SQL> 
+SQL> select a.TABLE_NAME, a.COLUMN_NAME, a.XMLSCHEMA, a.ELEMENT_NAME, a.STORAGE_TYPE
+  2    from USER_XML_TAB_COLS a
+  3   order by a.TABLE_NAME;
 
 TABLE_NAME             COLUMN_NAME      XMLSCHEMA                            ELEMENT_NAME   STORAGE_TYPE
 ---------------------- ---------------- ------------------------------------ -------------- --------------
@@ -34,6 +140,11 @@ REZERVACIJAS_XML       DOKUMENTS        http://www.db4.lv/xml/rezervacija.xs rez
                                         d
 
 
+SQL> 
+SQL> select a.TABLE_NAME, a.COLUMN_NAME, a.DATA_TYPE
+  2    from USER_TAB_COLUMNS a
+  3   where a.TABLE_NAME in ('VIESNICAS_XML','REZERVACIJAS_XML')
+  4   order by a.TABLE_NAME, a.COLUMN_ID;
 
 TABLE_NAME             COLUMN_NAME      DATA_TYPE
 ---------------------- ---------------- ------------
@@ -43,6 +154,8 @@ REZERVACIJAS_XML       IELADES_LAIKS    TIMESTAMP(6)
 REZERVACIJAS_XML       DOKUMENTS        XMLTYPE
 VIESNICAS_XML          SYS_NC_ROWINFO$  XMLTYPE
 
+SQL> 
+SQL> select dbms_metadata.get_ddl('TABLE', 'VIESNICAS_XML') DDL from dual;
 
 DDL
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -58,6 +171,7 @@ DDL
   TABLESPACE "USERS"
 
 
+SQL> select dbms_metadata.get_ddl('TABLE', 'REZERVACIJAS_XML') DDL from dual;
 
 DDL
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -81,3 +195,7 @@ DDL
 
 
 
+SQL> 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

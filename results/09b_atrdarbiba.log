@@ -1,117 +1,322 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:28:03 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:28:02 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set sqlblanklines on
+SQL> set serveroutput on size unlimited
+SQL> set linesize 200 pagesize 200
+SQL> whenever sqlerror continue
+SQL> 
+SQL> truncate table ATRDARBIBAS_MERIJUMI;
+
 Table truncated.
 
-T1 XML	   nr=0 rindas=1181 laiks_ms=50.1 cpu_ms=50 lr=1348
-T1 JSON    nr=0 rindas=1181 laiks_ms=19.6 cpu_ms=20 lr=150
-T1 XML	   nr=1 rindas=1181 laiks_ms=26 cpu_ms=30 lr=99
-T1 JSON    nr=1 rindas=1181 laiks_ms=15.6 cpu_ms=20 lr=150
-T1 JSON    nr=2 rindas=1181 laiks_ms=15.9 cpu_ms=20 lr=142
-T1 XML	   nr=2 rindas=1181 laiks_ms=30.5 cpu_ms=30 lr=99
-T1 XML	   nr=3 rindas=1181 laiks_ms=24.4 cpu_ms=30 lr=99
-T1 JSON    nr=3 rindas=1181 laiks_ms=16.9 cpu_ms=20 lr=142
-T1 JSON    nr=4 rindas=1181 laiks_ms=15.5 cpu_ms=20 lr=142
-T1 XML	   nr=4 rindas=1181 laiks_ms=24.5 cpu_ms=30 lr=99
-T1 XML	   nr=5 rindas=1181 laiks_ms=24.6 cpu_ms=20 lr=99
-T1 JSON    nr=5 rindas=1181 laiks_ms=12.6 cpu_ms=20 lr=142
-T1 JSON    nr=6 rindas=1181 laiks_ms=13.3 cpu_ms=10 lr=142
-T1 XML	   nr=6 rindas=1181 laiks_ms=24.3 cpu_ms=20 lr=99
-T1 XML	   nr=7 rindas=1181 laiks_ms=24 cpu_ms=30 lr=99
-T1 JSON    nr=7 rindas=1181 laiks_ms=12.9 cpu_ms=10 lr=142
+SQL> 
+SQL> begin
+  2    MERIT_PARI(p_kods => 'T1', p_xml_funkcija => 'XMLTable', p_json_funkcija => 'JSON_TABLE',
+  3  	 p_apraksts => '4-5 zvaigžņu viesnīcu numuri ar cenu virs 150 EUR (ligzdota kolekcija)',
+  4  	 p_xml_sql => q'~select v.nosaukums, v.pilseta, v.zvaigznes, n.nr, n.tips, n.cena
+  5    from VIESNICAS_XML x,
+  6  	    XMLTable('/viesnica' PASSING x.OBJECT_VALUE
+  7  	      COLUMNS nosaukums varchar2(60) PATH 'nosaukums',
+  8  		      pilseta	varchar2(30) PATH 'adrese/pilseta',
+  9  		      zvaigznes number(1)    PATH '@zvaigznes',
+ 10  		      numuri	XMLType      PATH 'numuri') v,
+ 11  	    XMLTable('/numuri/numurs' PASSING v.numuri
+ 12  	      COLUMNS nr   number(4)	PATH '@nr',
+ 13  		      tips varchar2(20) PATH '@tips',
+ 14  		      cena number(8,2)	PATH 'cena') n
+ 15   where v.zvaigznes >= 4
+ 16  	and n.cena > 150
+ 17   order by n.cena desc, v.nosaukums, n.nr~',
+ 18  	 p_json_sql => q'~select j.nosaukums, j.pilseta, j.zvaigznes, j.nr, j.tips, j.cena
+ 19    from VIESNICAS_JSON x,
+ 20  	    JSON_TABLE(x.DOKUMENTS, '$'
+ 21  	      COLUMNS (nosaukums varchar2(60) PATH '$.nosaukums',
+ 22  		       pilseta	 varchar2(30) PATH '$.adrese.pilseta',
+ 23  		       zvaigznes number(1)    PATH '$.zvaigznes',
+ 24  		       NESTED PATH '$.numuri[*]'
+ 25  			 COLUMNS (nr   number(4)    PATH '$.nr',
+ 26  				  tips varchar2(20) PATH '$.tips',
+ 27  				  cena number(8,2)  PATH '$.cena'))) j
+ 28   where j.zvaigznes >= 4
+ 29  	and j.cena > 150
+ 30   order by j.cena desc, j.nosaukums, j.nr~',
+ 31  	 p_reizes => 7);
+ 32  end;
+ 33  /
+T1 XML	   nr=0 rindas=1181 laiks_ms=28.8 cpu_ms=30 lr=1360
+T1 JSON    nr=0 rindas=1181 laiks_ms=8.8 cpu_ms=10 lr=166
+T1 XML	   nr=1 rindas=1181 laiks_ms=11.3 cpu_ms=10 lr=99
+T1 JSON    nr=1 rindas=1181 laiks_ms=7.4 cpu_ms=0 lr=166
+T1 JSON    nr=2 rindas=1181 laiks_ms=5.9 cpu_ms=0 lr=158
+T1 XML	   nr=2 rindas=1181 laiks_ms=11.3 cpu_ms=10 lr=99
+T1 XML	   nr=3 rindas=1181 laiks_ms=11.1 cpu_ms=10 lr=99
+T1 JSON    nr=3 rindas=1181 laiks_ms=6.1 cpu_ms=0 lr=158
+T1 JSON    nr=4 rindas=1181 laiks_ms=5.7 cpu_ms=0 lr=158
+T1 XML	   nr=4 rindas=1181 laiks_ms=11.1 cpu_ms=10 lr=99
+T1 XML	   nr=5 rindas=1181 laiks_ms=10.9 cpu_ms=20 lr=99
+T1 JSON    nr=5 rindas=1181 laiks_ms=5.8 cpu_ms=0 lr=158
+T1 JSON    nr=6 rindas=1181 laiks_ms=5.5 cpu_ms=10 lr=158
+T1 XML	   nr=6 rindas=1181 laiks_ms=10.9 cpu_ms=10 lr=99
+T1 XML	   nr=7 rindas=1181 laiks_ms=11.6 cpu_ms=10 lr=99
+T1 JSON    nr=7 rindas=1181 laiks_ms=6.5 cpu_ms=10 lr=158
 
 PL/SQL procedure successfully completed.
 
-T2 XML	   nr=0 rindas=10 laiks_ms=27873.8 cpu_ms=27860 lr=1601
-T2 JSON    nr=0 rindas=10 laiks_ms=4491.1 cpu_ms=4490 lr=2333
-T2 XML	   nr=1 rindas=10 laiks_ms=27950.6 cpu_ms=27940 lr=1229
-T2 JSON    nr=1 rindas=10 laiks_ms=4519.2 cpu_ms=4520 lr=2295
-T2 JSON    nr=2 rindas=10 laiks_ms=4553.4 cpu_ms=4550 lr=2281
-T2 XML	   nr=2 rindas=10 laiks_ms=28149.9 cpu_ms=28130 lr=1229
-T2 XML	   nr=3 rindas=10 laiks_ms=27996.8 cpu_ms=27990 lr=1229
-T2 JSON    nr=3 rindas=10 laiks_ms=4479.5 cpu_ms=4480 lr=2281
-T2 JSON    nr=4 rindas=10 laiks_ms=4496.6 cpu_ms=4490 lr=2281
-T2 XML	   nr=4 rindas=10 laiks_ms=27920.8 cpu_ms=27910 lr=1229
-T2 XML	   nr=5 rindas=10 laiks_ms=29177.6 cpu_ms=29170 lr=1229
-T2 JSON    nr=5 rindas=10 laiks_ms=5031.2 cpu_ms=5020 lr=2281
-T2 JSON    nr=6 rindas=10 laiks_ms=4475.5 cpu_ms=4470 lr=2281
-T2 XML	   nr=6 rindas=10 laiks_ms=27940.3 cpu_ms=27920 lr=1229
-T2 XML	   nr=7 rindas=10 laiks_ms=28136.9 cpu_ms=28120 lr=1229
-T2 JSON    nr=7 rindas=10 laiks_ms=4504.1 cpu_ms=4510 lr=2281
+SQL> 
+SQL> begin
+  2    MERIT_PARI(p_kods => 'T2', p_xml_funkcija => 'XMLTable', p_json_funkcija => 'JSON_TABLE',
+  3  	 p_apraksts => 'Apstiprināto rezervāciju ieņēmumi pa pilsētām (divu dokumentu tabulu savienojums)',
+  4  	 p_xml_sql => q'~select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+  5  	    round(avg(r.naktis), 2) vid_naktis
+  6    from REZERVACIJAS_XML rx,
+  7  	    XMLTable('/rezervacija' PASSING rx.DOKUMENTS
+  8  	      COLUMNS viesnica_id varchar2(10)	PATH 'viesnica_id',
+  9  		      statuss	  varchar2(20)	PATH '@statuss',
+ 10  		      naktis	  number(3)	PATH 'periods/naktis',
+ 11  		      summa	  number(10,2)	PATH 'summa') r,
+ 12  	    VIESNICAS_XML vx,
+ 13  	    XMLTable('/viesnica' PASSING vx.OBJECT_VALUE
+ 14  	      COLUMNS id      varchar2(10) PATH '@id',
+ 15  		      pilseta varchar2(30) PATH 'adrese/pilseta') v
+ 16   where r.viesnica_id = v.id
+ 17  	and r.statuss = 'apstiprināta'
+ 18   group by v.pilseta
+ 19   order by kopsumma desc~',
+ 20  	 p_json_sql => q'~select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+ 21  	    round(avg(r.naktis), 2) vid_naktis
+ 22    from REZERVACIJAS_JSON rj,
+ 23  	    JSON_TABLE(rj.DOKUMENTS, '$'
+ 24  	      COLUMNS (viesnica_id varchar2(10) PATH '$.viesnica_id',
+ 25  		       statuss	   varchar2(20) PATH '$.statuss',
+ 26  		       naktis	   number(3)	PATH '$.periods.naktis',
+ 27  		       summa	   number(10,2) PATH '$.summa')) r,
+ 28  	    VIESNICAS_JSON vj,
+ 29  	    JSON_TABLE(vj.DOKUMENTS, '$'
+ 30  	      COLUMNS (id      varchar2(10) PATH '$.id',
+ 31  		       pilseta varchar2(30) PATH '$.adrese.pilseta')) v
+ 32   where r.viesnica_id = v.id
+ 33  	and r.statuss = 'apstiprināta'
+ 34   group by v.pilseta
+ 35   order by kopsumma desc~',
+ 36  	 p_reizes => 7);
+ 37  end;
+ 38  /
+T2 XML	   nr=0 rindas=10 laiks_ms=23171.1 cpu_ms=23160 lr=1598
+T2 JSON    nr=0 rindas=10 laiks_ms=4116.9 cpu_ms=4120 lr=2311
+T2 XML	   nr=1 rindas=10 laiks_ms=23871.6 cpu_ms=23860 lr=1229
+T2 JSON    nr=1 rindas=10 laiks_ms=3744.9 cpu_ms=3750 lr=2349
+T2 JSON    nr=2 rindas=10 laiks_ms=3804.7 cpu_ms=3810 lr=2297
+T2 XML	   nr=2 rindas=10 laiks_ms=24246.5 cpu_ms=24240 lr=1229
+T2 XML	   nr=3 rindas=10 laiks_ms=23849.1 cpu_ms=23850 lr=1229
+T2 JSON    nr=3 rindas=10 laiks_ms=3825.6 cpu_ms=3820 lr=2297
+T2 JSON    nr=4 rindas=10 laiks_ms=3762.4 cpu_ms=3760 lr=2297
+T2 XML	   nr=4 rindas=10 laiks_ms=24354 cpu_ms=24330 lr=1229
+T2 XML	   nr=5 rindas=10 laiks_ms=24102 cpu_ms=24100 lr=1229
+T2 JSON    nr=5 rindas=10 laiks_ms=3837.7 cpu_ms=3840 lr=2297
+T2 JSON    nr=6 rindas=10 laiks_ms=3785.9 cpu_ms=3790 lr=2297
+T2 XML	   nr=6 rindas=10 laiks_ms=24068 cpu_ms=24060 lr=1229
+T2 XML	   nr=7 rindas=10 laiks_ms=25283.5 cpu_ms=25150 lr=1229
+T2 JSON    nr=7 rindas=10 laiks_ms=3764.1 cpu_ms=3770 lr=2297
 
 PL/SQL procedure successfully completed.
 
-Q1 XML	   nr=0 rindas=300 laiks_ms=65.6 cpu_ms=70 lr=1595
-Q1 JSON    nr=0 rindas=300 laiks_ms=8.8 cpu_ms=10 lr=164
-Q1 XML	   nr=1 rindas=300 laiks_ms=32.2 cpu_ms=30 lr=304
-Q1 JSON    nr=1 rindas=300 laiks_ms=6.3 cpu_ms=10 lr=142
-Q1 JSON    nr=2 rindas=300 laiks_ms=5.7 cpu_ms=10 lr=142
-Q1 XML	   nr=2 rindas=300 laiks_ms=32.4 cpu_ms=30 lr=304
-Q1 XML	   nr=3 rindas=300 laiks_ms=31.7 cpu_ms=30 lr=304
-Q1 JSON    nr=3 rindas=300 laiks_ms=5.8 cpu_ms=10 lr=142
-Q1 JSON    nr=4 rindas=300 laiks_ms=5.6 cpu_ms=10 lr=142
-Q1 XML	   nr=4 rindas=300 laiks_ms=31.4 cpu_ms=30 lr=304
-Q1 XML	   nr=5 rindas=300 laiks_ms=31.7 cpu_ms=30 lr=304
-Q1 JSON    nr=5 rindas=300 laiks_ms=5.9 cpu_ms=0 lr=142
-Q1 JSON    nr=6 rindas=300 laiks_ms=5.7 cpu_ms=10 lr=142
-Q1 XML	   nr=6 rindas=300 laiks_ms=32.6 cpu_ms=30 lr=304
-Q1 XML	   nr=7 rindas=300 laiks_ms=32 cpu_ms=40 lr=304
-Q1 JSON    nr=7 rindas=300 laiks_ms=5.7 cpu_ms=0 lr=142
+SQL> 
+SQL> begin
+  2    MERIT_PARI(p_kods => 'Q1', p_xml_funkcija => 'XMLQuery', p_json_funkcija => 'JSON_OBJECT + JSON_TABLE',
+  3  	 p_apraksts => 'Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē)',
+  4  	 p_xml_sql => q'~select XMLSerialize(CONTENT
+  5  	      XMLQuery('for $v in /viesnica
+  6  			return <kopsavilkums id="{$v/@id}" pilseta="{$v/adrese/pilseta}">
+  7  				 <nosaukums>{$v/nosaukums/text()}</nosaukums>
+  8  				 <numuru_skaits>{count($v/numuri/numurs)}</numuru_skaits>
+  9  				 <min_cena>{min($v/numuri/numurs/cena)}</min_cena>
+ 10  				 <max_cena>{max($v/numuri/numurs/cena)}</max_cena>
+ 11  			       </kopsavilkums>'
+ 12  		       PASSING x.OBJECT_VALUE RETURNING CONTENT) AS CLOB) kopsavilkums
+ 13    from VIESNICAS_XML x~',
+ 14  	 p_json_sql => q'~select JSON_OBJECT(
+ 15  	      'id'	      VALUE j.id,
+ 16  	      'pilseta'       VALUE j.pilseta,
+ 17  	      'nosaukums'     VALUE j.nosaukums,
+ 18  	      'numuru_skaits' VALUE count(*),
+ 19  	      'min_cena'      VALUE min(j.cena),
+ 20  	      'max_cena'      VALUE max(j.cena)
+ 21  	      RETURNING CLOB) kopsavilkums
+ 22    from VIESNICAS_JSON x,
+ 23  	    JSON_TABLE(x.DOKUMENTS, '$'
+ 24  	      COLUMNS (id	 varchar2(10) PATH '$.id',
+ 25  		       pilseta	 varchar2(30) PATH '$.adrese.pilseta',
+ 26  		       nosaukums varchar2(60) PATH '$.nosaukums',
+ 27  		       NESTED PATH '$.numuri[*]' COLUMNS (cena number(8,2) PATH '$.cena'))) j
+ 28   group by x.ID, j.id, j.pilseta, j.nosaukums~',
+ 29  	 p_reizes => 7);
+ 30  end;
+ 31  /
+Q1 XML	   nr=0 rindas=300 laiks_ms=45.9 cpu_ms=50 lr=1598
+Q1 JSON    nr=0 rindas=300 laiks_ms=6.1 cpu_ms=0 lr=183
+Q1 XML	   nr=1 rindas=300 laiks_ms=25.4 cpu_ms=20 lr=304
+Q1 JSON    nr=1 rindas=300 laiks_ms=4.3 cpu_ms=10 lr=158
+Q1 JSON    nr=2 rindas=300 laiks_ms=4.2 cpu_ms=0 lr=158
+Q1 XML	   nr=2 rindas=300 laiks_ms=24.7 cpu_ms=30 lr=304
+Q1 XML	   nr=3 rindas=300 laiks_ms=24.5 cpu_ms=20 lr=304
+Q1 JSON    nr=3 rindas=300 laiks_ms=4.3 cpu_ms=10 lr=158
+Q1 JSON    nr=4 rindas=300 laiks_ms=4.1 cpu_ms=0 lr=158
+Q1 XML	   nr=4 rindas=300 laiks_ms=24.9 cpu_ms=30 lr=304
+Q1 XML	   nr=5 rindas=300 laiks_ms=25 cpu_ms=30 lr=304
+Q1 JSON    nr=5 rindas=300 laiks_ms=4.3 cpu_ms=0 lr=158
+Q1 JSON    nr=6 rindas=300 laiks_ms=4.4 cpu_ms=10 lr=158
+Q1 XML	   nr=6 rindas=300 laiks_ms=28.8 cpu_ms=30 lr=304
+Q1 XML	   nr=7 rindas=300 laiks_ms=24.5 cpu_ms=20 lr=304
+Q1 JSON    nr=7 rindas=300 laiks_ms=4.3 cpu_ms=10 lr=158
 
 PL/SQL procedure successfully completed.
 
-Q2 XML	   nr=0 rindas=3841 laiks_ms=526.4 cpu_ms=520 lr=5677
-Q2 JSON    nr=0 rindas=3841 laiks_ms=57.9 cpu_ms=60 lr=5741
-Q2 XML	   nr=1 rindas=3841 laiks_ms=504.7 cpu_ms=510 lr=4844
-Q2 JSON    nr=1 rindas=3841 laiks_ms=57.6 cpu_ms=60 lr=5722
-Q2 JSON    nr=2 rindas=3841 laiks_ms=54.1 cpu_ms=50 lr=5716
-Q2 XML	   nr=2 rindas=3841 laiks_ms=545.2 cpu_ms=550 lr=4844
-Q2 XML	   nr=3 rindas=3841 laiks_ms=504 cpu_ms=500 lr=4844
-Q2 JSON    nr=3 rindas=3841 laiks_ms=54.8 cpu_ms=50 lr=5716
-Q2 JSON    nr=4 rindas=3841 laiks_ms=60.7 cpu_ms=60 lr=5716
-Q2 XML	   nr=4 rindas=3841 laiks_ms=507.4 cpu_ms=500 lr=4844
-Q2 XML	   nr=5 rindas=3841 laiks_ms=497.8 cpu_ms=500 lr=4844
-Q2 JSON    nr=5 rindas=3841 laiks_ms=55.5 cpu_ms=60 lr=5716
-Q2 JSON    nr=6 rindas=3841 laiks_ms=54.2 cpu_ms=60 lr=5716
-Q2 XML	   nr=6 rindas=3841 laiks_ms=505.2 cpu_ms=500 lr=4844
-Q2 XML	   nr=7 rindas=3841 laiks_ms=501.2 cpu_ms=510 lr=4844
-Q2 JSON    nr=7 rindas=3841 laiks_ms=54.5 cpu_ms=50 lr=5716
+SQL> 
+SQL> begin
+  2    MERIT_PARI(p_kods => 'Q2', p_xml_funkcija => 'XMLQuery + XMLExists', p_json_funkcija => 'JSON_QUERY + JSON_EXISTS',
+  3  	 p_apraksts => 'Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana',
+  4  	 p_xml_sql => q'~select XMLSerialize(CONTENT
+  5  	      XMLQuery('for $r in /rezervacija
+  6  			return <spa_rezervacija id="{$r/@id}" viesnica="{$r/viesnica_id}">
+  7  				 {$r/klients/uzvards, $r/klients/valsts,
+  8  				  $r/pakalpojumi/pakalpojums[@kods="SPA"], $r/summa}
+  9  			       </spa_rezervacija>'
+ 10  		       PASSING rx.DOKUMENTS RETURNING CONTENT) AS CLOB) rezultats
+ 11    from REZERVACIJAS_XML rx
+ 12   where XMLExists('/rezervacija[@statuss="apstiprināta"
+ 13  				    and klients/valsts != "Latvija"
+ 14  				    and pakalpojumi/pakalpojums/@kods = "SPA"]'
+ 15  		      PASSING rx.DOKUMENTS)~',
+ 16  	 p_json_sql => q'~select JSON_OBJECT(
+ 17  	      'id'	 VALUE json_value(rj.DOKUMENTS, '$.id'),
+ 18  	      'viesnica' VALUE json_value(rj.DOKUMENTS, '$.viesnica_id'),
+ 19  	      'uzvards'  VALUE json_value(rj.DOKUMENTS, '$.klients.uzvards'),
+ 20  	      'valsts'	 VALUE json_value(rj.DOKUMENTS, '$.klients.valsts'),
+ 21  	      'spa'	 VALUE json_query(rj.DOKUMENTS, '$.pakalpojumi[*]?(@.kods == "SPA")') FORMAT JSON,
+ 22  	      'summa'	 VALUE json_value(rj.DOKUMENTS, '$.summa' RETURNING number)
+ 23  	      RETURNING CLOB) rezultats
+ 24    from REZERVACIJAS_JSON rj
+ 25   where JSON_EXISTS(rj.DOKUMENTS,
+ 26  	      '$?(@.statuss == "apstiprināta" && @.klients.valsts != "Latvija"
+ 27  		  && @.pakalpojumi[*].kods == "SPA")')~',
+ 28  	 p_reizes => 7);
+ 29  end;
+ 30  /
+Q2 XML	   nr=0 rindas=3841 laiks_ms=385.1 cpu_ms=390 lr=5683
+Q2 JSON    nr=0 rindas=3841 laiks_ms=52.9 cpu_ms=50 lr=5747
+Q2 XML	   nr=1 rindas=3841 laiks_ms=373.6 cpu_ms=370 lr=4844
+Q2 JSON    nr=1 rindas=3841 laiks_ms=53.1 cpu_ms=50 lr=5722
+Q2 JSON    nr=2 rindas=3841 laiks_ms=49.1 cpu_ms=50 lr=5716
+Q2 XML	   nr=2 rindas=3841 laiks_ms=376.2 cpu_ms=380 lr=4844
+Q2 XML	   nr=3 rindas=3841 laiks_ms=379.6 cpu_ms=380 lr=4844
+Q2 JSON    nr=3 rindas=3841 laiks_ms=49.7 cpu_ms=50 lr=5716
+Q2 JSON    nr=4 rindas=3841 laiks_ms=48.5 cpu_ms=50 lr=5716
+Q2 XML	   nr=4 rindas=3841 laiks_ms=374.5 cpu_ms=370 lr=4844
+Q2 XML	   nr=5 rindas=3841 laiks_ms=370.5 cpu_ms=380 lr=4844
+Q2 JSON    nr=5 rindas=3841 laiks_ms=50.2 cpu_ms=50 lr=5716
+Q2 JSON    nr=6 rindas=3841 laiks_ms=48.6 cpu_ms=50 lr=5716
+Q2 XML	   nr=6 rindas=3841 laiks_ms=376 cpu_ms=370 lr=4844
+Q2 XML	   nr=7 rindas=3841 laiks_ms=366.9 cpu_ms=360 lr=4844
+Q2 JSON    nr=7 rindas=3841 laiks_ms=50 cpu_ms=50 lr=5716
 
 PL/SQL procedure successfully completed.
 
-C1 XML	   nr=0 rindas=63 laiks_ms=6.9 cpu_ms=0 lr=103
-C1 JSON    nr=0 rindas=63 laiks_ms=3.4 cpu_ms=10 lr=171
-C1 XML	   nr=1 rindas=63 laiks_ms=2.6 cpu_ms=0 lr=99
-C1 JSON    nr=1 rindas=63 laiks_ms=2.5 cpu_ms=0 lr=148
-C1 JSON    nr=2 rindas=63 laiks_ms=.8 cpu_ms=0 lr=142
-C1 XML	   nr=2 rindas=63 laiks_ms=2.5 cpu_ms=0 lr=99
-C1 XML	   nr=3 rindas=63 laiks_ms=2.5 cpu_ms=10 lr=99
-C1 JSON    nr=3 rindas=63 laiks_ms=.7 cpu_ms=0 lr=142
-C1 JSON    nr=4 rindas=63 laiks_ms=.7 cpu_ms=0 lr=142
-C1 XML	   nr=4 rindas=63 laiks_ms=2.5 cpu_ms=0 lr=99
-C1 XML	   nr=5 rindas=63 laiks_ms=2.4 cpu_ms=10 lr=99
-C1 JSON    nr=5 rindas=63 laiks_ms=.6 cpu_ms=0 lr=142
-C1 JSON    nr=6 rindas=63 laiks_ms=.6 cpu_ms=0 lr=142
-C1 XML	   nr=6 rindas=63 laiks_ms=2.4 cpu_ms=10 lr=99
-C1 XML	   nr=7 rindas=63 laiks_ms=2.4 cpu_ms=0 lr=99
-C1 JSON    nr=7 rindas=63 laiks_ms=.6 cpu_ms=0 lr=142
+SQL> 
+SQL> begin
+  2    MERIT_PARI(p_kods => 'C1', p_xml_funkcija => 'XMLCast', p_json_funkcija => 'JSON_VALUE',
+  3  	 p_apraksts => 'Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana',
+  4  	 p_xml_sql => q'~select XMLCast(XMLQuery('/viesnica/@id' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(10)) id,
+  5  	    XMLCast(XMLQuery('/viesnica/nosaukums' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(60)) nosaukums,
+  6  	    XMLCast(XMLQuery('/viesnica/adrese/pilseta' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(30)) pilseta,
+  7  	    XMLCast(XMLQuery('/viesnica/kontakti/epasts' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(60)) epasts
+  8    from VIESNICAS_XML x
+  9   where XMLCast(XMLQuery('/viesnica/@zvaigznes' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS number) = 5
+ 10  	and XMLCast(XMLQuery('/viesnica/adrese/valsts' PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(30)) = 'Latvija'
+ 11   order by pilseta, nosaukums~',
+ 12  	 p_json_sql => q'~select json_value(x.DOKUMENTS, '$.id' RETURNING varchar2(10)) id,
+ 13  	    json_value(x.DOKUMENTS, '$.nosaukums' RETURNING varchar2(60)) nosaukums,
+ 14  	    json_value(x.DOKUMENTS, '$.adrese.pilseta' RETURNING varchar2(30)) pilseta,
+ 15  	    json_value(x.DOKUMENTS, '$.kontakti.epasts' RETURNING varchar2(60)) epasts
+ 16    from VIESNICAS_JSON x
+ 17   where json_value(x.DOKUMENTS, '$.zvaigznes' RETURNING number) = 5
+ 18  	and json_value(x.DOKUMENTS, '$.adrese.valsts' RETURNING varchar2(30)) = 'Latvija'
+ 19   order by pilseta, nosaukums~',
+ 20  	 p_reizes => 7);
+ 21  end;
+ 22  /
+C1 XML	   nr=0 rindas=63 laiks_ms=5.1 cpu_ms=0 lr=103
+C1 JSON    nr=0 rindas=63 laiks_ms=2.4 cpu_ms=10 lr=187
+C1 XML	   nr=1 rindas=63 laiks_ms=2.2 cpu_ms=0 lr=99
+C1 JSON    nr=1 rindas=63 laiks_ms=1.8 cpu_ms=0 lr=164
+C1 JSON    nr=2 rindas=63 laiks_ms=.5 cpu_ms=0 lr=158
+C1 XML	   nr=2 rindas=63 laiks_ms=2.1 cpu_ms=10 lr=99
+C1 XML	   nr=3 rindas=63 laiks_ms=2 cpu_ms=0 lr=99
+C1 JSON    nr=3 rindas=63 laiks_ms=.7 cpu_ms=0 lr=158
+C1 JSON    nr=4 rindas=63 laiks_ms=.5 cpu_ms=0 lr=158
+C1 XML	   nr=4 rindas=63 laiks_ms=2 cpu_ms=10 lr=99
+C1 XML	   nr=5 rindas=63 laiks_ms=2 cpu_ms=0 lr=99
+C1 JSON    nr=5 rindas=63 laiks_ms=.5 cpu_ms=0 lr=158
+C1 JSON    nr=6 rindas=63 laiks_ms=.4 cpu_ms=0 lr=158
+C1 XML	   nr=6 rindas=63 laiks_ms=2 cpu_ms=0 lr=99
+C1 XML	   nr=7 rindas=63 laiks_ms=2 cpu_ms=10 lr=99
+C1 JSON    nr=7 rindas=63 laiks_ms=.4 cpu_ms=0 lr=158
 
 PL/SQL procedure successfully completed.
 
-C2 XML	   nr=0 rindas=10 laiks_ms=130.6 cpu_ms=130 lr=1134
-C2 JSON    nr=0 rindas=10 laiks_ms=45.4 cpu_ms=40 lr=2149
-C2 XML	   nr=1 rindas=10 laiks_ms=125.8 cpu_ms=130 lr=1130
-C2 JSON    nr=1 rindas=10 laiks_ms=47.8 cpu_ms=50 lr=2147
-C2 JSON    nr=2 rindas=10 laiks_ms=42.4 cpu_ms=40 lr=2139
-C2 XML	   nr=2 rindas=10 laiks_ms=126.1 cpu_ms=130 lr=1130
-C2 XML	   nr=3 rindas=10 laiks_ms=126.3 cpu_ms=130 lr=1130
-C2 JSON    nr=3 rindas=10 laiks_ms=43.5 cpu_ms=40 lr=2139
-C2 JSON    nr=4 rindas=10 laiks_ms=42 cpu_ms=40 lr=2139
-C2 XML	   nr=4 rindas=10 laiks_ms=129.1 cpu_ms=130 lr=1130
-C2 XML	   nr=5 rindas=10 laiks_ms=127.3 cpu_ms=130 lr=1130
-C2 JSON    nr=5 rindas=10 laiks_ms=42.3 cpu_ms=40 lr=2139
-C2 JSON    nr=6 rindas=10 laiks_ms=42.7 cpu_ms=50 lr=2139
-C2 XML	   nr=6 rindas=10 laiks_ms=127.9 cpu_ms=130 lr=1130
-C2 XML	   nr=7 rindas=10 laiks_ms=129.3 cpu_ms=130 lr=1130
-C2 JSON    nr=7 rindas=10 laiks_ms=41.9 cpu_ms=40 lr=2139
+SQL> 
+SQL> begin
+  2    MERIT_PARI(p_kods => 'C2', p_xml_funkcija => 'XMLCast', p_json_funkcija => 'JSON_VALUE',
+  3  	 p_apraksts => 'Apstiprināto rezervāciju agregācija pa klientu valstīm (visi 30 000 dokumenti)',
+  4  	 p_xml_sql => q'~select XMLCast(XMLQuery('/rezervacija/klients/valsts' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(30)) valsts,
+  5  	    count(*) skaits,
+  6  	    sum(XMLCast(XMLQuery('/rezervacija/summa' PASSING rx.DOKUMENTS RETURNING CONTENT) AS number(12,2))) kopsumma,
+  7  	    round(avg(XMLCast(XMLQuery('/rezervacija/periods/naktis' PASSING rx.DOKUMENTS RETURNING CONTENT) AS number)), 2) vid_naktis
+  8    from REZERVACIJAS_XML rx
+  9   where XMLCast(XMLQuery('/rezervacija/@statuss' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(20)) = 'apstiprināta'
+ 10   group by XMLCast(XMLQuery('/rezervacija/klients/valsts' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(30))
+ 11   order by kopsumma desc~',
+ 12  	 p_json_sql => q'~select json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30)) valsts,
+ 13  	    count(*) skaits,
+ 14  	    sum(json_value(rj.DOKUMENTS, '$.summa' RETURNING number(12,2))) kopsumma,
+ 15  	    round(avg(json_value(rj.DOKUMENTS, '$.periods.naktis' RETURNING number)), 2) vid_naktis
+ 16    from REZERVACIJAS_JSON rj
+ 17   where json_value(rj.DOKUMENTS, '$.statuss' RETURNING varchar2(20)) = 'apstiprināta'
+ 18   group by json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30))
+ 19   order by kopsumma desc~',
+ 20  	 p_reizes => 7);
+ 21  end;
+ 22  /
+C2 XML	   nr=0 rindas=10 laiks_ms=110.6 cpu_ms=110 lr=1134
+C2 JSON    nr=0 rindas=10 laiks_ms=40.2 cpu_ms=40 lr=2149
+C2 XML	   nr=1 rindas=10 laiks_ms=109.3 cpu_ms=110 lr=1130
+C2 JSON    nr=1 rindas=10 laiks_ms=39 cpu_ms=40 lr=2147
+C2 JSON    nr=2 rindas=10 laiks_ms=36 cpu_ms=40 lr=2139
+C2 XML	   nr=2 rindas=10 laiks_ms=108.2 cpu_ms=110 lr=1130
+C2 XML	   nr=3 rindas=10 laiks_ms=112.4 cpu_ms=110 lr=1130
+C2 JSON    nr=3 rindas=10 laiks_ms=36.3 cpu_ms=40 lr=2139
+C2 JSON    nr=4 rindas=10 laiks_ms=35.7 cpu_ms=40 lr=2139
+C2 XML	   nr=4 rindas=10 laiks_ms=107.8 cpu_ms=110 lr=1130
+C2 XML	   nr=5 rindas=10 laiks_ms=108.3 cpu_ms=110 lr=1130
+C2 JSON    nr=5 rindas=10 laiks_ms=36.4 cpu_ms=30 lr=2139
+C2 JSON    nr=6 rindas=10 laiks_ms=36 cpu_ms=30 lr=2139
+C2 XML	   nr=6 rindas=10 laiks_ms=109 cpu_ms=110 lr=1130
+C2 XML	   nr=7 rindas=10 laiks_ms=107 cpu_ms=110 lr=1130
+C2 JSON    nr=7 rindas=10 laiks_ms=37.2 cpu_ms=40 lr=2139
 
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

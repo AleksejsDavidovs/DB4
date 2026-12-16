@@ -1,10 +1,69 @@
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:55 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:55 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set sqlblanklines on
+SQL> set linesize 250 pagesize 200 long 4000 longchunksize 4000
+SQL> set trimspool on tab off
+SQL> set timing on
+SQL> whenever sqlerror continue
+SQL> 
+SQL> column NOSAUKUMS format a22
+SQL> column PILSETA format a12
+SQL> column TIPS format a12
+SQL> column KOPSAVILKUMS format a200
+SQL> column REZULTATS format a200
+SQL> column EPASTS format a28
+SQL> column VALSTS format a16
+SQL> column ID format a8
+SQL> 
+SQL> prompt ===== T1 (JSON_TABLE): 4-5 zvaigžņu viesnīcu numuri ar cenu virs 150 EUR (ligzdota kolekcija) =====
 ===== T1 (JSON_TABLE): 4-5 zvaigžņu viesnīcu numuri ar cenu virs 150 EUR (ligzdota kolekcija) =====
+SQL> select count(*) RINDU_SKAITS from (
+  2  select j.nosaukums, j.pilseta, j.zvaigznes, j.nr, j.tips, j.cena
+  3    from VIESNICAS_JSON x,
+  4         JSON_TABLE(x.DOKUMENTS, '$'
+  5           COLUMNS (nosaukums varchar2(60) PATH '$.nosaukums',
+  6                    pilseta   varchar2(30) PATH '$.adrese.pilseta',
+  7                    zvaigznes number(1)    PATH '$.zvaigznes',
+  8                    NESTED PATH '$.numuri[*]'
+  9                      COLUMNS (nr   number(4)    PATH '$.nr',
+ 10                               tips varchar2(20) PATH '$.tips',
+ 11                               cena number(8,2)  PATH '$.cena'))) j
+ 12   where j.zvaigznes >= 4
+ 13     and j.cena > 150
+ 14   order by j.cena desc, j.nosaukums, j.nr
+ 15  );
 
 RINDU_SKAITS
 ------------
         1181
 
 Elapsed: 00:00:00.01
+SQL> select * from (
+  2  select j.nosaukums, j.pilseta, j.zvaigznes, j.nr, j.tips, j.cena
+  3    from VIESNICAS_JSON x,
+  4         JSON_TABLE(x.DOKUMENTS, '$'
+  5           COLUMNS (nosaukums varchar2(60) PATH '$.nosaukums',
+  6                    pilseta   varchar2(30) PATH '$.adrese.pilseta',
+  7                    zvaigznes number(1)    PATH '$.zvaigznes',
+  8                    NESTED PATH '$.numuri[*]'
+  9                      COLUMNS (nr   number(4)    PATH '$.nr',
+ 10                               tips varchar2(20) PATH '$.tips',
+ 11                               cena number(8,2)  PATH '$.cena'))) j
+ 12   where j.zvaigznes >= 4
+ 13     and j.cena > 150
+ 14   order by j.cena desc, j.nosaukums, j.nr
+ 15  ) fetch first 8 rows only;
 
 NOSAUKUMS              PILSETA       ZVAIGZNES         NR TIPS               CENA
 ---------------------- ------------ ---------- ---------- ------------ ----------
@@ -20,13 +79,51 @@ Jūras Osta             Jūrmala               5        734 Lukss            343
 8 rows selected.
 
 Elapsed: 00:00:00.00
+SQL> 
+SQL> prompt ===== T2 (JSON_TABLE): Apstiprināto rezervāciju ieņēmumi pa pilsētām (divu dokumentu tabulu savienojums) =====
 ===== T2 (JSON_TABLE): Apstiprināto rezervāciju ieņēmumi pa pilsētām (divu dokumentu tabulu savienojums) =====
+SQL> select count(*) RINDU_SKAITS from (
+  2  select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+  3         round(avg(r.naktis), 2) vid_naktis
+  4    from REZERVACIJAS_JSON rj,
+  5         JSON_TABLE(rj.DOKUMENTS, '$'
+  6           COLUMNS (viesnica_id varchar2(10) PATH '$.viesnica_id',
+  7                    statuss     varchar2(20) PATH '$.statuss',
+  8                    naktis      number(3)    PATH '$.periods.naktis',
+  9                    summa       number(10,2) PATH '$.summa')) r,
+ 10         VIESNICAS_JSON vj,
+ 11         JSON_TABLE(vj.DOKUMENTS, '$'
+ 12           COLUMNS (id      varchar2(10) PATH '$.id',
+ 13                    pilseta varchar2(30) PATH '$.adrese.pilseta')) v
+ 14   where r.viesnica_id = v.id
+ 15     and r.statuss = 'apstiprināta'
+ 16   group by v.pilseta
+ 17   order by kopsumma desc
+ 18  );
 
 RINDU_SKAITS
 ------------
           10
 
-Elapsed: 00:00:04.52
+Elapsed: 00:00:03.61
+SQL> select * from (
+  2  select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+  3         round(avg(r.naktis), 2) vid_naktis
+  4    from REZERVACIJAS_JSON rj,
+  5         JSON_TABLE(rj.DOKUMENTS, '$'
+  6           COLUMNS (viesnica_id varchar2(10) PATH '$.viesnica_id',
+  7                    statuss     varchar2(20) PATH '$.statuss',
+  8                    naktis      number(3)    PATH '$.periods.naktis',
+  9                    summa       number(10,2) PATH '$.summa')) r,
+ 10         VIESNICAS_JSON vj,
+ 11         JSON_TABLE(vj.DOKUMENTS, '$'
+ 12           COLUMNS (id      varchar2(10) PATH '$.id',
+ 13                    pilseta varchar2(30) PATH '$.adrese.pilseta')) v
+ 14   where r.viesnica_id = v.id
+ 15     and r.statuss = 'apstiprināta'
+ 16   group by v.pilseta
+ 17   order by kopsumma desc
+ 18  ) fetch first 8 rows only;
 
 PILSETA      REZERVACIJU_SKAITS   KOPSUMMA VID_NAKTIS
 ------------ ------------------ ---------- ----------
@@ -41,14 +138,50 @@ Liepāja                    1788 1598633.46       5.45
 
 8 rows selected.
 
-Elapsed: 00:00:04.64
+Elapsed: 00:00:03.60
+SQL> 
+SQL> prompt ===== Q1 (JSON_OBJECT + JSON_TABLE): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
 ===== Q1 (JSON_OBJECT + JSON_TABLE): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
+SQL> select count(*) RINDU_SKAITS from (
+  2  select JSON_OBJECT(
+  3           'id'            VALUE j.id,
+  4           'pilseta'       VALUE j.pilseta,
+  5           'nosaukums'     VALUE j.nosaukums,
+  6           'numuru_skaits' VALUE count(*),
+  7           'min_cena'      VALUE min(j.cena),
+  8           'max_cena'      VALUE max(j.cena)
+  9           RETURNING CLOB) kopsavilkums
+ 10    from VIESNICAS_JSON x,
+ 11         JSON_TABLE(x.DOKUMENTS, '$'
+ 12           COLUMNS (id        varchar2(10) PATH '$.id',
+ 13                    pilseta   varchar2(30) PATH '$.adrese.pilseta',
+ 14                    nosaukums varchar2(60) PATH '$.nosaukums',
+ 15                    NESTED PATH '$.numuri[*]' COLUMNS (cena number(8,2) PATH '$.cena'))) j
+ 16   group by x.ID, j.id, j.pilseta, j.nosaukums
+ 17  );
 
 RINDU_SKAITS
 ------------
          300
 
-Elapsed: 00:00:00.02
+Elapsed: 00:00:00.01
+SQL> select * from (
+  2  select JSON_OBJECT(
+  3           'id'            VALUE j.id,
+  4           'pilseta'       VALUE j.pilseta,
+  5           'nosaukums'     VALUE j.nosaukums,
+  6           'numuru_skaits' VALUE count(*),
+  7           'min_cena'      VALUE min(j.cena),
+  8           'max_cena'      VALUE max(j.cena)
+  9           RETURNING CLOB) kopsavilkums
+ 10    from VIESNICAS_JSON x,
+ 11         JSON_TABLE(x.DOKUMENTS, '$'
+ 12           COLUMNS (id        varchar2(10) PATH '$.id',
+ 13                    pilseta   varchar2(30) PATH '$.adrese.pilseta',
+ 14                    nosaukums varchar2(60) PATH '$.nosaukums',
+ 15                    NESTED PATH '$.numuri[*]' COLUMNS (cena number(8,2) PATH '$.cena'))) j
+ 16   group by x.ID, j.id, j.pilseta, j.nosaukums
+ 17  ) fetch first 8 rows only;
 
 KOPSAVILKUMS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -63,36 +196,88 @@ KOPSAVILKUMS
 
 8 rows selected.
 
-Elapsed: 00:00:00.01
+Elapsed: 00:00:00.00
+SQL> 
+SQL> prompt ===== Q2 (JSON_QUERY + JSON_EXISTS): Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana =====
 ===== Q2 (JSON_QUERY + JSON_EXISTS): Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana =====
+SQL> select count(*) RINDU_SKAITS from (
+  2  select JSON_OBJECT(
+  3           'id'       VALUE json_value(rj.DOKUMENTS, '$.id'),
+  4           'viesnica' VALUE json_value(rj.DOKUMENTS, '$.viesnica_id'),
+  5           'uzvards'  VALUE json_value(rj.DOKUMENTS, '$.klients.uzvards'),
+  6           'valsts'   VALUE json_value(rj.DOKUMENTS, '$.klients.valsts'),
+  7           'spa'      VALUE json_query(rj.DOKUMENTS, '$.pakalpojumi[*]?(@.kods == "SPA")') FORMAT JSON,
+  8           'summa'    VALUE json_value(rj.DOKUMENTS, '$.summa' RETURNING number)
+  9           RETURNING CLOB) rezultats
+ 10    from REZERVACIJAS_JSON rj
+ 11   where JSON_EXISTS(rj.DOKUMENTS,
+ 12           '$?(@.statuss == "apstiprināta" && @.klients.valsts != "Latvija"
+ 13               && @.pakalpojumi[*].kods == "SPA")')
+ 14  );
 
 RINDU_SKAITS
 ------------
         3841
 
-Elapsed: 00:00:00.05
+Elapsed: 00:00:00.03
+SQL> select * from (
+  2  select JSON_OBJECT(
+  3           'id'       VALUE json_value(rj.DOKUMENTS, '$.id'),
+  4           'viesnica' VALUE json_value(rj.DOKUMENTS, '$.viesnica_id'),
+  5           'uzvards'  VALUE json_value(rj.DOKUMENTS, '$.klients.uzvards'),
+  6           'valsts'   VALUE json_value(rj.DOKUMENTS, '$.klients.valsts'),
+  7           'spa'      VALUE json_query(rj.DOKUMENTS, '$.pakalpojumi[*]?(@.kods == "SPA")') FORMAT JSON,
+  8           'summa'    VALUE json_value(rj.DOKUMENTS, '$.summa' RETURNING number)
+  9           RETURNING CLOB) rezultats
+ 10    from REZERVACIJAS_JSON rj
+ 11   where JSON_EXISTS(rj.DOKUMENTS,
+ 12           '$?(@.statuss == "apstiprināta" && @.klients.valsts != "Latvija"
+ 13               && @.pakalpojumi[*].kods == "SPA")')
+ 14  ) fetch first 8 rows only;
 
 REZULTATS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-{"id":"R0000068","viesnica":"V0047","uzvards":"Johansson","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":335.4}
-{"id":"R0000071","viesnica":"V0172","uzvards":"Jansons","valsts":"Francija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1653.3}
 {"id":"R0000011","viesnica":"V0037","uzvards":"Krūmiņš","valsts":"Lielbritānija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":528.04}
-{"id":"R0000019","viesnica":"V0008","uzvards":"Vītola","valsts":"Francija","spa":{"kods":"SPA","daudzums":3,"cena":45},"summa":2718.3}
 {"id":"R0000049","viesnica":"V0257","uzvards":"Johansson","valsts":"Lietuva","spa":{"kods":"SPA","daudzums":9,"cena":45},"summa":925.84}
 {"id":"R0000053","viesnica":"V0234","uzvards":"Kļaviņš","valsts":"Francija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":362.6}
 {"id":"R0000054","viesnica":"V0110","uzvards":"Zariņa","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1005.42}
-{"id":"R0000098","viesnica":"V0158","uzvards":"Bērziņš","valsts":"Norvēģija","spa":{"kods":"SPA","daudzums":15,"cena":45},"summa":1783}
+{"id":"R0000068","viesnica":"V0047","uzvards":"Johansson","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":335.4}
+{"id":"R0000071","viesnica":"V0172","uzvards":"Jansons","valsts":"Francija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1653.3}
+{"id":"R0000019","viesnica":"V0008","uzvards":"Vītola","valsts":"Francija","spa":{"kods":"SPA","daudzums":3,"cena":45},"summa":2718.3}
+{"id":"R0000161","viesnica":"V0056","uzvards":"Smith","valsts":"Vācija","spa":{"kods":"SPA","daudzums":2,"cena":45},"summa":1009.4}
 
 8 rows selected.
 
 Elapsed: 00:00:00.01
+SQL> 
+SQL> prompt ===== C1 (JSON_VALUE): Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana =====
 ===== C1 (JSON_VALUE): Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana =====
+SQL> select count(*) RINDU_SKAITS from (
+  2  select json_value(x.DOKUMENTS, '$.id' RETURNING varchar2(10)) id,
+  3         json_value(x.DOKUMENTS, '$.nosaukums' RETURNING varchar2(60)) nosaukums,
+  4         json_value(x.DOKUMENTS, '$.adrese.pilseta' RETURNING varchar2(30)) pilseta,
+  5         json_value(x.DOKUMENTS, '$.kontakti.epasts' RETURNING varchar2(60)) epasts
+  6    from VIESNICAS_JSON x
+  7   where json_value(x.DOKUMENTS, '$.zvaigznes' RETURNING number) = 5
+  8     and json_value(x.DOKUMENTS, '$.adrese.valsts' RETURNING varchar2(30)) = 'Latvija'
+  9   order by pilseta, nosaukums
+ 10  );
 
 RINDU_SKAITS
 ------------
           63
 
 Elapsed: 00:00:00.00
+SQL> select * from (
+  2  select json_value(x.DOKUMENTS, '$.id' RETURNING varchar2(10)) id,
+  3         json_value(x.DOKUMENTS, '$.nosaukums' RETURNING varchar2(60)) nosaukums,
+  4         json_value(x.DOKUMENTS, '$.adrese.pilseta' RETURNING varchar2(30)) pilseta,
+  5         json_value(x.DOKUMENTS, '$.kontakti.epasts' RETURNING varchar2(60)) epasts
+  6    from VIESNICAS_JSON x
+  7   where json_value(x.DOKUMENTS, '$.zvaigznes' RETURNING number) = 5
+  8     and json_value(x.DOKUMENTS, '$.adrese.valsts' RETURNING varchar2(30)) = 'Latvija'
+  9   order by pilseta, nosaukums
+ 10  ) fetch first 8 rows only;
 
 ID       NOSAUKUMS              PILSETA      EPASTS
 -------- ---------------------- ------------ ----------------------------
@@ -107,14 +292,36 @@ V0117    Vecpilsētas Rezidence  Cēsis        info@viesnica0117.lv
 
 8 rows selected.
 
-Elapsed: 00:00:00.01
+Elapsed: 00:00:00.00
+SQL> 
+SQL> prompt ===== C2 (JSON_VALUE): Apstiprināto rezervāciju agregācija pa klientu valstīm (visi 30 000 dokumenti) =====
 ===== C2 (JSON_VALUE): Apstiprināto rezervāciju agregācija pa klientu valstīm (visi 30 000 dokumenti) =====
+SQL> select count(*) RINDU_SKAITS from (
+  2  select json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30)) valsts,
+  3         count(*) skaits,
+  4         sum(json_value(rj.DOKUMENTS, '$.summa' RETURNING number(12,2))) kopsumma,
+  5         round(avg(json_value(rj.DOKUMENTS, '$.periods.naktis' RETURNING number)), 2) vid_naktis
+  6    from REZERVACIJAS_JSON rj
+  7   where json_value(rj.DOKUMENTS, '$.statuss' RETURNING varchar2(20)) = 'apstiprināta'
+  8   group by json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30))
+  9   order by kopsumma desc
+ 10  );
 
 RINDU_SKAITS
 ------------
           10
 
-Elapsed: 00:00:00.05
+Elapsed: 00:00:00.03
+SQL> select * from (
+  2  select json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30)) valsts,
+  3         count(*) skaits,
+  4         sum(json_value(rj.DOKUMENTS, '$.summa' RETURNING number(12,2))) kopsumma,
+  5         round(avg(json_value(rj.DOKUMENTS, '$.periods.naktis' RETURNING number)), 2) vid_naktis
+  6    from REZERVACIJAS_JSON rj
+  7   where json_value(rj.DOKUMENTS, '$.statuss' RETURNING varchar2(20)) = 'apstiprināta'
+  8   group by json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30))
+  9   order by kopsumma desc
+ 10  ) fetch first 8 rows only;
 
 VALSTS               SKAITS   KOPSUMMA VID_NAKTIS
 ---------------- ---------- ---------- ----------
@@ -129,4 +336,8 @@ Lielbritānija          1722 1464730.93       5.55
 
 8 rows selected.
 
-Elapsed: 00:00:00.05
+Elapsed: 00:00:00.02
+SQL> 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

@@ -1,7 +1,43 @@
+
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:31:51 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:28:03 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set sqlblanklines on
+SQL> set linesize 200 pagesize 500
+SQL> whenever sqlerror continue
+SQL> 
+SQL> prompt ===== T2 XML izpildes plāns =====
 ===== T2 XML izpildes plāns =====
+SQL> explain plan for
+  2  select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+  3  	    round(avg(r.naktis), 2) vid_naktis
+  4    from REZERVACIJAS_XML rx,
+  5  	    XMLTable('/rezervacija' PASSING rx.DOKUMENTS
+  6  	      COLUMNS viesnica_id varchar2(10)	PATH 'viesnica_id',
+  7  		      statuss	  varchar2(20)	PATH '@statuss',
+  8  		      naktis	  number(3)	PATH 'periods/naktis',
+  9  		      summa	  number(10,2)	PATH 'summa') r,
+ 10  	    VIESNICAS_XML vx,
+ 11  	    XMLTable('/viesnica' PASSING vx.OBJECT_VALUE
+ 12  	      COLUMNS id      varchar2(10) PATH '@id',
+ 13  		      pilseta varchar2(30) PATH 'adrese/pilseta') v
+ 14   where r.viesnica_id = v.id
+ 15  	and r.statuss = 'apstiprināta'
+ 16   group by v.pilseta
+ 17   order by kopsumma desc;
 
 Explained.
 
+SQL> select plan_table_output from table(dbms_xplan.display(null, null, 'BASIC +PREDICATE +COST +ROWS'));
 
 PLAN_TABLE_OUTPUT
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -14,12 +50,12 @@ Plan hash value: 3491175759
 |   1 |  SORT ORDER BY		|		   |	57G|	19G  (2)|
 |   2 |   HASH GROUP BY 	|		   |	57G|	19G  (2)|
 |   3 |    NESTED LOOPS 	|		   |	57G|	19G  (2)|
-|   4 |     MERGE JOIN CARTESIAN|		   |   705M|	63M  (1)|
+|   4 |     MERGE JOIN CARTESIAN|		   |   702M|	63M  (1)|
 |   5 |      NESTED LOOPS	|		   |  2450K|   820K  (1)|
 |   6 |       TABLE ACCESS FULL | REZERVACIJAS_XML | 30000 |   308   (1)|
 |*  7 |       XPATH EVALUATION	|		   |	   |		|
-|   8 |      BUFFER SORT	|		   |   288 |	63M  (1)|
-|   9 |       TABLE ACCESS FULL | VIESNICAS_XML    |   288 |	26   (0)|
+|   8 |      BUFFER SORT	|		   |   287 |	63M  (1)|
+|   9 |       TABLE ACCESS FULL | VIESNICAS_XML    |   287 |	26   (0)|
 |* 10 |     XPATH EVALUATION	|		   |	   |		|
 -------------------------------------------------------------------------
 
@@ -32,10 +68,30 @@ Predicate Information (identified by operation id):
 
 24 rows selected.
 
+SQL> 
+SQL> prompt ===== T2 JSON izpildes plāns =====
 ===== T2 JSON izpildes plāns =====
+SQL> explain plan for
+  2  select v.pilseta, count(*) rezervaciju_skaits, sum(r.summa) kopsumma,
+  3  	    round(avg(r.naktis), 2) vid_naktis
+  4    from REZERVACIJAS_JSON rj,
+  5  	    JSON_TABLE(rj.DOKUMENTS, '$'
+  6  	      COLUMNS (viesnica_id varchar2(10) PATH '$.viesnica_id',
+  7  		       statuss	   varchar2(20) PATH '$.statuss',
+  8  		       naktis	   number(3)	PATH '$.periods.naktis',
+  9  		       summa	   number(10,2) PATH '$.summa')) r,
+ 10  	    VIESNICAS_JSON vj,
+ 11  	    JSON_TABLE(vj.DOKUMENTS, '$'
+ 12  	      COLUMNS (id      varchar2(10) PATH '$.id',
+ 13  		       pilseta varchar2(30) PATH '$.adrese.pilseta')) v
+ 14   where r.viesnica_id = v.id
+ 15  	and r.statuss = 'apstiprināta'
+ 16   group by v.pilseta
+ 17   order by kopsumma desc;
 
 Explained.
 
+SQL> select plan_table_output from table(dbms_xplan.display(null, null, 'BASIC +PREDICATE +COST +ROWS'));
 
 PLAN_TABLE_OUTPUT
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -69,10 +125,22 @@ Predicate Information (identified by operation id):
 
 27 rows selected.
 
+SQL> 
+SQL> prompt ===== C2 XML izpildes plāns =====
 ===== C2 XML izpildes plāns =====
+SQL> explain plan for
+  2  select XMLCast(XMLQuery('/rezervacija/klients/valsts' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(30)) valsts,
+  3  	    count(*) skaits,
+  4  	    sum(XMLCast(XMLQuery('/rezervacija/summa' PASSING rx.DOKUMENTS RETURNING CONTENT) AS number(12,2))) kopsumma,
+  5  	    round(avg(XMLCast(XMLQuery('/rezervacija/periods/naktis' PASSING rx.DOKUMENTS RETURNING CONTENT) AS number)), 2) vid_naktis
+  6    from REZERVACIJAS_XML rx
+  7   where XMLCast(XMLQuery('/rezervacija/@statuss' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(20)) = 'apstiprināta'
+  8   group by XMLCast(XMLQuery('/rezervacija/klients/valsts' PASSING rx.DOKUMENTS RETURNING CONTENT) AS varchar2(30))
+  9   order by kopsumma desc;
 
 Explained.
 
+SQL> select plan_table_output from table(dbms_xplan.display(null, null, 'BASIC +PREDICATE +COST +ROWS'));
 
 PLAN_TABLE_OUTPUT
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -96,10 +164,22 @@ Predicate Information (identified by operation id):
 
 17 rows selected.
 
+SQL> 
+SQL> prompt ===== C2 JSON izpildes plāns =====
 ===== C2 JSON izpildes plāns =====
+SQL> explain plan for
+  2  select json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30)) valsts,
+  3  	    count(*) skaits,
+  4  	    sum(json_value(rj.DOKUMENTS, '$.summa' RETURNING number(12,2))) kopsumma,
+  5  	    round(avg(json_value(rj.DOKUMENTS, '$.periods.naktis' RETURNING number)), 2) vid_naktis
+  6    from REZERVACIJAS_JSON rj
+  7   where json_value(rj.DOKUMENTS, '$.statuss' RETURNING varchar2(20)) = 'apstiprināta'
+  8   group by json_value(rj.DOKUMENTS, '$.klients.valsts' RETURNING varchar2(30))
+  9   order by kopsumma desc;
 
 Explained.
 
+SQL> select plan_table_output from table(dbms_xplan.display(null, null, 'BASIC +PREDICATE +COST +ROWS'));
 
 PLAN_TABLE_OUTPUT
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -125,3 +205,7 @@ Predicate Information (identified by operation id):
 
 19 rows selected.
 
+SQL> 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

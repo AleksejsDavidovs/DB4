@@ -1,8 +1,36 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:55 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:55 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 220 pagesize 200 long 4000 longchunksize 4000
+SQL> set trimspool on tab off
+SQL> column NOSAUKUMS format a26
+SQL> column PILSETA format a12
+SQL> column ADRESE format a110
+SQL> column NUMURS2 format a110
+SQL> column TIPI format a80
+SQL> column ERTIBAS format a60
+SQL> column JSON_DOKUMENTS format a200
+SQL> whenever sqlerror continue
+SQL> 
+SQL> -- Punktu notācija (vienkāršā sintakse)
+SQL> select v.DOKUMENTS.nosaukums NOSAUKUMS, v.DOKUMENTS.adrese ADRESE
+  2    from VIESNICAS_JSON v where v.ID = 'V0001';
+
 NOSAUKUMS                  ADRESE
 -------------------------- --------------------------------------------------------------------------------------------------------------
 Rīgas Pērle                {"iela":"Brīvības iela 10","pilseta":"Rīga","pasta_indekss":"LV-1010","valsts":"Latvija"}
 
+SQL> select v.DOKUMENTS.numuri[1] NUMURS2 from VIESNICAS_JSON v where v.ID = 'V0001';
 
 NUMURS2
 --------------------------------------------------------------------------------------------------------------
@@ -10,21 +38,33 @@ NUMURS2
 }
 
 
+SQL> select v.DOKUMENTS.numuri[*].tips TIPI from VIESNICAS_JSON v where v.ID = 'V0001';
 
 TIPI
 --------------------------------------------------------------------------------
 ["Standarta","Komforta","Lukss"]
 
+SQL> select v.DOKUMENTS.numuri.size() NUMURU_SKAITS from VIESNICAS_JSON v where v.ID = 'V0001';
 
 NUMURU_SKAITS
 -------------
             3
 
+SQL> 
+SQL> -- JSON_VALUE ar RETURNING
+SQL> select json_value(DOKUMENTS, '$.nosaukums') NOSAUKUMS,
+  2         json_value(DOKUMENTS, '$.zvaigznes' RETURNING number) ZVAIGZNES,
+  3         json_value(DOKUMENTS, '$.numuri[2].cena' RETURNING number) TRESA_NUMURA_CENA
+  4    from VIESNICAS_JSON where ID = 'V0001';
 
 NOSAUKUMS                   ZVAIGZNES TRESA_NUMURA_CENA
 -------------------------- ---------- -----------------
 Rīgas Pērle                         4               240
 
+SQL> 
+SQL> -- JSON_QUERY ar WRAPPER
+SQL> select json_query(DOKUMENTS, '$.numuri[*].ertibas[*]' WITH WRAPPER) ERTIBAS
+  2    from VIESNICAS_JSON where ID = 'V0001';
 
 ERTIBAS
 ------------------------------------------------------------
@@ -32,29 +72,51 @@ ERTIBAS
 ","Džakuzi"]
 
 
+SQL> select json_query(DOKUMENTS, '$.numuri[*]?(@.cena > 100).nr' WITH WRAPPER) ERTIBAS
+  2    from VIESNICAS_JSON where ID = 'V0001';
 
 ERTIBAS
 ------------------------------------------------------------
 [205,501]
 
+SQL> 
+SQL> -- JSON_EXISTS ar filtru
+SQL> select count(*) AR_SPA from VIESNICAS_JSON
+  2   where json_exists(DOKUMENTS, '$.pakalpojumi[*]?(@.kods == "SPA")');
 
     AR_SPA
 ----------
        203
 
+SQL> select count(*) RIGA_5_ZVAIGZNES from VIESNICAS_JSON
+  2   where json_exists(DOKUMENTS, '$?(@.zvaigznes == 5 && @.adrese.pilseta == "Rīga")');
 
 RIGA_5_ZVAIGZNES
 ----------------
               11
 
+SQL> 
+SQL> -- JSON -> relāciju dati: skats ar JSON_TABLE (analogs 8. uzdevumam)
+SQL> create or replace view V_NUMURI_JSON_REL as
+  2  select j.*
+  3    from VIESNICAS_JSON v,
+  4         JSON_TABLE(v.DOKUMENTS, '$'
+  5           COLUMNS (VIESNICA_ID varchar2(10) PATH '$.id',
+  6                    NESTED PATH '$.numuri[*]'
+  7                      COLUMNS (NR number(4) PATH '$.nr', TIPS varchar2(20) PATH '$.tips',
+  8                               STAVS number(2) PATH '$.stavs', VIETAS number(2) PATH '$.vietas',
+  9                               CENA number(8,2) PATH '$.cena',
+ 10                               ERTIBU_SKAITS number(2) PATH '$.ertibas.size()'))) j;
 
 View created.
 
+SQL> select count(*) NUMURI_NO_JSON from V_NUMURI_JSON_REL;
 
 NUMURI_NO_JSON
 --------------
           7587
 
+SQL> select * from V_NUMURI_JSON_REL where VIESNICA_ID = 'V0001' order by NR;
 
 VIESNICA_I         NR TIPS                      STAVS     VIETAS       CENA ERTIBU_SKAITS
 ---------- ---------- -------------------- ---------- ---------- ---------- -------------
@@ -62,11 +124,28 @@ V0001             101 Standarta                     1          2         75     
 V0001             205 Komforta                      2          2        110             3
 V0001             501 Lukss                         5          4        240             4
 
+SQL> 
+SQL> -- Pārbaude: XML un JSON transformācijas dod identiskus relāciju datus
+SQL> select count(*) ATSKIRIGAS_RINDAS from (
+  2    select VIESNICA_ID, NR, TIPS, STAVS, VIETAS, CENA, ERTIBU_SKAITS from V_NUMURI_JSON_REL
+  3    minus
+  4    select VIESNICA_ID, NR, TIPS, STAVS, VIETAS, CENA, ERTIBU_SKAITS from NUMURI_REL);
 
 ATSKIRIGAS_RINDAS
 -----------------
                 0
 
+SQL> 
+SQL> -- Relāciju dati -> JSON (analogs 9. uzdevumam): JSON_OBJECT, JSON_ARRAYAGG
+SQL> select json_serialize(
+  2           JSON_OBJECT('id' value v.ID, 'nosaukums' value v.NOSAUKUMS, 'pilseta' value v.PILSETA,
+  3                       'numuri' value (select JSON_ARRAYAGG(
+  4                                                JSON_OBJECT('nr' value n.NR, 'tips' value n.TIPS, 'cena' value n.CENA)
+  5                                                order by n.NR returning clob)
+  6                                         from NUMURI_REL n where n.VIESNICA_ID = v.ID)
+  7                       returning clob)
+  8           returning clob pretty) JSON_DOKUMENTS
+  9    from VIESNICAS_REL v where v.ID = 'V0001';
 
 JSON_DOKUMENTS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -95,3 +174,6 @@ JSON_DOKUMENTS
 }
 
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

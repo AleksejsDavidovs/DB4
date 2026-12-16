@@ -1,13 +1,36 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:03 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:02 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set verify off
+SQL> set linesize 200 pagesize 200
+SQL> column TABULA format a20
+SQL> column FORMATS format a6
+SQL> column METODE format a12
+SQL> column SEGMENTS format a30
+SQL> whenever sqlerror continue
+SQL> 
+SQL> select count(*) VIESNICAS_XML from VIESNICAS_XML;
+
 VIESNICAS_XML
 -------------
 	  300
 
+SQL> select count(*) VIESNICAS_JSON from VIESNICAS_JSON;
 
 VIESNICAS_JSON
 --------------
 	   300
 
+SQL> select IELADES_VEIDS, count(*) REZERVACIJAS_XML from REZERVACIJAS_XML group by IELADES_VEIDS order by 1;
 
 IELADES_VE REZERVACIJAS_XML
 ---------- ----------------
@@ -16,6 +39,7 @@ BLOB			  1
 SQLLDR		      29997
 TEKSTS			  1
 
+SQL> select IELADES_VEIDS, count(*) REZERVACIJAS_JSON from REZERVACIJAS_JSON group by IELADES_VEIDS order by 1;
 
 IELADES_VE REZERVACIJAS_JSON
 ---------- -----------------
@@ -24,38 +48,80 @@ BLOB			   1
 SQLLDR		       29997
 TEKSTS			   1
 
+SQL> 
+SQL> begin
+  2    execute immediate 'drop table IELADES_LAIKI purge';
+  3  exception when others then null;
+  4  end;
+  5  /
 
 PL/SQL procedure successfully completed.
 
+SQL> create table IELADES_LAIKI (
+  2    FORMATS	varchar2(6),
+  3    TABULA	varchar2(20),
+  4    METODE	varchar2(12),
+  5    RINDAS	number,
+  6    LAIKS_S	number(10,3));
 
 Table created.
 
+SQL> 
+SQL> insert into IELADES_LAIKI values ('XML',  'VIESNICAS_XML',     'SQL*Loader', &5, &1);
 
 1 row created.
 
+SQL> insert into IELADES_LAIKI values ('XML',  'REZERVACIJAS_XML',  'SQL*Loader', &6, &2);
 
 1 row created.
 
+SQL> insert into IELADES_LAIKI values ('JSON', 'VIESNICAS_JSON',    'SQL*Loader', &7, &3);
 
 1 row created.
 
+SQL> insert into IELADES_LAIKI values ('JSON', 'REZERVACIJAS_JSON', 'SQL*Loader', &8, &4);
 
 1 row created.
 
+SQL> commit;
 
 Commit complete.
 
+SQL> select FORMATS, TABULA, METODE, RINDAS, LAIKS_S,
+  2  	    round(RINDAS / nullif(LAIKS_S, 0)) RINDAS_SEKUNDE
+  3    from IELADES_LAIKI order by TABULA;
 
 FORMAT TABULA		    METODE	     RINDAS    LAIKS_S RINDAS_SEKUNDE
 ------ -------------------- ------------ ---------- ---------- --------------
-JSON   REZERVACIJAS_JSON    SQL*Loader	      29997	  1.58		18985
-XML    REZERVACIJAS_XML     SQL*Loader	      29997	 14.56		 2060
-JSON   VIESNICAS_JSON	    SQL*Loader		297	  .252		 1179
-XML    VIESNICAS_XML	    SQL*Loader		297	 3.797		   78
+JSON   REZERVACIJAS_JSON    SQL*Loader	      29997	 1.094		27420
+XML    REZERVACIJAS_XML     SQL*Loader	      29997	10.523		 2851
+JSON   VIESNICAS_JSON	    SQL*Loader		297	  .184		 1614
+XML    VIESNICAS_XML	    SQL*Loader		297	 2.401		  124
 
+SQL> 
+SQL> -- Statistikas savākšana optimizētājam
+SQL> begin
+  2    for t in (select table_name from user_tables
+  3  		  where table_name in ('VIESNICAS_XML','REZERVACIJAS_XML','VIESNICAS_JSON','REZERVACIJAS_JSON')) loop
+  4  	 dbms_stats.gather_table_stats(user, t.table_name);
+  5    end loop;
+  6  end;
+  7  /
 
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> -- Aizņemtā vieta: tabulas segments + LOB segments (dokumentu glabātuve)
+SQL> select coalesce(l.table_name, s.segment_name) TABULA,
+  2  	    round(sum(case when s.segment_type like 'LOB%' then 0 else s.bytes end) / 1048576, 2) TABULA_MB,
+  3  	    round(sum(case when s.segment_type = 'LOBSEGMENT' then s.bytes else 0 end) / 1048576, 2) LOB_MB,
+  4  	    round(sum(s.bytes) / 1048576, 2) KOPA_MB
+  5    from user_segments s
+  6    left join user_lobs l on l.segment_name = s.segment_name or l.index_name = s.segment_name
+  7   where coalesce(l.table_name, s.segment_name) in
+  8  	    ('VIESNICAS_XML','REZERVACIJAS_XML','VIESNICAS_JSON','REZERVACIJAS_JSON')
+  9   group by coalesce(l.table_name, s.segment_name)
+ 10   order by 1;
 
 TABULA		      TABULA_MB     LOB_MB    KOPA_MB
 -------------------- ---------- ---------- ----------
@@ -64,9 +130,19 @@ REZERVACIJAS_XML	      9        .25	 9.31
 VIESNICAS_JSON		      2        .25	 2.31
 VIESNICAS_XML		    .81        .25	 1.13
 
+SQL> 
+SQL> -- Vidējais dokumenta izmērs glabātuvē (baiti)
+SQL> select 'REZERVACIJAS_XML' TABULA, round(avg(dbms_lob.getlength(XMLSerialize(DOCUMENT DOKUMENTS AS CLOB)))) TEKSTA_GARUMS
+  2    from REZERVACIJAS_XML
+  3  union all
+  4  select 'REZERVACIJAS_JSON', round(avg(dbms_lob.getlength(json_serialize(DOKUMENTS returning clob))))
+  5    from REZERVACIJAS_JSON;
 
 TABULA		     TEKSTA_GARUMS
 -------------------- -------------
 REZERVACIJAS_XML	       594
 REZERVACIJAS_JSON	       371
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

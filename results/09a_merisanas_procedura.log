@@ -1,16 +1,160 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:28:02 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:55 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 200 pagesize 200
+SQL> whenever sqlerror continue
+SQL> 
+SQL> begin
+  2    execute immediate 'drop table ATRDARBIBAS_MERIJUMI purge';
+  3  exception when others then null;
+  4  end;
+  5  /
+
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> create table ATRDARBIBAS_MERIJUMI (
+  2    ID		  number generated always as identity primary key,
+  3    KODS		  varchar2(5)	 not null,   -- vaicājuma kods (T1, T2, Q1, Q2, C1, C2)
+  4    VALODA		  varchar2(4)	 not null,   -- XML vai JSON
+  5    FUNKCIJA 	  varchar2(40)	 not null,   -- izmantotā SQL/XML vai SQL/JSON funkcija
+  6    APRAKSTS 	  varchar2(200),
+  7    MERIJUMA_NR	  number(3)	 not null,
+  8    RINDAS		  number	 not null,   -- atgriezto rindu skaits
+  9    LAIKS_MS 	  number(12,3)	 not null,   -- izpildes laiks, ms
+ 10    CPU_MS		  number(12,1), 	     -- CPU laiks, ms (V$MYSTAT, 10 ms precizitāte)
+ 11    LOGISKIE_LASIJUMI  number,		     -- session logical reads
+ 12    IZPILDITS	  timestamp default systimestamp);
 
 Table created.
 
+SQL> 
+SQL> create or replace function SESIJAS_STAT(p_nos in varchar2) return number is
+  2    v number;
+  3  begin
+  4    select m.value into v
+  5  	 from v$mystat m join v$statname s on s.statistic# = m.statistic#
+  6  	where s.name = p_nos;
+  7    return v;
+  8  end;
+  9  /
 
 Function created.
 
+SQL> 
+SQL> -- Viena vaicājuma izpilde ar visu rindu nolasīšanu
+SQL> create or replace procedure IZPILDIT_VAICAJUMU(
+  2  	 p_sql	  in  clob,
+  3  	 p_rindas out number,
+  4  	 p_ms	  out number,
+  5  	 p_cpu	  out number,
+  6  	 p_lr	  out number) is
+  7    c	  integer;
+  8    n	  integer;
+  9    cols	  integer;
+ 10    d	  dbms_sql.desc_tab2;
+ 11    v_str   varchar2(32767);
+ 12    v_clob  clob;
+ 13    t0	  timestamp(9);
+ 14    t1	  timestamp(9);
+ 15    lr0	  number;
+ 16    cpu0	  number;
+ 17    dif	  interval day(2) to second(9);
+ 18  begin
+ 19    lr0  := SESIJAS_STAT('session logical reads');
+ 20    cpu0 := SESIJAS_STAT('CPU used by this session');
+ 21    t0   := systimestamp;
+ 22    c := dbms_sql.open_cursor;
+ 23    dbms_sql.parse(c, p_sql, dbms_sql.native);
+ 24    dbms_sql.describe_columns2(c, cols, d);
+ 25    for i in 1 .. cols loop
+ 26  	 if d(i).col_type = dbms_sql.clob_type then
+ 27  	   dbms_sql.define_column(c, i, v_clob);
+ 28  	 else
+ 29  	   dbms_sql.define_column(c, i, v_str, 32767);
+ 30  	 end if;
+ 31    end loop;
+ 32    n := dbms_sql.execute(c);
+ 33    p_rindas := 0;
+ 34    while dbms_sql.fetch_rows(c) > 0 loop
+ 35  	 p_rindas := p_rindas + 1;
+ 36  	 for i in 1 .. cols loop
+ 37  	   if d(i).col_type = dbms_sql.clob_type then
+ 38  	     dbms_sql.column_value(c, i, v_clob);
+ 39  	   else
+ 40  	     dbms_sql.column_value(c, i, v_str);
+ 41  	   end if;
+ 42  	 end loop;
+ 43    end loop;
+ 44    dbms_sql.close_cursor(c);
+ 45    t1  := systimestamp;
+ 46    dif := t1 - t0;
+ 47    p_ms	:= extract(day from dif) * 86400000 + extract(hour from dif) * 3600000
+ 48  	      + extract(minute from dif) * 60000 + extract(second from dif) * 1000;
+ 49    p_cpu := (SESIJAS_STAT('CPU used by this session') - cpu0) * 10;
+ 50    p_lr	:= SESIJAS_STAT('session logical reads') - lr0;
+ 51  exception
+ 52    when others then
+ 53  	 if dbms_sql.is_open(c) then dbms_sql.close_cursor(c); end if;
+ 54  	 raise;
+ 55  end;
+ 56  /
 
 Procedure created.
 
+SQL> 
+SQL> -- XML un JSON vaicājuma pāra mērīšana: iesildīšana + p_reizes mērījumi pārmaiņus
+SQL> create or replace procedure MERIT_PARI(
+  2  	 p_kods 	 in varchar2,
+  3  	 p_xml_funkcija  in varchar2,
+  4  	 p_json_funkcija in varchar2,
+  5  	 p_apraksts	 in varchar2,
+  6  	 p_xml_sql	 in clob,
+  7  	 p_json_sql	 in clob,
+  8  	 p_reizes	 in number default 7) is
+  9    r number; ms number; cpu number; lr number;
+ 10    procedure viens(p_val varchar2, p_fn varchar2, p_sql clob, p_nr number) is
+ 11    begin
+ 12  	 IZPILDIT_VAICAJUMU(p_sql, r, ms, cpu, lr);
+ 13  	 if p_nr > 0 then
+ 14  	   insert into ATRDARBIBAS_MERIJUMI
+ 15  	     (KODS, VALODA, FUNKCIJA, APRAKSTS, MERIJUMA_NR, RINDAS, LAIKS_MS, CPU_MS, LOGISKIE_LASIJUMI)
+ 16  	   values (p_kods, p_val, p_fn, p_apraksts, p_nr, r, ms, cpu, lr);
+ 17  	   commit;
+ 18  	 end if;
+ 19  	 dbms_output.put_line(rpad(p_kods || ' ' || p_val, 10) || ' nr=' || p_nr ||
+ 20  			      ' rindas=' || r || ' laiks_ms=' || round(ms, 1) ||
+ 21  			      ' cpu_ms=' || cpu || ' lr=' || lr);
+ 22    end;
+ 23  begin
+ 24    viens('XML',  p_xml_funkcija,  p_xml_sql,  0);	-- iesildīšana
+ 25    viens('JSON', p_json_funkcija, p_json_sql, 0);	-- iesildīšana
+ 26    for i in 1 .. p_reizes loop
+ 27  	 if mod(i, 2) = 1 then
+ 28  	   viens('XML',  p_xml_funkcija,  p_xml_sql,  i);
+ 29  	   viens('JSON', p_json_funkcija, p_json_sql, i);
+ 30  	 else
+ 31  	   viens('JSON', p_json_funkcija, p_json_sql, i);
+ 32  	   viens('XML',  p_xml_funkcija,  p_xml_sql,  i);
+ 33  	 end if;
+ 34    end loop;
+ 35  end;
+ 36  /
 
 Procedure created.
 
+SQL> show errors
 No errors.
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

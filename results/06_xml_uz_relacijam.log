@@ -1,9 +1,58 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:54 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:27:06 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 220 pagesize 200
+SQL> set trimspool on tab off
+SQL> column NOSAUKUMS format a22
+SQL> column PILSETA format a12
+SQL> column IELA format a22
+SQL> column EPASTS format a28
+SQL> column TIPS format a12
+SQL> column ERTIBA format a16
+SQL> column VARDS format a10
+SQL> column UZVARDS format a12
+SQL> column VALSTS format a14
+SQL> whenever sqlerror continue
+SQL> 
+SQL> begin
+  2    for t in (select table_name from user_tables
+  3               where table_name in ('VIESNICAS_REL','NUMURI_REL','REZERVACIJAS_REL')) loop
+  4      execute immediate 'drop table ' || t.table_name || ' cascade constraints purge';
+  5    end loop;
+  6  end;
+  7  /
+
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> -- 8.1. Skats: XML dokumentu dati kā relāciju tabula (vienkāršās vērtības)
+SQL> create or replace view V_VIESNICAS_XML_REL as
+  2  select v.*
+  3    from VIESNICAS_XML x,
+  4         XMLTable('/viesnica' PASSING x.OBJECT_VALUE
+  5           COLUMNS ID            varchar2(10) PATH '@id',
+  6                   ZVAIGZNES     number(1)    PATH '@zvaigznes',
+  7                   NOSAUKUMS     varchar2(60) PATH 'nosaukums',
+  8                   IELA          varchar2(60) PATH 'adrese/iela',
+  9                   PILSETA       varchar2(30) PATH 'adrese/pilseta',
+ 10                   PASTA_INDEKSS varchar2(10) PATH 'adrese/pasta_indekss',
+ 11                   VALSTS        varchar2(30) PATH 'adrese/valsts',
+ 12                   EPASTS        varchar2(60) PATH 'kontakti/epasts') v;
 
 View created.
 
+SQL> 
+SQL> describe V_VIESNICAS_XML_REL
  Name                                                                                                                          Null?    Type
  ----------------------------------------------------------------------------------------------------------------------------- -------- ------------------------------------------------------------------------------------
  ID                                                                                                                                     VARCHAR2(10)
@@ -15,6 +64,7 @@ View created.
  VALSTS                                                                                                                                 VARCHAR2(30)
  EPASTS                                                                                                                                 VARCHAR2(60)
 
+SQL> select * from V_VIESNICAS_XML_REL where ID <= 'V0005' order by ID;
 
 ID          ZVAIGZNES NOSAUKUMS              IELA                   PILSETA      PASTA_INDE VALSTS         EPASTS
 ---------- ---------- ---------------------- ---------------------- ------------ ---------- -------------- ----------------------------
@@ -24,24 +74,63 @@ V0003               3 Vidzemes Rezidence     Lielā iela 42          Viļņa    
 V0004               4 Dzintara Nams          Parka iela 111         Viļņa        LT-0141    Lietuva        info@viesnica0004.lv
 V0005               3 Daugavas Pērle         Kalēju iela 66         Tallina      EE-1044    Igaunija       info@viesnica0005.lv
 
+SQL> 
+SQL> -- 8.2. Relāciju tabulas izveide no XML datiem (CREATE TABLE ... AS SELECT)
+SQL> create table VIESNICAS_REL as select * from V_VIESNICAS_XML_REL;
 
 Table created.
 
+SQL> alter table VIESNICAS_REL add constraint VIESNICAS_REL_PK primary key (ID);
 
 Table altered.
 
+SQL> 
+SQL> -- Ligzdotās kolekcijas (numuri) pārveidošana atsevišķā tabulā ar ārējo atslēgu
+SQL> create table NUMURI_REL as
+  2  select v.ID VIESNICA_ID, n.NR, n.TIPS, n.STAVS, n.VIETAS, n.CENA, n.ERTIBU_SKAITS
+  3    from VIESNICAS_XML x,
+  4         XMLTable('/viesnica' PASSING x.OBJECT_VALUE
+  5           COLUMNS ID varchar2(10) PATH '@id', NUMURI XMLType PATH 'numuri') v,
+  6         XMLTable('/numuri/numurs' PASSING v.NUMURI
+  7           COLUMNS NR            number(4)    PATH '@nr',
+  8                   TIPS          varchar2(20) PATH '@tips',
+  9                   STAVS         number(2)    PATH '@stavs',
+ 10                   VIETAS        number(2)    PATH 'vietas',
+ 11                   CENA          number(8,2)  PATH 'cena',
+ 12                   ERTIBU_SKAITS number(2)    PATH 'count(ertibas/ertiba)') n;
 
 Table created.
 
+SQL> alter table NUMURI_REL add constraint NUMURI_REL_PK primary key (VIESNICA_ID, NR);
 
 Table altered.
 
+SQL> alter table NUMURI_REL add constraint NUMURI_REL_FK foreign key (VIESNICA_ID) references VIESNICAS_REL(ID);
 
 Table altered.
 
+SQL> 
+SQL> create table REZERVACIJAS_REL as
+  2  select r.*
+  3    from REZERVACIJAS_XML x,
+  4         XMLTable('/rezervacija' PASSING x.DOKUMENTS
+  5           COLUMNS ID          varchar2(10)  PATH '@id',
+  6                   STATUSS     varchar2(20)  PATH '@statuss',
+  7                   VIESNICA_ID varchar2(10)  PATH 'viesnica_id',
+  8                   NUMURA_NR   number(4)     PATH 'numura_nr',
+  9                   VARDS       varchar2(30)  PATH 'klients/vards',
+ 10                   UZVARDS     varchar2(30)  PATH 'klients/uzvards',
+ 11                   VALSTS      varchar2(30)  PATH 'klients/valsts',
+ 12                   IERASANAS   date          PATH 'periods/ierasanas',
+ 13                   IZBRAUKSANA date          PATH 'periods/izbrauksana',
+ 14                   NAKTIS      number(3)     PATH 'periods/naktis',
+ 15                   VIESU_SKAITS number(2)    PATH 'viesu_skaits',
+ 16                   SUMMA       number(10,2)  PATH 'summa') r;
 
 Table created.
 
+SQL> 
+SQL> select table_name, num_rows from user_tables where table_name like '%\_REL' escape '\' order by 1;
 
 TABLE_NAME                                                                                                                         NUM_ROWS
 -------------------------------------------------------------------------------------------------------------------------------- ----------
@@ -49,21 +138,26 @@ NUMURI_REL                                                                      
 REZERVACIJAS_REL                                                                                                                      30000
 VIESNICAS_REL                                                                                                                           300
 
+SQL> select count(*) VIESNICAS_REL from VIESNICAS_REL;
 
 VIESNICAS_REL
 -------------
           300
 
+SQL> select count(*) NUMURI_REL from NUMURI_REL;
 
 NUMURI_REL
 ----------
       7587
 
+SQL> select count(*) REZERVACIJAS_REL from REZERVACIJAS_REL;
 
 REZERVACIJAS_REL
 ----------------
            30000
 
+SQL> 
+SQL> select * from NUMURI_REL where VIESNICA_ID = 'V0001' order by NR;
 
 VIESNICA_I         NR TIPS              STAVS     VIETAS       CENA ERTIBU_SKAITS
 ---------- ---------- ------------ ---------- ---------- ---------- -------------
@@ -71,6 +165,7 @@ V0001             101 Standarta             1          2         75             
 V0001             205 Komforta              2          2        110             3
 V0001             501 Lukss                 5          4        240             4
 
+SQL> select * from REZERVACIJAS_REL where ID in ('R0000001','R0000002','R0000003') order by ID;
 
 ID         STATUSS              VIESNICA_I  NUMURA_NR VARDS      UZVARDS      VALSTS         IERASANAS          IZBRAUKSANA            NAKTIS VIESU_SKAITS      SUMMA
 ---------- -------------------- ---------- ---------- ---------- ------------ -------------- ------------------ ------------------ ---------- ------------ ----------
@@ -78,6 +173,18 @@ R0000001   apstiprināta         V0001             205 Anna       Bērziņa     
 R0000002   apstiprināta         V0069             239 Anna       Kalniņa      Francija       21-JUN-26          28-JUN-26                   7            2     592.52
 R0000003   apstiprināta         V0291             214 Laura      Tamm         Norvēģija      24-OCT-26          28-OCT-26                   4            4    1041.96
 
+SQL> 
+SQL> -- 8.3. Daudzvērtību elementa (ērtības) izvadīšana rindās: viens numurs -> vairākas rindas
+SQL> select v.ID, n.NR, e.ERTIBA
+  2    from VIESNICAS_XML x,
+  3         XMLTable('/viesnica' PASSING x.OBJECT_VALUE
+  4           COLUMNS ID varchar2(10) PATH '@id', NUMURI XMLType PATH 'numuri') v,
+  5         XMLTable('/numuri/numurs' PASSING v.NUMURI
+  6           COLUMNS NR number(4) PATH '@nr', ERTIBAS XMLType PATH 'ertibas') n,
+  7         XMLTable('/ertibas/ertiba' PASSING n.ERTIBAS
+  8           COLUMNS ERTIBA varchar2(20) PATH '.') e
+  9   where v.ID = 'V0001'
+ 10   order by n.NR, e.ERTIBA;
 
 ID                 NR ERTIBA
 ---------- ---------- ----------------
@@ -93,6 +200,13 @@ V0001             501 Wi-Fi
 
 9 rows selected.
 
+SQL> 
+SQL> -- 8.4. Relāciju vaicājums pār iegūtajām tabulām (parasts SQL savienojums)
+SQL> select v.PILSETA, n.TIPS, count(*) NUMURU_SKAITS, round(avg(n.CENA), 2) VID_CENA
+  2    from VIESNICAS_REL v join NUMURI_REL n on n.VIESNICA_ID = v.ID
+  3   group by v.PILSETA, n.TIPS
+  4   order by v.PILSETA, VID_CENA
+  5   fetch first 12 rows only;
 
 PILSETA      TIPS         NUMURU_SKAITS   VID_CENA
 ------------ ------------ ------------- ----------
@@ -111,3 +225,6 @@ Jūrmala      Lukss                  259     247.93
 
 12 rows selected.
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0

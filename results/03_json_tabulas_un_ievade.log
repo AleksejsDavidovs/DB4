@@ -1,15 +1,74 @@
 
+SQL*Plus: Release 23.26.4.0.0 - Production on Wed Dec 16 18:27:01 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Dec 16 2026 18:26:50 +00:00
+
+Connected to:
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+SQL> SQL> set define off
+SQL> set linesize 220 pagesize 200 long 20000 longchunksize 20000
+SQL> set sqlblanklines on
+SQL> set trimspool on tab off
+SQL> column TABLE_NAME format a22
+SQL> column COLUMN_NAME format a16
+SQL> column DATA_TYPE format a12
+SQL> column FORMAT format a10
+SQL> column CONSTRAINT_NAME format a24
+SQL> whenever sqlerror continue
+SQL> 
+SQL> begin
+  2    for t in (select table_name from user_tables
+  3               where table_name in ('VIESNICAS_JSON','REZERVACIJAS_JSON','JSON_FAILI')) loop
+  4      execute immediate 'drop table ' || t.table_name || ' cascade constraints purge';
+  5    end loop;
+  6  end;
+  7  /
+
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 11.1. 1. tabula: viesnīcu JSON dokumenti
+SQL> -- ---------------------------------------------------------------------
+SQL> create table VIESNICAS_JSON (
+  2    ID         varchar2(10)  constraint VIES_JSON_PK primary key,
+  3    DOKUMENTS  JSON          not null,
+  4    constraint VIES_JSON_SHEMA check (DOKUMENTS is json validate '{"type":"object","properties":{"id":{"type":"string"},"zvaigznes":{"type":"integer","minimum":1,"maximum":5},"nosaukums":{"type":"string"},"adrese":{"type":"object","properties":{"iela":{"type":"string"},"pilseta":{"type":"string"},"pasta_indekss":{"type":"string"},"valsts":{"type":"string"}},"required":["iela","pasta_indekss","pilseta","valsts"]},"kontakti":{"type":"object","properties":{"telefoni":{"type":"array","items":{"type":"object","properties":{"tips":{"type":"string"},"numurs":{"type":"string"}},"required":["numurs","tips"]}},"epasts":{"type":"string"}},"required":["epasts","telefoni"]},"numuri":{"type":"array","items":{"type":"object","properties":{"nr":{"type":"integer"},"tips":{"type":"string","enum":["Ekonomiskais","Standarta","Komforta","Lukss"]},"stavs":{"type":"integer"},"vietas":{"type":"integer"},"cena":{"type":"number"},"valuta":{"type":"string"},"ertibas":{"type":"array","items":{"type":"string"}}},"required":["cena","ertibas","nr","stavs","tips","valuta","vietas"]},"minItems":1},"pakalpojumi":{"type":"array","items":{"type":"object","properties":{"kods":{"type":"string"},"nosaukums":{"type":"string"},"cena":{"type":"number"}},"required":["cena","kods","nosaukums"]}}},"required":["adrese","id","kontakti","nosaukums","numuri","pakalpojumi","zvaigznes"]}'));
 
 Table created.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 11.2. 2. tabula: rezervāciju JSON dokumenti
+SQL> -- ---------------------------------------------------------------------
+SQL> create table REZERVACIJAS_JSON (
+  2    ID             number        constraint REZ_JSON_PK primary key,
+  3    IELADES_VEIDS  varchar2(10)  not null,
+  4    IELADES_LAIKS  timestamp     default systimestamp,
+  5    DOKUMENTS      JSON          not null,
+  6    constraint REZ_JSON_SHEMA check (DOKUMENTS is json validate '{"type":"object","properties":{"id":{"type":"string"},"statuss":{"type":"string","enum":["apstiprināta","gaida","atcelta"]},"viesnica_id":{"type":"string"},"numura_nr":{"type":"integer"},"klients":{"type":"object","properties":{"vards":{"type":"string"},"uzvards":{"type":"string"},"valsts":{"type":"string"},"epasts":{"type":"string"}},"required":["epasts","uzvards","valsts","vards"]},"periods":{"type":"object","properties":{"ierasanas":{"type":"string"},"izbrauksana":{"type":"string"},"naktis":{"type":"integer","minimum":1}},"required":["ierasanas","izbrauksana","naktis"]},"viesu_skaits":{"type":"integer","minimum":1},"pakalpojumi":{"type":"array","items":{"type":"object","properties":{"kods":{"type":"string"},"daudzums":{"type":"integer"},"cena":{"type":"number"}},"required":["cena","daudzums","kods"]}},"summa":{"type":"number"},"valuta":{"type":"string"}},"required":["id","klients","numura_nr","pakalpojumi","periods","statuss","summa","valuta","viesnica_id","viesu_skaits"]}'));
 
 Table created.
 
+SQL> 
+SQL> -- Palīgtabula JSON failu ielādei BLOB veidā
+SQL> create table JSON_FAILI (
+  2    FAILS   varchar2(60) constraint JSON_FAILI_PK primary key,
+  3    SATURS  BLOB);
 
 Table created.
 
+SQL> 
+SQL> -- Metadati
+SQL> select a.TABLE_NAME, a.COLUMN_NAME, a.DATA_TYPE
+  2    from USER_TAB_COLUMNS a
+  3   where a.TABLE_NAME in ('VIESNICAS_JSON','REZERVACIJAS_JSON')
+  4   order by a.TABLE_NAME, a.COLUMN_ID;
 
 TABLE_NAME             COLUMN_NAME      DATA_TYPE
 ---------------------- ---------------- ------------
@@ -22,12 +81,14 @@ VIESNICAS_JSON         DOKUMENTS        JSON
 
 6 rows selected.
 
+SQL> select TABLE_NAME, COLUMN_NAME, FORMAT, DATA_TYPE from USER_JSON_COLUMNS order by 1;
 
 TABLE_NAME             COLUMN_NAME      FORMAT     DATA_TYPE
 ---------------------- ---------------- ---------- ------------
 REZERVACIJAS_JSON      DOKUMENTS        OSON       JSON
 VIESNICAS_JSON         DOKUMENTS        OSON       JSON
 
+SQL> select dbms_metadata.get_ddl('TABLE', 'REZERVACIJAS_JSON') DDL from dual;
 
 DDL
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -53,45 +114,230 @@ DDL
   TABLESPACE "USERS"  CHUNK 8192 RETENTION MIN 1800)
 
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 11.3a. Tekstveida ievade (JSON dokuments kā teksta literālis)
+SQL> -- ---------------------------------------------------------------------
+SQL> insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V0001', '
+  2  {
+  3    "id": "V0001",
+  4    "zvaigznes": 4,
+  5    "nosaukums": "Rīgas Pērle",
+  6    "adrese": {
+  7      "iela": "Brīvības iela 10",
+  8      "pilseta": "Rīga",
+  9      "pasta_indekss": "LV-1010",
+ 10      "valsts": "Latvija"
+ 11    },
+ 12    "kontakti": {
+ 13      "telefoni": [
+ 14        {
+ 15          "tips": "reģistratūra",
+ 16          "numurs": "67000001"
+ 17        },
+ 18        {
+ 19          "tips": "rezervācijas",
+ 20          "numurs": "67000002"
+ 21        }
+ 22      ],
+ 23      "epasts": "info@rigasperle.lv"
+ 24    },
+ 25    "numuri": [
+ 26      {
+ 27        "nr": 101,
+ 28        "tips": "Standarta",
+ 29        "stavs": 1,
+ 30        "vietas": 2,
+ 31        "cena": 75.0,
+ 32        "valuta": "EUR",
+ 33        "ertibas": [
+ 34          "TV",
+ 35          "Wi-Fi"
+ 36        ]
+ 37      },
+ 38      {
+ 39        "nr": 205,
+ 40        "tips": "Komforta",
+ 41        "stavs": 2,
+ 42        "vietas": 2,
+ 43        "cena": 110.0,
+ 44        "valuta": "EUR",
+ 45        "ertibas": [
+ 46          "TV",
+ 47          "Wi-Fi",
+ 48          "Minibārs"
+ 49        ]
+ 50      },
+ 51      {
+ 52        "nr": 501,
+ 53        "tips": "Lukss",
+ 54        "stavs": 5,
+ 55        "vietas": 4,
+ 56        "cena": 240.0,
+ 57        "valuta": "EUR",
+ 58        "ertibas": [
+ 59          "TV",
+ 60          "Wi-Fi",
+ 61          "Minibārs",
+ 62          "Džakuzi"
+ 63        ]
+ 64      }
+ 65    ],
+ 66    "pakalpojumi": [
+ 67      {
+ 68        "kods": "BRK",
+ 69        "nosaukums": "Brokastis",
+ 70        "cena": 12.5
+ 71      },
+ 72      {
+ 73        "kods": "SPA",
+ 74        "nosaukums": "SPA apmeklējums",
+ 75        "cena": 45.0
+ 76      },
+ 77      {
+ 78        "kods": "PRK",
+ 79        "nosaukums": "Autostāvvieta",
+ 80        "cena": 15.0
+ 81      }
+ 82    ]
+ 83  }
+ 84  ');
 
 1 row created.
 
+SQL> 
+SQL> insert into REZERVACIJAS_JSON (ID, IELADES_VEIDS, DOKUMENTS) values (1, 'TEKSTS', '
+  2  {
+  3    "id": "R0000001",
+  4    "statuss": "apstiprināta",
+  5    "viesnica_id": "V0001",
+  6    "numura_nr": 205,
+  7    "klients": {
+  8      "vards": "Anna",
+  9      "uzvards": "Bērziņa",
+ 10      "valsts": "Latvija",
+ 11      "epasts": "anna.berzina@epasts.lv"
+ 12    },
+ 13    "periods": {
+ 14      "ierasanas": "2026-03-12",
+ 15      "izbrauksana": "2026-03-15",
+ 16      "naktis": 3
+ 17    },
+ 18    "viesu_skaits": 2,
+ 19    "pakalpojumi": [
+ 20      {
+ 21        "kods": "BRK",
+ 22        "daudzums": 6,
+ 23        "cena": 12.5
+ 24      },
+ 25      {
+ 26        "kods": "SPA",
+ 27        "daudzums": 2,
+ 28        "cena": 45.0
+ 29      }
+ 30    ],
+ 31    "summa": 495.0,
+ 32    "valuta": "EUR"
+ 33  }
+ 34  ');
 
 1 row created.
 
+SQL> commit;
 
 Commit complete.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 11.3b. Ievade no faila: faila saturs ar BFILE tiek nolasīts CLOB
+SQL> --        (DBMS_LOB.LOADCLOBFROMFILE) un ievietots JSON kolonā
+SQL> -- ---------------------------------------------------------------------
+SQL> create or replace function FAILS_KA_CLOB(p_fails in varchar2) return CLOB is
+  2    v_clob  CLOB;
+  3    v_bfile BFILE := bfilename('XML_DIR', p_fails);
+  4    v_dest  integer := 1;
+  5    v_src   integer := 1;
+  6    v_lang  integer := dbms_lob.default_lang_ctx;
+  7    v_warn  integer;
+  8  begin
+  9    dbms_lob.createtemporary(v_clob, true);
+ 10    dbms_lob.fileopen(v_bfile, dbms_lob.file_readonly);
+ 11    dbms_lob.loadclobfromfile(v_clob, v_bfile, dbms_lob.lobmaxsize, v_dest, v_src,
+ 12                              nls_charset_id('AL32UTF8'), v_lang, v_warn);
+ 13    dbms_lob.fileclose(v_bfile);
+ 14    return v_clob;
+ 15  end;
+ 16  /
 
 Function created.
 
+SQL> 
+SQL> insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V0002', JSON(FAILS_KA_CLOB('viesnica2.json')));
 
 1 row created.
 
+SQL> insert into REZERVACIJAS_JSON (ID, IELADES_VEIDS, DOKUMENTS)
+  2    values (2, 'BFILE', JSON(FAILS_KA_CLOB('rezervacija2.json')));
 
 1 row created.
 
+SQL> commit;
 
 Commit complete.
 
+SQL> 
+SQL> -- ---------------------------------------------------------------------
+SQL> -- 11.3c. Ievade caur BLOB: fails tiek ielādēts BLOB kolonā,
+SQL> --        pēc tam no BLOB (UTF-8) tiek izveidota JSON vērtība
+SQL> -- ---------------------------------------------------------------------
+SQL> declare
+  2    procedure ieladet(p_fails varchar2) is
+  3      v_blob  BLOB;
+  4      v_bfile BFILE := bfilename('XML_DIR', p_fails);
+  5      v_dest  integer := 1;
+  6      v_src   integer := 1;
+  7    begin
+  8      insert into JSON_FAILI (FAILS, SATURS) values (p_fails, empty_blob()) returning SATURS into v_blob;
+  9      dbms_lob.fileopen(v_bfile, dbms_lob.file_readonly);
+ 10      dbms_lob.loadblobfromfile(v_blob, v_bfile, dbms_lob.lobmaxsize, v_dest, v_src);
+ 11      dbms_lob.fileclose(v_bfile);
+ 12    end;
+ 13  begin
+ 14    ieladet('viesnica3.json');
+ 15    ieladet('rezervacija3.json');
+ 16    commit;
+ 17  end;
+ 18  /
 
 PL/SQL procedure successfully completed.
 
+SQL> 
+SQL> select FAILS, dbms_lob.getlength(SATURS) BAITI from JSON_FAILI order by FAILS;
 
 FAILS                                                             BAITI
 ------------------------------------------------------------ ----------
 rezervacija3.json                                                   557
 viesnica3.json                                                     9705
 
+SQL> 
+SQL> insert into VIESNICAS_JSON (ID, DOKUMENTS)
+  2    select 'V0003', JSON(SATURS) from JSON_FAILI where FAILS = 'viesnica3.json';
 
 1 row created.
 
+SQL> insert into REZERVACIJAS_JSON (ID, IELADES_VEIDS, DOKUMENTS)
+  2    select 3, 'BLOB', JSON(SATURS) from JSON_FAILI where FAILS = 'rezervacija3.json';
 
 1 row created.
 
+SQL> commit;
 
 Commit complete.
 
+SQL> 
+SQL> -- JSON shēmas validācijas pārbaude: zvaigznes = 7 (atļauts 1..5) netiek pieņemts
+SQL> insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V9999',
+  2    '{"id":"V9999","zvaigznes":7,"nosaukums":"Kļūdaina","adrese":{"iela":"Iela 1","pilseta":"Rīga","pasta_indekss":"LV-1000","valsts":"Latvija"},"kontakti":{"telefoni":[{"tips":"x","numurs":"1"}],"epasts":"a@b.lv"},"numuri":[{"nr":1,"tips":"Standarta","stavs":1,"vietas":1,"cena":1,"valuta":"EUR","ertibas":[]}],"pakalpojumi":[]}');
 insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V9999',
             *
 ERROR at line 1:
@@ -100,14 +346,19 @@ JZN-00501: XDK-00501
 Help: https://docs.oracle.com/error-help/db/ora-40875/
 
 
+SQL> rollback;
 
 Rollback complete.
 
+SQL> 
+SQL> -- Pārbaude
+SQL> select count(*) VIESNICU_SKAITS from VIESNICAS_JSON;
 
 VIESNICU_SKAITS
 ---------------
               3
 
+SQL> select IELADES_VEIDS, count(*) SKAITS from REZERVACIJAS_JSON group by IELADES_VEIDS order by 1;
 
 IELADES_VE     SKAITS
 ---------- ----------
@@ -115,6 +366,7 @@ BFILE               1
 BLOB                1
 TEKSTS              1
 
+SQL> select json_serialize(DOKUMENTS returning clob pretty) VIESNICA from VIESNICAS_JSON where ID = 'V0001';
 
 VIESNICA
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -210,6 +462,8 @@ VIESNICA
 }
 
 
+SQL> select ID, IELADES_VEIDS, json_serialize(DOKUMENTS returning clob pretty) REZERVACIJA
+  2    from REZERVACIJAS_JSON where ID <= 3 order by ID;
 
         ID IELADES_VE
 ---------- ----------
@@ -327,3 +581,6 @@ REZERVACIJA
 }
 
 
+SQL> exit
+Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
