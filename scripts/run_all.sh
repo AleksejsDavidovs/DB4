@@ -22,7 +22,7 @@ run_sql () {   # $1 = lietotājs, $2 = skripts, pārējie = parametri
   local who="$1"; local f="$2"; shift 2
   echo ">>> $f"
   echo "@/opt/oracle/xml_dati/sql/$f $*" | docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 \
-      -w /opt/oracle/rezultati ora sqlplus -s -L "$who" > $R/${f%.sql}.log 2>&1
+      -w /opt/oracle/rezultati ora sqlplus -L "$who" > $R/${f%.sql}.log 2>&1
   grep -E "ORA-|SP2-|PLS-|LRM-" $R/${f%.sql}.log | head -20
 }
 
