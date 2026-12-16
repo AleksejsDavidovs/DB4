@@ -21,7 +21,8 @@ APP="DB4/Db4_Parole1@//localhost/FREEPDB1"
 run_sql () {   # $1 = lietotājs, $2 = skripts, pārējie = parametri
   local who="$1"; local f="$2"; shift 2
   echo ">>> $f"
-  $DX sqlplus -s -L "$who" @/opt/oracle/xml_dati/sql/$f "$@" > $R/${f%.sql}.log 2>&1
+  echo "@/opt/oracle/xml_dati/sql/$f $*" | docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 \
+      -w /opt/oracle/rezultati ora sqlplus -s -L "$who" > $R/${f%.sql}.log 2>&1
   grep -E "ORA-|SP2-|PLS-|LRM-" $R/${f%.sql}.log | head -20
 }
 
@@ -61,6 +62,7 @@ run_sql "$APP" 08_json_vaicajumi.sql
 run_sql "$APP" 09a_merisanas_procedura.sql
 run_sql "$APP" 09b_atrdarbiba.sql
 run_sql "$APP" 09c_izpildes_plani.sql
+run_sql "$APP" 09d_rezultatu_salidzinasana.sql
 run_sql "$APP" 10_kopsavilkums.sql
 run_sql "$APP" 11_eksports_csv.sql
 ls -la $R
