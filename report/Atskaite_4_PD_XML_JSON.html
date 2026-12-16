@@ -1,64 +1,77 @@
 <!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><title>4. praktiskais darbs: XML un JSON datu glabāšana Oracle datu bāzē</title><style>
-@page { size: A4; margin: 18mm 16mm 18mm 18mm; }
-body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10pt; color: #191919; line-height: 1.38; }
-h1 { font-size: 17pt; color: #1f4e79; margin: 0 0 6pt 0; page-break-before: always; border-bottom: 2px solid #1f4e79; padding-bottom: 3pt; }
-h1.first { page-break-before: avoid; }
-h2 { font-size: 13pt; color: #1f4e79; margin: 14pt 0 5pt 0; page-break-after: avoid; }
-h3 { font-size: 11pt; color: #2e75b6; margin: 10pt 0 4pt 0; page-break-after: avoid; }
-p { margin: 4pt 0 6pt 0; text-align: justify; }
-pre { font-family: 'DejaVu Sans Mono', monospace; white-space: pre-wrap; word-break: break-all; margin: 4pt 0 8pt 0; }
-pre.code { font-size: 7.6pt; background: #f4f7fb; border-left: 3px solid #2e75b6; padding: 5pt 7pt; }
-pre.code.json { border-left-color: #548235; background: #f5f9f2; }
-pre.log { font-size: 7.1pt; background: #fbfbfb; border: 1px solid #d9d9d9; padding: 5pt 7pt; line-height: 1.25; }
-pre.log .cmd { color: #1f4e79; font-weight: bold; }
-pre.log .err { color: #c00000; font-weight: bold; }
+@page { size: A4; margin: 20mm 18mm 20mm 20mm; }
+body { font-family: 'Liberation Serif', 'Times New Roman', serif; font-size: 11pt; color: #000; line-height: 1.3; }
+h1.doc { font-size: 17pt; text-align: center; font-weight: bold; margin: 30pt 0 14pt 0; line-height: 1.25; }
+h1 { font-size: 15pt; font-weight: bold; margin: 18pt 0 6pt 0; page-break-after: avoid; }
+h2 { font-size: 13pt; font-weight: bold; margin: 12pt 0 5pt 0; page-break-after: avoid; }
+h3 { font-size: 11.5pt; font-weight: bold; margin: 10pt 0 4pt 0; page-break-after: avoid; }
+.saturs { font-size: 15pt; margin: 8pt 0 6pt 0; }
+p { margin: 4pt 0 7pt 0; text-align: justify; }
+code { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 8.8pt; }
+pre { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; white-space: pre-wrap; word-break: break-all; margin: 4pt 0 9pt 0; color: #000; }
+pre.code { font-size: 7.8pt; line-height: 1.2; }
+pre.log { font-size: 7.4pt; line-height: 1.2; }
+pre.log .cmd { font-weight: bold; }
+pre.log .err { font-weight: bold; text-decoration: underline; }
 figure { margin: 8pt 0 10pt 0; text-align: center; page-break-inside: avoid; }
 figure img { max-width: 100%; }
-figcaption, .tcap { font-size: 9pt; color: #444; font-style: italic; margin-top: 3pt; }
-.tcap { margin: 8pt 0 3pt 0; page-break-after: avoid; }
-table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin: 2pt 0 10pt 0; page-break-inside: avoid; }
-th { background: #1f4e79; color: white; padding: 3pt 4pt; text-align: left; font-weight: bold; }
-td { border-bottom: 1px solid #d9d9d9; padding: 2.5pt 4pt; vertical-align: top; }
-tr:nth-child(even) td { background: #f6f8fb; }
+figcaption, .tcap { font-size: 10pt; font-style: italic; margin-top: 3pt; }
+.tcap { margin: 8pt 0 3pt 0; page-break-after: avoid; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 2pt 0 10pt 0; page-break-inside: avoid; }
+th { border: 1px solid #000; padding: 3pt 4pt; text-align: left; font-weight: bold; }
+td { border: 1px solid #000; padding: 2.5pt 4pt; vertical-align: top; }
 table.num td { text-align: right; } table.num td:first-child, table.num td:nth-child(2), table.num td:nth-child(3) { text-align: left; }
-.title { text-align: center; padding-top: 55mm; }
-.title .t1 { font-size: 13pt; color: #444; }
-.title .t2 { font-size: 22pt; color: #1f4e79; font-weight: bold; margin: 18pt 0 10pt 0; line-height: 1.25; }
-.title .t3 { font-size: 13pt; color: #333; margin-bottom: 60mm; }
-.title .t4 { font-size: 11pt; text-align: right; margin-right: 10mm; line-height: 1.7; }
-.note { background: #fff8e5; border-left: 3px solid #f2a600; padding: 5pt 8pt; font-size: 9pt; margin: 6pt 0 8pt 0; }
-.ok { color: #008a17; font-weight: bold; }
-ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
-.toc li { margin: 2pt 0; }
-.small { font-size: 8.5pt; color: #444; }
+.note { border: 1px solid #000; padding: 5pt 8pt; font-size: 10pt; margin: 6pt 0 8pt 0; }
+ul, ol { margin: 3pt 0 7pt 0; padding-left: 22pt; } li { margin: 2pt 0; }
+.toc { list-style: none; padding-left: 0; } .toc li { margin: 1.5pt 0; }
+.small { font-size: 9.5pt; }
 </style></head><body>
-<div class="title">
-<div class="t1">Datu bāzu sistēmas</div>
-<div class="t2">4. praktiskais darbs<br/>Nestrukturētu un daļēji strukturētu datu glabāšanas datu bāzē iespēju izpēte</div>
-<div class="t3">XML un JSON datu glabāšana, vaicājumi un ātrdarbība Oracle datu bāzē<br/>Tēma: viesnīcu tīkls (viesnīcas un rezervācijas)</div>
-<div class="t4">Izpildīja: ______________________<br/>Pārbaudīja: ______________________<br/>2026. gada decembris</div>
-</div>
-<h1>Saturs</h1><ol class="toc">
-<li>Ievads, darba vide un metodika</li>
-<li>Tabulu projektēšana XML dokumentu glabāšanai (1. uzd.)</li>
-<li>XML dokumenti un shēmas (2. uzd.)</li>
-<li>Binārās glabāšanas XMLType tabulas ar shēmu (3. uzd.)</li>
-<li>Datu ievade: teksts, BFILE, BLOB, SQL*Loader (4. uzd.)</li>
-<li>XMLTable vaicājumi (5. uzd.)</li>
-<li>XMLQuery vaicājumi (6. uzd.)</li>
-<li>XMLCast vaicājumi (7. uzd.)</li>
-<li>XML datu izvadīšana relāciju veidā (8. uzd.)</li>
-<li>Relāciju datu izvadīšana XML formātā (9. uzd.)</li>
-<li>XML dokumenti JSON valodā (10. uzd.)</li>
-<li>Tabulas JSON datu glabāšanai (11. uzd.)</li>
-<li>Datu izgūšana no JSON tabulām (12. uzd.)</li>
-<li>Ātrdarbības rezultātu apkopojošā tabula (13. uzd.)</li>
-<li>XML un JSON salīdzinājums un secinājumi (14. uzd.)</li>
+<h1 class="doc">4. praktiskais darbs: nestrukturētu un daļēji strukturētu datu glabāšanas datu bāzē iespēju izpēte</h1>
+<div class="saturs">Saturs</div><ul class="toc">
+<li>Atrunas un darba prasības</li>
+<li>Ievads: viesnīcu tīkla XML un JSON dokumenti</li>
+<li>1 Tabulu projektēšana XML dokumentu glabāšanai</li>
+<li>2 XML dokumenti un shēmas</li>
+<li>3 Binārās glabāšanas XMLType tabulas ar shēmu</li>
+<li>4 Datu ievade XML tabulās</li>
+<li>5 XMLTable vaicājumi</li>
+<li>6 XMLQuery vaicājumi</li>
+<li>7 XMLCast vaicājumi</li>
+<li>8 XML datu izvadīšana relāciju datu veidā</li>
+<li>9 Relāciju datu izvadīšana XML formātā</li>
+<li>10 XML dokumenti JSON valodā</li>
+<li>11 Tabulas JSON datu glabāšanai</li>
+<li>12 Datu izgūšana no JSON tabulām</li>
+<li>13 Ātrdarbības rezultātu apkopojošā tabula</li>
+<li>14 XML un JSON salīdzinājums un secinājumi</li>
 <li>Pielikums: darba faili</li>
+</ul>
+<p style="margin-top:14pt"><b>Autors:</b> Aleksejs Davidovs<br/><b>Studenta apliecības numurs:</b> 241RDB215</p>
+<h1>Atrunas un darba prasības</h1>
+<h2>Atruna par izmantoto Oracle vidi</h2>
+<p>Praktiskais darbs izpildīts ar <b>Oracle AI Database 26ai Free Release 23.26.4.0.0</b>, kas darbināta Docker konteinerā (Linux, GitHub Actions virtuālā mašīna). Tā ir tā pati DB versija, kas izmantota iepriekšējos praktiskajos darbos. Darbs veikts vienā CDB instancē ar vienu lietotāja PDB (FREEPDB1), kurā izveidots lietotājs DB4; XML un JSON faili konteinerā pieejami caur katalogu XML_DIR.</p>
+<p>Free versijai ir būtiski ierobežojumi, kas ietekmē šī darba mērījumus:</p><ul><li>kopējais instances atmiņas apjoms (SGA + PGA) nedrīkst pārsniegt <b>2 GB</b>;</li><li>instance izmanto ne vairāk kā <b>2 CPU</b> (<code>cpu_count = 2</code>), tāpēc visi vaicājumi izpildīti seriāli, bez paralēlās izpildes;</li><li>mērījumi veikti koplietojamā mākoņa virtuālajā mašīnā, tāpēc absolūtie laiki var nedaudz atšķirties dažādās palaišanās (sk. 13.7).</li></ul>
+<h2>Atruna par mākslīgā intelekta (MI) izmantošanu</h2>
+<p>Praktiskā darba izpildē izmantots MI dažādu tematu padziļinātai izpētei, alternatīvu risinājumu salīdzināšanai un rutīnas darbību (skriptu, testa datu ģenerēšanas, mērījumu automatizācijas, diagrammu un tabulu sagatavošanas) izpildei. Visi atskaitē dotie skaitļi ir iegūti no reālas SQL izpildes darba vidē; pilnas izvades saglabātas protokolu failos (sk. pielikumu).</p>
+<h2>Praktiskā darba prasības</h2><ol>
+<li>Jāizprojektē divas tabulas ar XML dokumentu glabāšanu.</li>
+<li>Ar izvēlētu XML redaktoru jāizveido izprojektētie XML dokumenta vai dokumentu faili (grafiskais attēlojums jāiekļauj darbā). Tiem jānoģenerē atbilstošie shēmu faili.</li>
+<li>Binārās glabāšanas XMLType tipa tabulu ar shēmas izmantošanu definēšana.</li>
+<li>Datu ievade izveidotajās tabulās (varianti: tekstveida, lielo objektu BLOB un SQL*Loader izmantošana).</li>
+<li>XMLTable vaicājumu izpilde (2 vaicājumi). Ātrdarbības rezultātu ieguve.</li>
+<li>XMLQuery vaicājumu izpilde (2 vaicājumi). Ātrdarbības rezultātu ieguve.</li>
+<li>XMLCast vaicājumu izpilde (2 vaicājumi). Ātrdarbības rezultātu ieguve.</li>
+<li>XML datu izvadīšana relāciju datu veidā.</li>
+<li>Relāciju datu izvadīšana XML datu formātā.</li>
+<li>XML dokumentus pārrakstīt JSON valodā.</li>
+<li>Tabulu izveidošana JSON datu glabāšanai (tabulas definēšana, datu ievade).</li>
+<li>Datu izgūšana no tabulas ar JSON datu glabāšanu, izmantojot analogus vaicājumus kā XML gadījumā.</li>
+<li>Ātrdarbības rezultātus ierakstīt apkopojošā tabulā.</li>
+<li>XML un JSON valodas lietošanas datu bāzē salīdzinājums (vaicājumi un izmantošanas ērtības).</li>
 </ol>
-<h2>Uzdevumu izpildes pārskats</h2>
-<table class=""><thead><tr><th>Nr.</th><th>Uzdevums</th><th>Kur izpildīts (fails / sadaļa)</th></tr></thead><tbody><tr><td>1</td><td>Divu tabulu ar XML dokumentiem projektēšana</td><td>1. sadaļa, 1. att.; sql/01_xml_shemas_un_tabulas.sql</td></tr><tr><td>2</td><td>XML dokumenti, grafiskais attēlojums, shēmu ģenerēšana</td><td>2. sadaļa; xml/*.xml, xml/*_trang.xsd, xml/*.xsd</td></tr><tr><td>3</td><td>XMLType binārā glabāšana ar shēmu</td><td>3. sadaļa; sql/01_xml_shemas_un_tabulas.sql</td></tr><tr><td>4</td><td>Datu ievade: teksts, BLOB, SQL*Loader (+ BFILE)</td><td>4. sadaļa; sql/02_xml_datu_ievade.sql, sql/*.ctl</td></tr><tr><td>5</td><td>XMLTable – 2 vaicājumi + ātrdarbība</td><td>5. sadaļa; T1, T2</td></tr><tr><td>6</td><td>XMLQuery – 2 vaicājumi + ātrdarbība</td><td>6. sadaļa; Q1, Q2</td></tr><tr><td>7</td><td>XMLCast – 2 vaicājumi + ātrdarbība</td><td>7. sadaļa; C1, C2</td></tr><tr><td>8</td><td>XML -&gt; relāciju dati</td><td>8. sadaļa; sql/06_xml_uz_relacijam.sql</td></tr><tr><td>9</td><td>Relāciju dati -&gt; XML (arī objektu tips ar metodēm)</td><td>9. sadaļa; sql/07_relacijas_uz_xml.sql</td></tr><tr><td>10</td><td>XML dokumenti JSON valodā + JSON shēmas</td><td>10. sadaļa; json/*.json</td></tr><tr><td>11</td><td>JSON tabulu definēšana un datu ievade</td><td>11. sadaļa; sql/03_json_tabulas_un_ievade.sql</td></tr><tr><td>12</td><td>Analogie JSON vaicājumi</td><td>12. sadaļa; sql/08_json_vaicajumi.sql, sql/08a_*.sql</td></tr><tr><td>13</td><td>Apkopojošā ātrdarbības tabula</td><td>13. sadaļa; ATRDARBIBAS_KOPSAVILKUMS</td></tr><tr><td>14</td><td>XML un JSON salīdzinājums</td><td>14. sadaļa</td></tr></tbody></table>
-<h1>Ievads, darba vide un metodika</h1>
+<p><b>Prasību izpildes karte:</b></p>
+<table class=""><thead><tr><th>Prasība</th><th>Kur izpildīta</th></tr></thead><tbody><tr><td>1. Divas XML tabulas</td><td>1. nodaļa; sql/01_xml_shemas_un_tabulas.sql</td></tr><tr><td>2. XML dokumenti, grafiskais attēlojums, shēmas</td><td>2. nodaļa; xml/</td></tr><tr><td>3. XMLType binārā glabāšana ar shēmu</td><td>3. nodaļa</td></tr><tr><td>4. Datu ievade: teksts, BLOB, SQL*Loader (+ BFILE)</td><td>4. nodaļa; sql/02_xml_datu_ievade.sql, sql/*.ctl</td></tr><tr><td>5. XMLTable (T1, T2) + ātrdarbība</td><td>5. nodaļa, 13. nodaļa</td></tr><tr><td>6. XMLQuery (Q1, Q2) + ātrdarbība</td><td>6. nodaļa, 13. nodaļa</td></tr><tr><td>7. XMLCast (C1, C2) + ātrdarbība</td><td>7. nodaļa, 13. nodaļa</td></tr><tr><td>8. XML -&gt; relāciju dati</td><td>8. nodaļa; sql/06_xml_uz_relacijam.sql</td></tr><tr><td>9. Relāciju dati -&gt; XML (arī objektu tips ar metodēm)</td><td>9. nodaļa; sql/07_relacijas_uz_xml.sql</td></tr><tr><td>10. XML dokumenti JSON valodā + JSON shēmas</td><td>10. nodaļa; json/</td></tr><tr><td>11. JSON tabulas un datu ievade</td><td>11. nodaļa; sql/03_json_tabulas_un_ievade.sql</td></tr><tr><td>12. Analogie JSON vaicājumi</td><td>12. nodaļa</td></tr><tr><td>13. Apkopojošā ātrdarbības tabula</td><td>13. nodaļa; ATRDARBIBAS_KOPSAVILKUMS</td></tr><tr><td>14. XML un JSON salīdzinājums</td><td>14. nodaļa</td></tr></tbody></table>
+<h1>Ievads: viesnīcu tīkla XML un JSON dokumenti</h1>
 <p><b>Darba mērķis</b> – noskaidrot, kura no datu bāzē izmantojamām daļēji strukturētu datu valodām – XML vai JSON – ir ātrdarbīgāka un vieglāk izmantojama. Abām valodām tika izveidotas līdzvērtīgas tabulas ar <i>vieniem un tiem pašiem datiem</i>, izpildīti analogi vaicājumi un izmērīts to izpildes laiks reālā Oracle datu bāzē.</p>
 <p><b>Tēma – viesnīcu tīkls.</b> Datu bāzē glabājas divu veidu dokumenti: <i>viesnīca</i> (adrese, kontakti, numuru kolekcija ar ērtībām, pakalpojumi) un <i>rezervācija</i> (klients, periods, pasūtītie pakalpojumi, summa). Rezervācija atsaucas uz viesnīcu (viesnica_id) un tās numuru, tāpēc var veikt arī divu dokumentu tabulu savienojumus.</p>
 <h2>Darba vide</h2>
@@ -71,15 +84,15 @@ ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
 <li>Katram pārim: 1 iesildīšanas izpilde (netiek saglabāta), tad 7 mērījumi, XML un JSON izpildot pārmaiņus (lai fona slodze vienādi ietekmētu abus). Salīdzināšanai izmantota <b>mediāna</b>.</li>
 <li>Indeksi uz dokumentu saturu netika veidoti abām valodām – salīdzināta glabāšanas formāta un SQL/XML vai SQL/JSON funkciju apstrādes ātrdarbība. Optimizētāja statistika savākta (DBMS_STATS).</li>
 </ul>
-<h1>1. Tabulu projektēšana XML dokumentu glabāšanai</h1>
+<h1>1 Tabulu projektēšana XML dokumentu glabāšanai</h1>
 <p>Izprojektētas divas tabulas XML dokumentu glabāšanai, izmantojot abus metodiskajos materiālos aprakstītos veidus: <b>XMLType objektu tabula</b> (VIESNICAS_XML – katra rinda ir viens XML dokuments) un <b>relāciju tabula ar XMLType kolonu</b> (REZERVACIJAS_XML – dokumentam pievienotas relāciju kolonas: primārā atslēga, ievades veids un laiks). Abas tabulas izmanto bināro XML glabāšanu ar reģistrētu XML shēmu. JSON salīdzināšanai izprojektētas analogas tabulas ar JSON tipa kolonu.</p>
 <figure><img src="img/db_projekts.png" style="width:100%"/><figcaption>1. attēls. Datu bāzes objektu projekts: XML un JSON tabulas, iegūtās relāciju tabulas, objektu tips un ātrdarbības tabulas</figcaption></figure>
 <div class="tcap">1. tabula. Projektētās XML tabulas</div>
 <table class=""><thead><tr><th>Tabula</th><th>Veids</th><th>Glabāšana</th><th>Shēma / elements</th><th>Saturs</th></tr></thead><tbody><tr><td>VIESNICAS_XML</td><td>of XMLType (objektu tabula)</td><td>SECUREFILE BINARY XML</td><td>viesnica.xsd # viesnica</td><td>300 viesnīcu dokumenti</td></tr><tr><td>REZERVACIJAS_XML</td><td>relāciju tabula ar XMLType kolonu DOKUMENTS</td><td>SECUREFILE BINARY XML</td><td>rezervacija.xsd # rezervacija</td><td>30 000 rezervāciju dokumenti</td></tr></tbody></table>
-<h1>2. XML dokumenti un shēmas</h1>
+<h1>2 XML dokumenti un shēmas</h1>
 <p>Parauga dokumenti <code>xml/viesnica.xml</code> un <code>xml/rezervacija.xml</code> izveidoti kā teksta faili teksta redaktorā; pareizība (well-formed) un atbilstība shēmai pārbaudīta ar <code>xmllint</code> (<code>xmllint --noout --schema viesnica.xsd viesnica.xml</code> -> <i>validates</i>). XML shēmas <b>ģenerētas no dokumentiem ar rīku Trang</b> (<code>xml/*_trang.xsd</code>), pēc tam precizētas: NCName tipi aizstāti ar string (vērtībās ir atstarpes un garumzīmes), pievienoti ierobežojumi (zvaigznes 1..5, numura tipu un rezervācijas statusu uzskaitījumi, minOccurs="0" tukšām kolekcijām). Grafiskais attēlojums iegūts ar Graphviz no dokumenta un shēmas struktūras.</p>
 <p class="note">Darbā netika izmantots grafiskais redaktors Altova XMLSpy (nav pieejams izpildes vidē, kur darbs tika izpildīts). Tā vietā dokumentu koka un shēmas diagrammas tika ģenerētas automātiski no tiem pašiem failiem, tāpēc tās precīzi atbilst izmantotajiem dokumentiem.</p>
-<h2>2.1. Viesnīcas dokuments (viesnica.xml)</h2>
+<h2>2.1 Viesnīcas dokuments (viesnica.xml)</h2>
 <pre class="code xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;viesnica id=&quot;V0001&quot; zvaigznes=&quot;4&quot;&gt;
   &lt;nosaukums&gt;Rīgas Pērle&lt;/nosaukums&gt;
@@ -129,8 +142,8 @@ ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
     &lt;pakalpojums kods=&quot;PRK&quot; cena=&quot;15.00&quot;&gt;Autostāvvieta&lt;/pakalpojums&gt;
   &lt;/pakalpojumi&gt;
 &lt;/viesnica&gt;</pre>
-<figure><img src="img/xml_viesnica_koks.png" style="width:92%"/><figcaption>2. attēls. viesnica.xml dokumenta koka struktūra (elementi, atribūti @, vērtības)</figcaption></figure>
-<h2>2.2. Rezervācijas dokuments (rezervacija.xml)</h2>
+<figure><img src="img/xml_viesnica_koks.png" style="width:60%"/><figcaption>2. attēls. viesnica.xml dokumenta koka struktūra (elementi, atribūti @, vērtības)</figcaption></figure>
+<h2>2.2 Rezervācijas dokuments (rezervacija.xml)</h2>
 <pre class="code xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;rezervacija id=&quot;R0000001&quot; statuss=&quot;apstiprināta&quot;&gt;
   &lt;viesnica_id&gt;V0001&lt;/viesnica_id&gt;
@@ -154,7 +167,7 @@ ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
   &lt;summa valuta=&quot;EUR&quot;&gt;495.00&lt;/summa&gt;
 &lt;/rezervacija&gt;</pre>
 <figure><img src="img/xml_rezervacija_koks.png" style="width:85%"/><figcaption>3. attēls. rezervacija.xml dokumenta koka struktūra</figcaption></figure>
-<h2>2.3. Ģenerētā shēma (Trang) – viesnica_trang.xsd (fragments)</h2>
+<h2>2.3 Ģenerētā shēma (Trang) – viesnica_trang.xsd (fragments)</h2>
 <pre class="code xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; elementFormDefault=&quot;qualified&quot;&gt;
   &lt;xs:element name=&quot;viesnica&quot;&gt;
@@ -196,7 +209,7 @@ ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
   &lt;xs:element name=&quot;telefons&quot;&gt;
     &lt;xs:complexType&gt;
   ...</pre>
-<h2>2.4. Precizētā shēma viesnica.xsd</h2>
+<h2>2.4 Precizētā shēma viesnica.xsd</h2>
 <pre class="code xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!-- Viesnīcas XML dokumenta shēma.
      Sākotnēji ģenerēta no viesnica.xml ar Trang (viesnica_trang.xsd),
@@ -320,7 +333,7 @@ ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
   &lt;/xs:element&gt;
 &lt;/xs:schema&gt;</pre>
 <figure><img src="img/xsd_viesnica.png" style="width:100%"/><figcaption>4. attēls. viesnica.xsd shēmas diagramma (sequence, kardinalitāte, atribūti un tipi)</figcaption></figure>
-<h2>2.5. Precizētā shēma rezervacija.xsd</h2>
+<h2>2.5 Precizētā shēma rezervacija.xsd</h2>
 <pre class="code xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;!-- Rezervācijas XML dokumenta shēma.
      Sākotnēji ģenerēta no rezervacija.xml ar Trang (rezervacija_trang.xsd),
@@ -406,13 +419,13 @@ ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
   &lt;/xs:element&gt;
 &lt;/xs:schema&gt;</pre>
 <figure><img src="img/xsd_rezervacija.png" style="width:90%"/><figcaption>5. attēls. rezervacija.xsd shēmas diagramma</figcaption></figure>
-<h2>2.6. Testa datu kopa</h2>
+<h2>2.6 Testa datu kopa</h2>
 <p>Ātrdarbības mērījumiem ar skriptu <code>scripts/gen_data.py</code> (fiksēts random.seed, tātad atkārtojams) ģenerēti vēl 299 viesnīcu un 29 999 rezervāciju dokumenti tādā pašā struktūrā. 1. viesnīca un 1. rezervācija ir iepriekš parādītie parauga dokumenti. Visi ģenerētie dokumenti ir validēti pret XSD (lxml) un JSON shēmu (jsonschema) – kļūdu nav. XML un JSON datu faili tiek ģenerēti no viena un tā paša datu modeļa, tāpēc saturs abās tabulu grupās ir identisks.</p>
 <pre class="log">viesnicas=300 numuri=7587 rezervacijas=30000</pre>
-<h1>3. Binārās glabāšanas XMLType tabulas ar shēmu</h1>
+<h1>3 Binārās glabāšanas XMLType tabulas ar shēmu</h1>
 <p>Shēmas reģistrētas ar <code>DBMS_XMLSCHEMA.registerSchema</code>, norādot <code>OPTIONS => DBMS_XMLSCHEMA.REGISTER_BINARYXML</code>, GENTYPES un GENTABLES = FALSE (objektu-relāciju tipi netiek ģenerēti). Tabulas izveidotas ar klauzulām <code>XMLTYPE STORE AS SECUREFILE BINARY XML XMLSCHEMA ... ELEMENT ...</code>. Datu vārdnīca (USER_XML_TABLES, USER_XML_TAB_COLS) apstiprina glabāšanas tipu BINARY un piesaisti shēmai. Katalogs XML_DIR (sql/00_sys_iestatijumi.sql) norāda uz konteinera katalogu ar XML/JSON failiem.</p>
 <p class="small">Turpmāk visos protokolos (SQL*Plus izvade) izpildītās komandas redzamas ar uzvedni <b>SQL&gt;</b> (zilā krāsā), aiz tām – Oracle atbilde. Kļūdas izceltas sarkanā krāsā (tās ir tikai apzināti shēmas validācijas testi).</p>
-<h2>3.1. Sistēmas iestatījumi (SYS): katalogs XML_DIR un tiesības</h2>
+<h2>3.1 Sistēmas iestatījumi (SYS): katalogs XML_DIR un tiesības</h2>
 <pre class="log"><span class="cmd">SQL&gt; select banner_full from v$version;</span>
 
 BANNER_FULL
@@ -480,7 +493,7 @@ DIRECTORY_PATH
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 XML_DIR
 /opt/oracle/xml_dati</pre>
-<h2>3.2. Shēmu reģistrēšana un tabulu izveide (sql/01_xml_shemas_un_tabulas.sql)</h2>
+<h2>3.2 Shēmu reģistrēšana un tabulu izveide (sql/01_xml_shemas_un_tabulas.sql)</h2>
 <pre class="log"><span class="cmd">SQL&gt; -- Iepriekšējās izpildes objektu dzēšana (lai skriptu var izpildīt atkārtoti)</span>
 <span class="cmd">SQL&gt; begin</span>
 <span class="cmd">  2    for t in (select table_name from user_tables</span>
@@ -640,9 +653,9 @@ DDL
   TABLESPACE &quot;USERS&quot; ENABLE STORAGE IN ROW 4000 CHUNK 8192
   CACHE LOGGING  NOCOMPRESS  KEEP_DUPLICATES )
  XMLSCHEMA &quot;http://www.db4.lv/xml/rezervacija.xsd&quot; ELEMENT &quot;rezervacija&quot; DISALLOW NONSCHEMA</pre>
-<h1>4. Datu ievade XML tabulās</h1>
+<h1>4 Datu ievade XML tabulās</h1>
 <p>Izmantoti visi uzdevumā minētie ievades varianti: (a) <b>tekstveida</b> – XML dokuments kā simbolu virkne konstruktorā XMLType('...'); (b) <b>BFILE</b> – XMLType(bfilename('XML_DIR', fails), nls_charset_id('AL32UTF8')); (c) <b>BLOB</b> – fails ar DBMS_LOB.LOADBLOBFROMFILE ielādēts BLOB kolonā, tad XMLType(BLOB, csid); (d) <b>SQL*Loader</b> – masveida ielāde (297 viesnīcas, 29 997 rezervācijas). Pārbaudīts arī shēmas ierobežojums: dokuments ar zvaigznes="7" tiek noraidīts (LSX-00292 – vērtība pārsniedz maxInclusive).</p>
-<h2>4.1. SQL*Loader vadības faili</h2>
+<h2>4.1 SQL*Loader vadības faili</h2>
 <pre class="code sql">-- SQL*Loader vadības fails: viesnīcu XML dokumentu ielāde XMLType objektu tabulā
 -- Katrs datu faila ieraksts (rinda) satur vienu pilnu XML dokumentu.
 OPTIONS (ROWS=100, BINDSIZE=20000000, READSIZE=20000000, ERRORS=0)
@@ -672,7 +685,7 @@ FIELDS TERMINATED BY &#x27;|&#x27;
   DOKUMENTS      CHAR(20000)
 )</pre>
 <p>Komanda (scripts/run_all.sh): <code>sqlldr userid=DB4/***@//localhost/FREEPDB1 control=rezervacijas_xml.ctl log=sqlldr_rezervacijas_xml.log</code></p>
-<h2>4.2. Izpildes protokols: skripts sql/02_xml_datu_ievade.sql (teksts, BFILE, BLOB)</h2>
+<h2>4.2 Izpildes protokols: skripts sql/02_xml_datu_ievade.sql (teksts, BFILE, BLOB)</h2>
 <pre class="log"><span class="cmd">SQL&gt; -- ---------------------------------------------------------------------</span>
 <span class="cmd">SQL&gt; -- 4a. Tekstveida ievade: XML dokuments tiek norādīts kā simbolu virkne</span>
 <span class="cmd">SQL&gt; -- ---------------------------------------------------------------------</span>
@@ -934,7 +947,7 @@ REZERVACIJA
   &lt;/pakalpojumi&gt;
   &lt;summa valuta=&quot;EUR&quot;&gt;1041.96&lt;/summa&gt;
 &lt;/rezervacija&gt;</pre>
-<h2>4.3. SQL*Loader protokols (rezervācijas)</h2>
+<h2>4.3 SQL*Loader protokols (rezervācijas)</h2>
 <pre class="log">SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:26:50 2026
 
 Control File:   /opt/oracle/xml_dati/sql/rezervacijas_xml.ctl
@@ -984,7 +997,7 @@ Run ended on Wed Dec 16 18:27:01 2026
 
 Elapsed time was:     00:00:10.45
 CPU time was:         00:00:00.87</pre>
-<h2>4.4. Ielādes pārbaude, ielādes laiki un aizņemtā vieta</h2>
+<h2>4.4 Ielādes pārbaude, ielādes laiki un aizņemtā vieta</h2>
 <pre class="log"><span class="cmd">SQL&gt; select count(*) VIESNICAS_XML from VIESNICAS_XML;</span>
 
 VIESNICAS_XML
@@ -1104,7 +1117,7 @@ TABULA		     TEKSTA_GARUMS
 -------------------- -------------
 REZERVACIJAS_XML	       594
 REZERVACIJAS_JSON	       371</pre>
-<h1>5. XMLTable vaicājumi</h1>
+<h1>5 XMLTable vaicājumi</h1>
 <p>XMLTable pārvērš XML dokumenta mezglus virtuālas tabulas rindās un kolonās (COLUMNS ... PATH). Vispirms parādīti pamata piemēri uz parauga dokumentu (pēc metodisko materiālu parauga), tad divi ātrdarbības vaicājumi.</p>
 <h2>Pamata vaicājumi (XMLTable, XMLQuery, XMLExists, XMLCast) uz dokumentu V0001</h2>
 <pre class="log"><span class="cmd">SQL&gt; -- XMLTable bez COLUMNS: katrs atbilstošais mezgls ir atsevišķa rinda (COLUMN_VALUE)</span>
@@ -1317,7 +1330,7 @@ Liepāja                    1788 1598633.46       5.45
 8 rows selected.
 
 Elapsed: 00:00:23.56</pre><div class="tcap">3. tabula. T2 ātrdarbība (7 mērījumi, abas valodas)</div><table class="num"><thead><tr><th>Valoda</th><th>Funkcija</th><th>Rindas</th><th>Mediāna</th><th>Vidējais</th><th>Min</th><th>Max</th><th>Log. lasījumi</th></tr></thead><tbody><tr><td>XML</td><td>XMLTable</td><td>10</td><td>24,10 s</td><td>24,25 s</td><td>23,85 s</td><td>25,28 s</td><td>1229</td></tr><tr><td>JSON</td><td>JSON_TABLE</td><td>10</td><td>3,79 s</td><td>3,79 s</td><td>3,74 s</td><td>3,84 s</td><td>2304</td></tr></tbody></table>
-<h1>6. XMLQuery vaicājumi</h1>
+<h1>6 XMLQuery vaicājumi</h1>
 <p>XQuery FLWOR izteiksme konstruē jaunu XML elementu <code>kopsavilkums</code> ar atribūtiem un XQuery agregātfunkcijām count(), min(), max() viena dokumenta ietvaros. JSON pusē vienas izteiksmes analoga nav (agregātās vienību metodes min()/max() JSON_VALUE ceļa beigās Oracle neatļauj: ORA-40178), tāpēc izmantots JSON_TABLE + GROUP BY + JSON_OBJECT.</p>
 <h2>Q1. Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē)</h2><pre class="code sql">select XMLSerialize(CONTENT
          XMLQuery(&#x27;for $v in /viesnica
@@ -1431,7 +1444,7 @@ REZULTATS
 8 rows selected.
 
 Elapsed: 00:00:00.02</pre><div class="tcap">5. tabula. Q2 ātrdarbība (7 mērījumi, abas valodas)</div><table class="num"><thead><tr><th>Valoda</th><th>Funkcija</th><th>Rindas</th><th>Mediāna</th><th>Vidējais</th><th>Min</th><th>Max</th><th>Log. lasījumi</th></tr></thead><tbody><tr><td>XML</td><td>XMLQuery + XMLExists</td><td>3841</td><td>374,53 ms</td><td>373,92 ms</td><td>366,92 ms</td><td>379,65 ms</td><td>4844</td></tr><tr><td>JSON</td><td>JSON_QUERY + JSON_EXISTS</td><td>3841</td><td>49,68 ms</td><td>49,88 ms</td><td>48,49 ms</td><td>53,07 ms</td><td>5717</td></tr></tbody></table>
-<h1>7. XMLCast vaicājumi</h1>
+<h1>7 XMLCast vaicājumi</h1>
 <p>XMLCast(XMLQuery(...)) pārvērš XML mezgla vērtību SQL skalārā tipā (VARCHAR2, NUMBER) gan SELECT sarakstā, gan WHERE nosacījumā.</p>
 <h2>C1. Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana</h2><pre class="code sql">select XMLCast(XMLQuery(&#x27;/viesnica/@id&#x27; PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(10)) id,
        XMLCast(XMLQuery(&#x27;/viesnica/nosaukums&#x27; PASSING x.OBJECT_VALUE RETURNING CONTENT) AS varchar2(60)) nosaukums,
@@ -1492,7 +1505,7 @@ Lielbritānija          1722 1464730.93       5.55
 8 rows selected.
 
 Elapsed: 00:00:00.11</pre><div class="tcap">7. tabula. C2 ātrdarbība (7 mērījumi, abas valodas)</div><table class="num"><thead><tr><th>Valoda</th><th>Funkcija</th><th>Rindas</th><th>Mediāna</th><th>Vidējais</th><th>Min</th><th>Max</th><th>Log. lasījumi</th></tr></thead><tbody><tr><td>XML</td><td>XMLCast</td><td>10</td><td>108,28 ms</td><td>108,85 ms</td><td>106,98 ms</td><td>112,37 ms</td><td>1130</td></tr><tr><td>JSON</td><td>JSON_VALUE</td><td>10</td><td>36,34 ms</td><td>36,67 ms</td><td>35,70 ms</td><td>39,00 ms</td><td>2140</td></tr></tbody></table>
-<h1>8. XML datu izvadīšana relāciju datu veidā</h1>
+<h1>8 XML datu izvadīšana relāciju datu veidā</h1>
 <p>XML dokumentu dati transformēti relāciju datos ar XMLTable: (1) skats V_VIESNICAS_XML_REL; (2) relāciju tabulas VIESNICAS_REL, NUMURI_REL (ar primāro un ārējo atslēgu) un REZERVACIJAS_REL, izveidotas ar CREATE TABLE ... AS SELECT; (3) daudzvērtību elementa (ērtības) izvēršana rindās ar trīs secīgām XMLTable; (4) parasts relāciju vaicājums pār iegūtajām tabulām.</p>
 <h2>Izpildes protokols</h2>
 <pre class="log"><span class="cmd">SQL&gt; begin</span>
@@ -1686,7 +1699,7 @@ Jūrmala      Komforta               256     124.28
 Jūrmala      Lukss                  259     247.93
 
 12 rows selected.</pre>
-<h1>9. Relāciju datu izvadīšana XML formātā</h1>
+<h1>9 Relāciju datu izvadīšana XML formātā</h1>
 <p>No relāciju tabulām (8. uzdevuma rezultāts) ar SQL/XML funkcijām XMLElement, XMLAttributes, XMLForest, XMLAgg, XMLConcat, XMLRoot un XMLSerialize veidoti XML dokumenti: vienkārši elementi, hierarhisks viesnīcas dokuments ar numuriem, agregēts pārskats pa pilsētām. Papildus izveidots <b>objektu tips T_NUMURS ar metodēm</b> CENA_AR_PVN(), KA_XML() un KA_JSON() un objektu skats V_NUMURI_OBJ – relāciju rindas tiek attēlotas kā objekti, kas paši sevi pārvērš XML vai JSON.</p>
 <h2>Izpildes protokols</h2>
 <pre class="log"><span class="cmd">SQL&gt; -- 9.1. Viena rinda -&gt; viens XML elements (XMLElement, XMLAttributes, XMLForest)</span>
@@ -1978,9 +1991,9 @@ XML_DOKUMENTS
     &lt;cena_ar_pvn&gt;296.87&lt;/cena_ar_pvn&gt;
   &lt;/numurs&gt;
 &lt;/numuri&gt;</pre>
-<h1>10. XML dokumenti JSON valodā</h1>
+<h1>10 XML dokumenti JSON valodā</h1>
 <p>XML dokumenti pārrakstīti JSON valodā, saglabājot to pašu informāciju. Kartēšanas noteikumi: XML atribūti un vienkāršie elementi -> JSON īpašības (skaitļi kā JSON number); atkārtojamie elementi (numurs, ertiba, pakalpojums, telefons) -> JSON masīvi; elementa ar atribūtu vērtība (piem. <code>&lt;cena valuta="EUR"&gt;75.00&lt;/cena&gt;</code>) -> divas īpašības <code>cena</code> un <code>valuta</code>. JSON dokumentus no XML dokumentiem izveido skripts <code>scripts/gen_data.py</code> (XML nolasīšana un JSON izvade ar atkāpēm – tā rezultāts ir <code>json/viesnica.json</code> un <code>json/rezervacija.json</code>); JSON shēmas ģenerētas ar <b>genson</b> un precizētas (enum, minimum/maximum), visi dokumenti validēti ar Python jsonschema.</p>
-<h2>10.1. viesnica.json</h2>
+<h2>10.1 viesnica.json</h2>
 <pre class="code json">{
   &quot;id&quot;: &quot;V0001&quot;,
   &quot;zvaigznes&quot;: 4,
@@ -2064,7 +2077,7 @@ XML_DOKUMENTS
   ]
 }</pre>
 <figure><img src="img/json_viesnica_koks.png" style="width:92%"/><figcaption>6. attēls. viesnica.json struktūra (objekti {}, masīvi [n])</figcaption></figure>
-<h2>10.2. rezervacija.json</h2>
+<h2>10.2 rezervacija.json</h2>
 <pre class="code json">{
   &quot;id&quot;: &quot;R0000001&quot;,
   &quot;statuss&quot;: &quot;apstiprināta&quot;,
@@ -2098,7 +2111,7 @@ XML_DOKUMENTS
   &quot;valuta&quot;: &quot;EUR&quot;
 }</pre>
 <figure><img src="img/json_rezervacija_koks.png" style="width:80%"/><figcaption>7. attēls. rezervacija.json struktūra</figcaption></figure>
-<h2>10.3. JSON shēmas</h2>
+<h2>10.3 JSON shēmas</h2>
 <pre class="code json">{
   &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
   &quot;type&quot;: &quot;object&quot;,
@@ -2363,7 +2376,7 @@ XML_DOKUMENTS
 }</pre>
 <figure><img src="img/jsonschema_rezervacija.png" style="width:80%"/><figcaption>9. attēls. rezervacija.schema.json diagramma</figcaption></figure>
 <p>Teksta apjoms: viesnica.xml – 1482 baiti, viesnica.json (formatēts) – 1391 baiti. Kompaktā pierakstā (bez atstarpēm) 30 000 rezervāciju SQL*Loader datu fails XML formātā ir ~16,0 MB, JSON formātā ~11,5 MB (results/00_datu_generesana.log, scripts/gen_data.py): JSON ir kompaktāks, jo nav aizverošo tagu.</p>
-<h1>11. Tabulas JSON datu glabāšanai</h1>
+<h1>11 Tabulas JSON datu glabāšanai</h1>
 <p>Izveidotas tabulas VIESNICAS_JSON un REZERVACIJAS_JSON ar <b>JSON datu tipa</b> kolonu (Oracle binārais formāts OSON – analogs binārajam XML). Shēmas ierobežojuma analogs ir pārbaudes ierobežojums <code>CHECK (DOKUMENTS IS JSON VALIDATE '&lt;JSON shēma&gt;')</code>. Datu ievade veikta ar tiem pašiem variantiem kā XML: teksts, fails (BFILE -> CLOB), BLOB, SQL*Loader. Nederīgs dokuments (zvaigznes = 7) tiek noraidīts ar ORA-40875.</p>
 <pre class="code sql">-- SQL*Loader vadības fails: rezervāciju JSON dokumentu ielāde tabulā ar JSON tipa kolonu
 -- Ieraksta formāts: ID|{&quot;id&quot;:...}
@@ -2897,7 +2910,7 @@ Run ended on Wed Dec 16 18:27:03 2026
 
 Elapsed time was:     00:00:01.04
 CPU time was:         00:00:00.09</pre>
-<h1>12. Datu izgūšana no JSON tabulām</h1>
+<h1>12 Datu izgūšana no JSON tabulām</h1>
 <p>Vispirms parādīti JSON pamata vaicājumi (punktu notācija, JSON_VALUE, JSON_QUERY ar WRAPPER, JSON_EXISTS ar filtru) un JSON -> relāciju / relāciju -> JSON transformācijas (salīdzinājumam ar 8. un 9. uzdevumu). Pēc tam – seši analogie ātrdarbības vaicājumi.</p>
 <pre class="log"><span class="cmd">SQL&gt; -- Punktu notācija (vienkāršā sintakse)</span>
 <span class="cmd">SQL&gt; select v.DOKUMENTS.nosaukums NOSAUKUMS, v.DOKUMENTS.adrese ADRESE</span>
@@ -3239,16 +3252,16 @@ Lielbritānija          1722 1464730.93       5.55
 8 rows selected.
 
 Elapsed: 00:00:00.02</pre><div class="tcap">13. tabula. C2 ātrdarbība (7 mērījumi, abas valodas)</div><table class="num"><thead><tr><th>Valoda</th><th>Funkcija</th><th>Rindas</th><th>Mediāna</th><th>Vidējais</th><th>Min</th><th>Max</th><th>Log. lasījumi</th></tr></thead><tbody><tr><td>XML</td><td>XMLCast</td><td>10</td><td>108,28 ms</td><td>108,85 ms</td><td>106,98 ms</td><td>112,37 ms</td><td>1130</td></tr><tr><td>JSON</td><td>JSON_VALUE</td><td>10</td><td>36,34 ms</td><td>36,67 ms</td><td>35,70 ms</td><td>39,00 ms</td><td>2140</td></tr></tbody></table>
-<h1>13. Ātrdarbības rezultātu apkopojošā tabula</h1>
+<h1>13 Ātrdarbības rezultātu apkopojošā tabula</h1>
 <p>Visi mērījumi (84 ieraksti) saglabāti tabulā <code>ATRDARBIBAS_MERIJUMI</code>, apkopojums – tabulā <code>ATRDARBIBAS_KOPSAVILKUMS</code> (sql/10_kopsavilkums.sql). Attiecība = XML mediāna / JSON mediāna (vērtība &gt; 1 nozīmē, ka JSON ir ātrāks).</p>
 <div class="tcap">14. tabula. Apkopojošā ātrdarbības tabula (ATRDARBIBAS_KOPSAVILKUMS)</div>
 <table class="num"><thead><tr><th>Kods</th><th>XML funkcija</th><th>JSON funkcija</th><th>Rindas</th><th>XML mediāna</th><th>JSON mediāna</th><th>XML vid.</th><th>JSON vid.</th><th>XML/JSON</th><th>Ātrāks</th></tr></thead><tbody><tr><td>T1</td><td>XMLTable</td><td>JSON_TABLE</td><td>1181</td><td>11,11 ms</td><td>5,85 ms</td><td>11,19 ms</td><td>6,12 ms</td><td>1,90</td><td>JSON</td></tr><tr><td>T2</td><td>XMLTable</td><td>JSON_TABLE</td><td>10</td><td>24,10 s</td><td>3,79 s</td><td>24,25 s</td><td>3,79 s</td><td>6,37</td><td>JSON</td></tr><tr><td>Q1</td><td>XMLQuery</td><td>JSON_OBJECT + JSON_TABLE</td><td>300</td><td>24,95 ms</td><td>4,26 ms</td><td>25,40 ms</td><td>4,25 ms</td><td>5,85</td><td>JSON</td></tr><tr><td>Q2</td><td>XMLQuery + XMLExists</td><td>JSON_QUERY + JSON_EXISTS</td><td>3841</td><td>374,53 ms</td><td>49,68 ms</td><td>373,92 ms</td><td>49,88 ms</td><td>7,54</td><td>JSON</td></tr><tr><td>C1</td><td>XMLCast</td><td>JSON_VALUE</td><td>63</td><td>1,97 ms</td><td>0,46 ms</td><td>2,02 ms</td><td>0,67 ms</td><td>4,34</td><td>JSON</td></tr><tr><td>C2</td><td>XMLCast</td><td>JSON_VALUE</td><td>10</td><td>108,28 ms</td><td>36,34 ms</td><td>108,85 ms</td><td>36,67 ms</td><td>2,98</td><td>JSON</td></tr><tr><td>Kopā</td><td></td><td></td><td></td><td>24,62 s</td><td>3,88 s</td><td></td><td></td><td>6,34</td><td>JSON</td></tr></tbody></table>
 <figure><img src="img/atrdarbiba.png" style="width:100%"/><figcaption>10. attēls. Vaicājumu izpildes laika mediāna XML un JSON (katram vaicājumam sava skala)</figcaption></figure>
 <figure><img src="img/attieciba.png" style="width:85%"/><figcaption>11. attēls. Cik reizes XML vaicājums ir lēnāks par analogo JSON vaicājumu</figcaption></figure>
-<h2>13.1. Visi mērījumi</h2>
+<h2>13.1 Visi mērījumi</h2>
 <div class="tcap">15. tabula. Visi 7 mērījumi katram vaicājumam, ms (ATRDARBIBAS_MERIJUMI)</div>
 <table class="num"><thead><tr><th>Kods</th><th>Valoda</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>Std. novirze</th></tr></thead><tbody><tr><td>T1</td><td>XML</td><td>11,3</td><td>11,3</td><td>11,1</td><td>11,1</td><td>10,9</td><td>10,9</td><td>11,6</td><td>0,24</td></tr><tr><td>T1</td><td>JSON</td><td>7,4</td><td>5,9</td><td>6,1</td><td>5,7</td><td>5,8</td><td>5,5</td><td>6,5</td><td>0,64</td></tr><tr><td>T2</td><td>XML</td><td>23871,6</td><td>24246,5</td><td>23849,1</td><td>24354,0</td><td>24102,0</td><td>24068,0</td><td>25283,5</td><td>489,51</td></tr><tr><td>T2</td><td>JSON</td><td>3744,9</td><td>3804,7</td><td>3825,6</td><td>3762,4</td><td>3837,7</td><td>3785,9</td><td>3764,1</td><td>34,73</td></tr><tr><td>Q1</td><td>XML</td><td>25,4</td><td>24,7</td><td>24,5</td><td>24,9</td><td>25,0</td><td>28,8</td><td>24,5</td><td>1,52</td></tr><tr><td>Q1</td><td>JSON</td><td>4,3</td><td>4,2</td><td>4,3</td><td>4,1</td><td>4,3</td><td>4,4</td><td>4,3</td><td>0,09</td></tr><tr><td>Q2</td><td>XML</td><td>373,6</td><td>376,2</td><td>379,6</td><td>374,5</td><td>370,5</td><td>376,0</td><td>366,9</td><td>4,15</td></tr><tr><td>Q2</td><td>JSON</td><td>53,1</td><td>49,1</td><td>49,7</td><td>48,5</td><td>50,2</td><td>48,6</td><td>50,0</td><td>1,56</td></tr><tr><td>C1</td><td>XML</td><td>2,2</td><td>2,1</td><td>2,0</td><td>2,0</td><td>2,0</td><td>2,0</td><td>2,0</td><td>0,09</td></tr><tr><td>C1</td><td>JSON</td><td>1,8</td><td>0,5</td><td>0,7</td><td>0,5</td><td>0,5</td><td>0,4</td><td>0,4</td><td>0,50</td></tr><tr><td>C2</td><td>XML</td><td>109,3</td><td>108,2</td><td>112,4</td><td>107,8</td><td>108,3</td><td>109,0</td><td>107,0</td><td>1,72</td></tr><tr><td>C2</td><td>JSON</td><td>39,0</td><td>36,0</td><td>36,3</td><td>35,7</td><td>36,4</td><td>36,0</td><td>37,2</td><td>1,14</td></tr></tbody></table>
-<h2>13.2. Datu bāzes kopsavilkuma vaicājums</h2>
+<h2>13.2 Datu bāzes kopsavilkuma vaicājums</h2>
 <pre class="log"><span class="cmd">SQL&gt; begin</span>
 <span class="cmd">  2    execute immediate &#x27;drop table ATRDARBIBAS_KOPSAVILKUMS purge&#x27;;</span>
 <span class="cmd">  3  exception when others then null;</span>
@@ -3326,11 +3339,11 @@ C2       106.98     112.37        35.7          39             1130             
 XML_KOPA_MS JSON_KOPA_MS
 ----------- ------------
     24622.8       3882.5</pre>
-<h2>13.3. Ielāde un aizņemtā vieta</h2>
+<h2>13.3 Ielāde un aizņemtā vieta</h2>
 <figure><img src="img/ielade_izmers.png" style="width:100%"/><figcaption>12. attēls. SQL*Loader ielādes laiks un tabulu (ar LOB segmentiem) aizņemtā vieta</figcaption></figure>
 <div class="tcap">16. tabula. Ielādes laiki (SQL*Loader, conventional path)</div>
 <table class="num"><thead><tr><th>Formāts</th><th>Tabula</th><th>Rindas</th><th>Laiks, s</th><th>Rindas/s</th></tr></thead><tbody><tr><td>JSON</td><td>REZERVACIJAS_JSON</td><td>29997</td><td>1,09</td><td>27419</td></tr><tr><td>XML</td><td>REZERVACIJAS_XML</td><td>29997</td><td>10,52</td><td>2850</td></tr><tr><td>JSON</td><td>VIESNICAS_JSON</td><td>297</td><td>0,18</td><td>1614</td></tr><tr><td>XML</td><td>VIESNICAS_XML</td><td>297</td><td>2,40</td><td>123</td></tr></tbody></table>
-<h2>13.4. Rezultātu vienādības pārbaude</h2>
+<h2>13.4 Rezultātu vienādības pārbaude</h2>
 <p>Lai salīdzinājums būtu korekts, katram relāciju rezultātu atgriezošajam vaicājumu pārim pārbaudīta simetriskā starpība (XML MINUS JSON) + (JSON MINUS XML). Q1 un Q2 rezultāti ir dažādos formātos (XML/JSON teksts), tiem sakrīt rindu skaits.</p>
 <pre class="log">===== T1 =====
 <span class="cmd">SQL&gt; with x as (</span>
@@ -3470,7 +3483,7 @@ C1	   63	       63	   0
 KO XML_RINDAS JSON_RINDAS ATSKIRIBAS
 -- ---------- ----------- ----------
 C2	   10	       10	   0</pre>
-<h2>13.5. Izpildes plāni (T2, C2)</h2>
+<h2>13.5 Izpildes plāni (T2, C2)</h2>
 <p>Plāni parāda, kā Oracle izpilda XML un JSON vaicājumus. Binārā XML gadījumā XMLTable un XMLCast(XMLQuery) tiek izpildītas kā rindu avots <code>XPATH EVALUATION</code>, JSON gadījumā – <code>JSONTABLE EVALUATION</code> (vai filtrs ar JSON_VALUE). T2 plāns abām valodām ir vienāds: <code>MERGE JOIN CARTESIAN</code> starp rezervācijām un viesnīcu rindām (BUFFER SORT), un tikai pēc tam (operācija Id 10) katram pārim tiek novērtēts viesnīcas dokuments, lai pārbaudītu <code>r.viesnica_id = v.id</code>. Tātad viesnīcas dokuments tiek apstrādāts katrai apstiprinātajai rezervācijai atkārtoti – tādēļ T2 ir lēnākais vaicājums abās valodās, un XML gadījumā katra novērtēšana ir dārgāka. Ievērojams arī, ka optimizētāja kardinalitātes novērtējums XML vaicājumam ir ļoti neprecīzs (57G rindas), bet JSON – tuvāks reālajam (9 rindas).</p>
 <pre class="log">===== T2 XML izpildes plāns =====
 <span class="cmd">SQL&gt; explain plan for</span>
@@ -3654,7 +3667,7 @@ Predicate Information (identified by operation id):
               )=&#x27;apstiprināta&#x27;)
 
 19 rows selected.</pre>
-<h2>13.6. Mērīšanas procedūra un protokols</h2>
+<h2>13.6 Mērīšanas procedūra un protokols</h2>
 <pre class="log">Table truncated.
 
 T1 XML	   nr=0 rindas=1181 laiks_ms=28.8 cpu_ms=30 lr=1360
@@ -3770,12 +3783,12 @@ C2 XML	   nr=7 rindas=10 laiks_ms=107 cpu_ms=110 lr=1130
 C2 JSON    nr=7 rindas=10 laiks_ms=37.2 cpu_ms=40 lr=2139
 
 PL/SQL procedure successfully completed.</pre>
-<h2>13.7. Atkārtojamība</h2>
+<h2>13.7 Atkārtojamība</h2>
 <p>Tā pati testu kopa iepriekš tika izpildīta citā GitHub Actions virtuālajā mašīnā (iepriekšējā darbplūsmas palaišana, rezultāti saglabāti report/dati/). Absolūtie laiki atšķiras (cita mašīna, cita slodze), bet XML/JSON attiecība un secinājumi saglabājas:</p>
 <div class="tcap">17. tabula. Mediānas divās neatkarīgās palaišanās</div>
 <table class="num"><thead><tr><th>Kods</th><th>XML (iepr.)</th><th>JSON (iepr.)</th><th>Attiecība (iepr.)</th><th>XML (gala)</th><th>JSON (gala)</th><th>Attiecība (gala)</th></tr></thead><tbody><tr><td>T1</td><td>24,48 ms</td><td>15,50 ms</td><td>1,58</td><td>11,11 ms</td><td>5,85 ms</td><td>1,90</td></tr><tr><td>T2</td><td>28,00 s</td><td>4,50 s</td><td>6,22</td><td>24,10 s</td><td>3,79 s</td><td>6,37</td></tr><tr><td>Q1</td><td>31,99 ms</td><td>5,74 ms</td><td>5,57</td><td>24,95 ms</td><td>4,26 ms</td><td>5,85</td></tr><tr><td>Q2</td><td>504,69 ms</td><td>54,78 ms</td><td>9,21</td><td>374,53 ms</td><td>49,68 ms</td><td>7,54</td></tr><tr><td>C1</td><td>2,48 ms</td><td>0,68 ms</td><td>3,64</td><td>1,97 ms</td><td>0,46 ms</td><td>4,34</td></tr><tr><td>C2</td><td>127,28 ms</td><td>42,36 ms</td><td>3,00</td><td>108,28 ms</td><td>36,34 ms</td><td>2,98</td></tr></tbody></table>
-<h1>14. XML un JSON salīdzinājums un secinājumi</h1>
-<h2>14.1. Ātrdarbība</h2>
+<h1>14 XML un JSON salīdzinājums un secinājumi</h1>
+<h2>14.1 Ātrdarbība</h2>
 <p>Visos 6 vaicājumu pāros JSON variants bija ātrāks. Atšķirība ir no 1,90 reizēm (T1, XMLTable) līdz 7,54 reizēm (Q2, XMLQuery + XMLExists). Visu sešu vaicājumu mediānu summa: XML – 24,62 s, JSON – 3,88 s (6,34 reizes ātrāk JSON). Lielākā daļa laika abos gadījumos ir T2 (dokumentu tabulu savienojums bez indeksiem); bez T2 summa ir XML 520,84 ms pret JSON 96,59 ms.</p>
 <ul>
 <li><b>XMLTable pret JSON_TABLE</b> (T1, T2): JSON ātrāks 1,90 un 6,37 reizes. Vienkāršai kolekcijas izvēršanai (T1) starpība ir vismazākā.</li>
@@ -3784,10 +3797,10 @@ PL/SQL procedure successfully completed.</pre>
 <li><b>Ielāde</b>: SQL*Loader ielādēja 29 997 rezervācijas XML formātā 10,52 s, JSON formātā 1,09 s; viesnīcas – 2,40 s pret 0,18 s. XML ielādē notiek parsēšana un pilna validācija pret XSD, JSON – parsēšana, OSON kodēšana un JSON shēmas pārbaude. Ielāde ir viens mērījums: iepriekšējā palaišanā rezervāciju ielāde ilga XML 14,56 s, JSON 1,58 s – absolūtais laiks svārstās, bet JSON bija ātrāks abās reizēs.</li>
 <li><b>Aizņemtā vieta</b> – vienīgais rādītājs, kurā XML bija labāks: rezervācijas aizņem XML 9,31 MB, JSON 17,31 MB; viesnīcas 1,13 MB pret 2,31 MB (segmentu apjoms, ieskaitot LOB). Uz shēmu balstītais binārais XML kodē elementu nosaukumus ar kopīgu tokenu vārdnīcu, savukārt OSON (visticamāk) katrā dokumentā glabā arī lauku nosaukumu vārdnīcu un navigācijas nobīdes, kas paātrina piekļuvi, bet palielina apjomu.</li>
 </ul>
-<h2>14.2. Vaicājumi un izmantošanas ērtības</h2>
+<h2>14.2 Vaicājumi un izmantošanas ērtības</h2>
 <div class="tcap">18. tabula. XML un JSON izmantošanas salīdzinājums Oracle datu bāzē (pēc darba pieredzes)</div>
 <table class=""><thead><tr><th>Kritērijs</th><th>XML (XMLType)</th><th>JSON (JSON tips)</th></tr></thead><tbody><tr><td>Tabulas izveide</td><td>Jāreģistrē shēma (DBMS_XMLSCHEMA), jānorāda STORE AS BINARY XML XMLSCHEMA ... ELEMENT ...</td><td>Pietiek ar kolonu JSON; shēma neobligāta (IS JSON VALIDATE)</td></tr><tr><td>Shēma</td><td>XSD – bagāts tipu un ierobežojumu valoda; validācija ievades laikā</td><td>JSON Schema – vienkāršāka; validācija ar CHECK/VALIDATE</td></tr><tr><td>Dokumentu apjoms</td><td>Lielāks teksts (atveroši un aizveroši tagi)</td><td>Kompaktāks teksts (~28 % mazāk šajā datu kopā)</td></tr><tr><td>Vaicājumu valoda</td><td>XPath/XQuery – pilna programmēšanas valoda (FLWOR, konstruktori, if-then-else, agregāti)</td><td>SQL/JSON ceļa valoda – vienkāršāka, filtri ?(...), vienību metodes</td></tr><tr><td>Sintakse</td><td>Garāka: XMLCast(XMLQuery(&#x27;...&#x27; PASSING ... RETURNING CONTENT) AS tips)</td><td>Īsāka: json_value(doc, &#x27;$.a.b&#x27; RETURNING tips) vai punktu notācija doc.a.b</td></tr><tr><td>Dokumentu transformācija</td><td>Var veidot jaunu dokumentu vienā XQuery izteiksmē</td><td>Jauns dokuments – ar SQL funkcijām JSON_OBJECT, JSON_ARRAYAGG</td></tr><tr><td>Datu tipi</td><td>Tipi nāk no XSD (decimal, date ...); bez shēmas viss ir teksts</td><td>Iebūvēti tipi: number, string, boolean, null, masīvs</td></tr><tr><td>Relāciju datu iegūšana</td><td>XMLTable; ligzdotām kolekcijām vajag secīgas XMLTable</td><td>JSON_TABLE ar NESTED PATH vienā izsaukumā</td></tr><tr><td>Relāciju dati -&gt; dokuments</td><td>XMLElement, XMLAttributes, XMLForest, XMLAgg</td><td>JSON_OBJECT, JSON_ARRAYAGG</td></tr><tr><td>Atribūti / jaukts saturs</td><td>Ir (atribūti, nosaukumvietas, jaukts saturs)</td><td>Nav – atribūtus modelē kā īpašības</td></tr><tr><td>Kļūdu ziņojumi</td><td>Bieži vispārīgi (piem. ORA-64464 + LSX kods)</td><td>Arī vispārīgi (ORA-40875 + JZN kods)</td></tr></tbody></table>
-<h2>14.3. Secinājumi</h2>
+<h2>14.3 Secinājumi</h2>
 <ol>
 <li>Abas valodas Oracle datu bāzē ir pilnvērtīgi atbalstītas: binārā glabāšana (BINARY XML / OSON), shēmas validācija, ievade no teksta, failiem, BLOB un ar SQL*Loader, dokumentu transformēšana relāciju datos un pretēji.</li>
 <li><b>Ātrdarbība.</b> Šajā eksperimentā (Oracle 26ai Free, 300 + 30 000 dokumenti, bez satura indeksiem) JSON bija ātrāks visos sešos vaicājumu pāros: 1,90 līdz 7,54 reizes; kopējais laiks 6,34 reizes mazāks. JSON arī ielādējās ātrāk. XML priekšrocība bija mazāks aizņemtais apjoms.</li>
@@ -3798,5 +3811,5 @@ PL/SQL procedure successfully completed.</pre>
 <p class="note">Mērījumi veikti koplietojamā mākoņa virtuālajā mašīnā (2 vCPU); absolūtie laiki var mainīties ±10–20 %, bet XML/JSON attiecības divās neatkarīgās palaišanās bija līdzīgas (13.7. apakšsadaļa).</p>
 <h1>Pielikums: darba faili</h1>
 <p>Visi faili glabājas GitHub repozitorijā (zars <code>claude/modest-goldberg-2cn2ah</code>). Darbu var pilnībā atkārtot: darbplūsma <code>.github/workflows/oracle.yml</code> palaiž Oracle konteineru un <code>scripts/run_all.sh</code>; atskaiti veido <code>report/diagrammas.py</code>, <code>report/grafiki.py</code>, <code>report/build_report.py</code>.</p>
-<table class=""><thead><tr><th>Fails</th><th>Izmērs</th></tr></thead><tbody><tr><td>xml/rezervacija.xml</td><td>0.7 KB</td></tr><tr><td>xml/rezervacija.xsd</td><td>2.9 KB</td></tr><tr><td>xml/rezervacija_trang.xsd</td><td>2.4 KB</td></tr><tr><td>xml/viesnica.xml</td><td>1.4 KB</td></tr><tr><td>xml/viesnica.xsd</td><td>4.0 KB</td></tr><tr><td>xml/viesnica_trang.xsd</td><td>3.2 KB</td></tr><tr><td>json/rezervacija.json</td><td>0.5 KB</td></tr><tr><td>json/rezervacija.schema.genson.json</td><td>1.0 KB</td></tr><tr><td>json/rezervacija.schema.json</td><td>2.0 KB</td></tr><tr><td>json/viesnica.json</td><td>1.4 KB</td></tr><tr><td>json/viesnica.schema.genson.json</td><td>1.3 KB</td></tr><tr><td>json/viesnica.schema.json</td><td>2.8 KB</td></tr><tr><td>sql/00_sys_iestatijumi.sql</td><td>1.0 KB</td></tr><tr><td>sql/01_xml_shemas_un_tabulas.sql</td><td>4.1 KB</td></tr><tr><td>sql/02_xml_datu_ievade.sql</td><td>6.0 KB</td></tr><tr><td>sql/03_json_tabulas_un_ievade.sql</td><td>9.8 KB</td></tr><tr><td>sql/04_ielades_parbaude.sql</td><td>2.9 KB</td></tr><tr><td>sql/05_xml_vaicajumi.sql</td><td>10.0 KB</td></tr><tr><td>sql/05a_xml_pamata_vaicajumi.sql</td><td>3.3 KB</td></tr><tr><td>sql/06_xml_uz_relacijam.sql</td><td>4.9 KB</td></tr><tr><td>sql/07_relacijas_uz_xml.sql</td><td>5.4 KB</td></tr><tr><td>sql/08_json_vaicajumi.sql</td><td>9.3 KB</td></tr><tr><td>sql/08a_json_pamata_vaicajumi.sql</td><td>3.6 KB</td></tr><tr><td>sql/09a_merisanas_procedura.sql</td><td>4.9 KB</td></tr><tr><td>sql/09b_atrdarbiba.sql</td><td>9.9 KB</td></tr><tr><td>sql/09c_izpildes_plani.sql</td><td>3.4 KB</td></tr><tr><td>sql/09d_rezultatu_salidzinasana.sql</td><td>6.3 KB</td></tr><tr><td>sql/10_kopsavilkums.sql</td><td>2.7 KB</td></tr><tr><td>sql/11_eksports_csv.sql</td><td>1.0 KB</td></tr><tr><td>sql/rezervacijas_json.ctl</td><td>0.5 KB</td></tr><tr><td>sql/rezervacijas_xml.ctl</td><td>0.5 KB</td></tr><tr><td>sql/viesnicas_json.ctl</td><td>0.4 KB</td></tr><tr><td>sql/viesnicas_xml.ctl</td><td>0.4 KB</td></tr><tr><td>scripts/gen_data.py</td><td>12.5 KB</td></tr><tr><td>scripts/queries.py</td><td>12.6 KB</td></tr><tr><td>scripts/run_all.sh</td><td>3.0 KB</td></tr><tr><td>report/build_report.py</td><td>41.9 KB</td></tr><tr><td>report/diagrammas.py</td><td>15.0 KB</td></tr><tr><td>report/grafiki.py</td><td>5.4 KB</td></tr><tr><td>.github/workflows/oracle.yml</td><td>1.4 KB</td></tr><tr><td>results/00_datu_generesana.log</td><td>0.0 KB</td></tr><tr><td>results/00_sqlldr_kopsavilkums.log</td><td>0.1 KB</td></tr><tr><td>results/00_sys_iestatijumi.log</td><td>2.6 KB</td></tr><tr><td>results/00_vide.log</td><td>0.3 KB</td></tr><tr><td>results/01_xml_shemas_un_tabulas.log</td><td>7.6 KB</td></tr><tr><td>results/02_xml_datu_ievade.log</td><td>11.9 KB</td></tr><tr><td>results/03_json_tabulas_un_ievade.log</td><td>18.2 KB</td></tr><tr><td>results/04_ielades_parbaude.log</td><td>4.5 KB</td></tr><tr><td>results/05_xml_vaicajumi.log</td><td>18.3 KB</td></tr><tr><td>results/05a_xml_pamata_vaicajumi.log</td><td>6.4 KB</td></tr><tr><td>results/06_xml_uz_relacijam.log</td><td>11.2 KB</td></tr><tr><td>results/07_relacijas_uz_xml.log</td><td>12.4 KB</td></tr><tr><td>results/08_json_vaicajumi.log</td><td>16.5 KB</td></tr><tr><td>results/08a_json_pamata_vaicajumi.log</td><td>6.2 KB</td></tr><tr><td>results/09a_merisanas_procedura.log</td><td>5.2 KB</td></tr><tr><td>results/09b_atrdarbiba.log</td><td>15.9 KB</td></tr><tr><td>results/09c_izpildes_plani.log</td><td>9.4 KB</td></tr><tr><td>results/09d_rezultatu_salidzinasana.log</td><td>7.3 KB</td></tr><tr><td>results/10_kopsavilkums.log</td><td>5.2 KB</td></tr><tr><td>results/11_eksports_csv.log</td><td>0.4 KB</td></tr><tr><td>results/ielades_laiki.csv</td><td>0.2 KB</td></tr><tr><td>results/izmeri.csv</td><td>0.1 KB</td></tr><tr><td>results/kopsavilkums.csv</td><td>0.9 KB</td></tr><tr><td>results/merijumi.csv</td><td>4.0 KB</td></tr><tr><td>results/sqlldr_rezervacijas_json.log</td><td>1.9 KB</td></tr><tr><td>results/sqlldr_rezervacijas_xml.log</td><td>1.9 KB</td></tr><tr><td>results/sqlldr_viesnicas_json.log</td><td>1.7 KB</td></tr><tr><td>results/sqlldr_viesnicas_xml.log</td><td>1.6 KB</td></tr></tbody></table>
+<table class=""><thead><tr><th>Fails</th><th>Izmērs</th></tr></thead><tbody><tr><td>xml/rezervacija.xml</td><td>0.7 KB</td></tr><tr><td>xml/rezervacija.xsd</td><td>2.9 KB</td></tr><tr><td>xml/rezervacija_trang.xsd</td><td>2.4 KB</td></tr><tr><td>xml/viesnica.xml</td><td>1.4 KB</td></tr><tr><td>xml/viesnica.xsd</td><td>4.0 KB</td></tr><tr><td>xml/viesnica_trang.xsd</td><td>3.2 KB</td></tr><tr><td>json/rezervacija.json</td><td>0.5 KB</td></tr><tr><td>json/rezervacija.schema.genson.json</td><td>1.0 KB</td></tr><tr><td>json/rezervacija.schema.json</td><td>2.0 KB</td></tr><tr><td>json/viesnica.json</td><td>1.4 KB</td></tr><tr><td>json/viesnica.schema.genson.json</td><td>1.3 KB</td></tr><tr><td>json/viesnica.schema.json</td><td>2.8 KB</td></tr><tr><td>sql/00_sys_iestatijumi.sql</td><td>1.0 KB</td></tr><tr><td>sql/01_xml_shemas_un_tabulas.sql</td><td>4.1 KB</td></tr><tr><td>sql/02_xml_datu_ievade.sql</td><td>6.0 KB</td></tr><tr><td>sql/03_json_tabulas_un_ievade.sql</td><td>9.8 KB</td></tr><tr><td>sql/04_ielades_parbaude.sql</td><td>2.9 KB</td></tr><tr><td>sql/05_xml_vaicajumi.sql</td><td>10.0 KB</td></tr><tr><td>sql/05a_xml_pamata_vaicajumi.sql</td><td>3.3 KB</td></tr><tr><td>sql/06_xml_uz_relacijam.sql</td><td>4.9 KB</td></tr><tr><td>sql/07_relacijas_uz_xml.sql</td><td>5.4 KB</td></tr><tr><td>sql/08_json_vaicajumi.sql</td><td>9.3 KB</td></tr><tr><td>sql/08a_json_pamata_vaicajumi.sql</td><td>3.6 KB</td></tr><tr><td>sql/09a_merisanas_procedura.sql</td><td>4.9 KB</td></tr><tr><td>sql/09b_atrdarbiba.sql</td><td>9.9 KB</td></tr><tr><td>sql/09c_izpildes_plani.sql</td><td>3.4 KB</td></tr><tr><td>sql/09d_rezultatu_salidzinasana.sql</td><td>6.3 KB</td></tr><tr><td>sql/10_kopsavilkums.sql</td><td>2.7 KB</td></tr><tr><td>sql/11_eksports_csv.sql</td><td>1.0 KB</td></tr><tr><td>sql/rezervacijas_json.ctl</td><td>0.5 KB</td></tr><tr><td>sql/rezervacijas_xml.ctl</td><td>0.5 KB</td></tr><tr><td>sql/viesnicas_json.ctl</td><td>0.4 KB</td></tr><tr><td>sql/viesnicas_xml.ctl</td><td>0.4 KB</td></tr><tr><td>scripts/gen_data.py</td><td>12.5 KB</td></tr><tr><td>scripts/queries.py</td><td>12.6 KB</td></tr><tr><td>scripts/run_all.sh</td><td>3.0 KB</td></tr><tr><td>report/build_report.py</td><td>43.5 KB</td></tr><tr><td>report/diagrammas.py</td><td>15.0 KB</td></tr><tr><td>report/grafiki.py</td><td>5.6 KB</td></tr><tr><td>.github/workflows/oracle.yml</td><td>1.4 KB</td></tr><tr><td>results/00_datu_generesana.log</td><td>0.0 KB</td></tr><tr><td>results/00_sqlldr_kopsavilkums.log</td><td>0.1 KB</td></tr><tr><td>results/00_sys_iestatijumi.log</td><td>2.6 KB</td></tr><tr><td>results/00_vide.log</td><td>0.3 KB</td></tr><tr><td>results/01_xml_shemas_un_tabulas.log</td><td>7.6 KB</td></tr><tr><td>results/02_xml_datu_ievade.log</td><td>11.9 KB</td></tr><tr><td>results/03_json_tabulas_un_ievade.log</td><td>18.2 KB</td></tr><tr><td>results/04_ielades_parbaude.log</td><td>4.5 KB</td></tr><tr><td>results/05_xml_vaicajumi.log</td><td>18.3 KB</td></tr><tr><td>results/05a_xml_pamata_vaicajumi.log</td><td>6.4 KB</td></tr><tr><td>results/06_xml_uz_relacijam.log</td><td>11.2 KB</td></tr><tr><td>results/07_relacijas_uz_xml.log</td><td>12.4 KB</td></tr><tr><td>results/08_json_vaicajumi.log</td><td>16.5 KB</td></tr><tr><td>results/08a_json_pamata_vaicajumi.log</td><td>6.2 KB</td></tr><tr><td>results/09a_merisanas_procedura.log</td><td>5.2 KB</td></tr><tr><td>results/09b_atrdarbiba.log</td><td>15.9 KB</td></tr><tr><td>results/09c_izpildes_plani.log</td><td>9.4 KB</td></tr><tr><td>results/09d_rezultatu_salidzinasana.log</td><td>7.3 KB</td></tr><tr><td>results/10_kopsavilkums.log</td><td>5.2 KB</td></tr><tr><td>results/11_eksports_csv.log</td><td>0.4 KB</td></tr><tr><td>results/ielades_laiki.csv</td><td>0.2 KB</td></tr><tr><td>results/izmeri.csv</td><td>0.1 KB</td></tr><tr><td>results/kopsavilkums.csv</td><td>0.9 KB</td></tr><tr><td>results/merijumi.csv</td><td>4.0 KB</td></tr><tr><td>results/sqlldr_rezervacijas_json.log</td><td>1.9 KB</td></tr><tr><td>results/sqlldr_rezervacijas_xml.log</td><td>1.9 KB</td></tr><tr><td>results/sqlldr_viesnicas_json.log</td><td>1.7 KB</td></tr><tr><td>results/sqlldr_viesnicas_xml.log</td><td>1.6 KB</td></tr></tbody></table>
 </body></html>

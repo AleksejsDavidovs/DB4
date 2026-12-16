@@ -184,84 +184,97 @@ def ms(v):
 
 # ------------------------------------------------------------------ HTML
 CSS = """
-@page { size: A4; margin: 18mm 16mm 18mm 18mm; }
-body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10pt; color: #191919; line-height: 1.38; }
-h1 { font-size: 17pt; color: #1f4e79; margin: 0 0 6pt 0; page-break-before: always; border-bottom: 2px solid #1f4e79; padding-bottom: 3pt; }
-h1.first { page-break-before: avoid; }
-h2 { font-size: 13pt; color: #1f4e79; margin: 14pt 0 5pt 0; page-break-after: avoid; }
-h3 { font-size: 11pt; color: #2e75b6; margin: 10pt 0 4pt 0; page-break-after: avoid; }
-p { margin: 4pt 0 6pt 0; text-align: justify; }
-pre { font-family: 'DejaVu Sans Mono', monospace; white-space: pre-wrap; word-break: break-all; margin: 4pt 0 8pt 0; }
-pre.code { font-size: 7.6pt; background: #f4f7fb; border-left: 3px solid #2e75b6; padding: 5pt 7pt; }
-pre.code.json { border-left-color: #548235; background: #f5f9f2; }
-pre.log { font-size: 7.1pt; background: #fbfbfb; border: 1px solid #d9d9d9; padding: 5pt 7pt; line-height: 1.25; }
-pre.log .cmd { color: #1f4e79; font-weight: bold; }
-pre.log .err { color: #c00000; font-weight: bold; }
+@page { size: A4; margin: 20mm 18mm 20mm 20mm; }
+body { font-family: 'Liberation Serif', 'Times New Roman', serif; font-size: 11pt; color: #000; line-height: 1.3; }
+h1.doc { font-size: 17pt; text-align: center; font-weight: bold; margin: 30pt 0 14pt 0; line-height: 1.25; }
+h1 { font-size: 15pt; font-weight: bold; margin: 18pt 0 6pt 0; page-break-after: avoid; }
+h2 { font-size: 13pt; font-weight: bold; margin: 12pt 0 5pt 0; page-break-after: avoid; }
+h3 { font-size: 11.5pt; font-weight: bold; margin: 10pt 0 4pt 0; page-break-after: avoid; }
+.saturs { font-size: 15pt; margin: 8pt 0 6pt 0; }
+p { margin: 4pt 0 7pt 0; text-align: justify; }
+code { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 8.8pt; }
+pre { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; white-space: pre-wrap; word-break: break-all; margin: 4pt 0 9pt 0; color: #000; }
+pre.code { font-size: 7.8pt; line-height: 1.2; }
+pre.log { font-size: 7.4pt; line-height: 1.2; }
+pre.log .cmd { font-weight: bold; }
+pre.log .err { font-weight: bold; text-decoration: underline; }
 figure { margin: 8pt 0 10pt 0; text-align: center; page-break-inside: avoid; }
 figure img { max-width: 100%; }
-figcaption, .tcap { font-size: 9pt; color: #444; font-style: italic; margin-top: 3pt; }
-.tcap { margin: 8pt 0 3pt 0; page-break-after: avoid; }
-table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin: 2pt 0 10pt 0; page-break-inside: avoid; }
-th { background: #1f4e79; color: white; padding: 3pt 4pt; text-align: left; font-weight: bold; }
-td { border-bottom: 1px solid #d9d9d9; padding: 2.5pt 4pt; vertical-align: top; }
-tr:nth-child(even) td { background: #f6f8fb; }
+figcaption, .tcap { font-size: 10pt; font-style: italic; margin-top: 3pt; }
+.tcap { margin: 8pt 0 3pt 0; page-break-after: avoid; text-align: left; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 2pt 0 10pt 0; page-break-inside: avoid; }
+th { border: 1px solid #000; padding: 3pt 4pt; text-align: left; font-weight: bold; }
+td { border: 1px solid #000; padding: 2.5pt 4pt; vertical-align: top; }
 table.num td { text-align: right; } table.num td:first-child, table.num td:nth-child(2), table.num td:nth-child(3) { text-align: left; }
-.title { text-align: center; padding-top: 55mm; }
-.title .t1 { font-size: 13pt; color: #444; }
-.title .t2 { font-size: 22pt; color: #1f4e79; font-weight: bold; margin: 18pt 0 10pt 0; line-height: 1.25; }
-.title .t3 { font-size: 13pt; color: #333; margin-bottom: 60mm; }
-.title .t4 { font-size: 11pt; text-align: right; margin-right: 10mm; line-height: 1.7; }
-.note { background: #fff8e5; border-left: 3px solid #f2a600; padding: 5pt 8pt; font-size: 9pt; margin: 6pt 0 8pt 0; }
-.ok { color: #008a17; font-weight: bold; }
-ul, ol { margin: 3pt 0 6pt 0; padding-left: 18pt; } li { margin: 1.5pt 0; }
-.toc li { margin: 2pt 0; }
-.small { font-size: 8.5pt; color: #444; }
+.note { border: 1px solid #000; padding: 5pt 8pt; font-size: 10pt; margin: 6pt 0 8pt 0; }
+ul, ol { margin: 3pt 0 7pt 0; padding-left: 22pt; } li { margin: 2pt 0; }
+.toc { list-style: none; padding-left: 0; } .toc li { margin: 1.5pt 0; }
+.small { font-size: 9.5pt; }
 """
 
 H = []
 A = H.append
 A('<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><title>4. praktiskais darbs: XML un JSON datu glabāšana Oracle datu bāzē</title><style>%s</style></head><body>' % CSS)
 
-# ---------------- titullapa
-A('''<div class="title">
-<div class="t1">Datu bāzu sistēmas</div>
-<div class="t2">4. praktiskais darbs<br/>Nestrukturētu un daļēji strukturētu datu glabāšanas datu bāzē iespēju izpēte</div>
-<div class="t3">XML un JSON datu glabāšana, vaicājumi un ātrdarbība Oracle datu bāzē<br/>Tēma: viesnīcu tīkls (viesnīcas un rezervācijas)</div>
-<div class="t4">Izpildīja: ______________________<br/>Pārbaudīja: ______________________<br/>2026. gada decembris</div>
-</div>''')
+A('<h1 class="doc">4. praktiskais darbs: nestrukturētu un daļēji strukturētu datu glabāšanas datu bāzē iespēju izpēte</h1>')
+A('<div class="saturs">Saturs</div><ul class="toc">')
+for t in ["Atrunas un darba prasības", "Ievads: viesnīcu tīkla XML un JSON dokumenti",
+          "1 Tabulu projektēšana XML dokumentu glabāšanai", "2 XML dokumenti un shēmas",
+          "3 Binārās glabāšanas XMLType tabulas ar shēmu", "4 Datu ievade XML tabulās",
+          "5 XMLTable vaicājumi", "6 XMLQuery vaicājumi", "7 XMLCast vaicājumi",
+          "8 XML datu izvadīšana relāciju datu veidā", "9 Relāciju datu izvadīšana XML formātā",
+          "10 XML dokumenti JSON valodā", "11 Tabulas JSON datu glabāšanai", "12 Datu izgūšana no JSON tabulām",
+          "13 Ātrdarbības rezultātu apkopojošā tabula", "14 XML un JSON salīdzinājums un secinājumi",
+          "Pielikums: darba faili"]:
+    A("<li>%s</li>" % E(t))
+A("</ul>")
+A('<p style="margin-top:14pt"><b>Autors:</b> Aleksejs Davidovs<br/><b>Studenta apliecības numurs:</b> 241RDB215</p>')
 
-# ---------------- saturs
-A('<h1>Saturs</h1><ol class="toc">')
-for t in ["Ievads, darba vide un metodika", "Tabulu projektēšana XML dokumentu glabāšanai (1. uzd.)",
-          "XML dokumenti un shēmas (2. uzd.)", "Binārās glabāšanas XMLType tabulas ar shēmu (3. uzd.)",
-          "Datu ievade: teksts, BFILE, BLOB, SQL*Loader (4. uzd.)", "XMLTable vaicājumi (5. uzd.)",
-          "XMLQuery vaicājumi (6. uzd.)", "XMLCast vaicājumi (7. uzd.)",
-          "XML datu izvadīšana relāciju veidā (8. uzd.)", "Relāciju datu izvadīšana XML formātā (9. uzd.)",
-          "XML dokumenti JSON valodā (10. uzd.)", "Tabulas JSON datu glabāšanai (11. uzd.)",
-          "Datu izgūšana no JSON tabulām (12. uzd.)", "Ātrdarbības rezultātu apkopojošā tabula (13. uzd.)",
-          "XML un JSON salīdzinājums un secinājumi (14. uzd.)", "Pielikums: darba faili"]:
+A('<h1>Atrunas un darba prasības</h1>')
+A('<h2>Atruna par izmantoto Oracle vidi</h2>')
+A('<p>Praktiskais darbs izpildīts ar <b>%s</b>, kas darbināta Docker konteinerā (Linux, GitHub Actions virtuālā mašīna). Tā ir tā pati DB versija, kas izmantota iepriekšējos praktiskajos darbos. Darbs veikts vienā CDB instancē ar vienu lietotāja PDB (FREEPDB1), kurā izveidots lietotājs DB4; XML un JSON faili konteinerā pieejami caur katalogu XML_DIR.</p>' % E(DBVER))
+A('<p>Free versijai ir būtiski ierobežojumi, kas ietekmē šī darba mērījumus:</p><ul>'
+  '<li>kopējais instances atmiņas apjoms (SGA + PGA) nedrīkst pārsniegt <b>2 GB</b>;</li>'
+  '<li>instance izmanto ne vairāk kā <b>2 CPU</b> (<code>cpu_count = 2</code>), tāpēc visi vaicājumi izpildīti seriāli, bez paralēlās izpildes;</li>'
+  '<li>mērījumi veikti koplietojamā mākoņa virtuālajā mašīnā, tāpēc absolūtie laiki var nedaudz atšķirties dažādās palaišanās (sk. 13.7).</li></ul>')
+A('<h2>Atruna par mākslīgā intelekta (MI) izmantošanu</h2>')
+A('<p>Praktiskā darba izpildē izmantots MI dažādu tematu padziļinātai izpētei, alternatīvu risinājumu salīdzināšanai un rutīnas darbību (skriptu, testa datu ģenerēšanas, mērījumu automatizācijas, diagrammu un tabulu sagatavošanas) izpildei. Visi atskaitē dotie skaitļi ir iegūti no reālas SQL izpildes darba vidē; pilnas izvades saglabātas protokolu failos (sk. pielikumu).</p>')
+A('<h2>Praktiskā darba prasības</h2><ol>')
+for t in ["Jāizprojektē divas tabulas ar XML dokumentu glabāšanu.",
+          "Ar izvēlētu XML redaktoru jāizveido izprojektētie XML dokumenta vai dokumentu faili (grafiskais attēlojums jāiekļauj darbā). Tiem jānoģenerē atbilstošie shēmu faili.",
+          "Binārās glabāšanas XMLType tipa tabulu ar shēmas izmantošanu definēšana.",
+          "Datu ievade izveidotajās tabulās (varianti: tekstveida, lielo objektu BLOB un SQL*Loader izmantošana).",
+          "XMLTable vaicājumu izpilde (2 vaicājumi). Ātrdarbības rezultātu ieguve.",
+          "XMLQuery vaicājumu izpilde (2 vaicājumi). Ātrdarbības rezultātu ieguve.",
+          "XMLCast vaicājumu izpilde (2 vaicājumi). Ātrdarbības rezultātu ieguve.",
+          "XML datu izvadīšana relāciju datu veidā.",
+          "Relāciju datu izvadīšana XML datu formātā.",
+          "XML dokumentus pārrakstīt JSON valodā.",
+          "Tabulu izveidošana JSON datu glabāšanai (tabulas definēšana, datu ievade).",
+          "Datu izgūšana no tabulas ar JSON datu glabāšanu, izmantojot analogus vaicājumus kā XML gadījumā.",
+          "Ātrdarbības rezultātus ierakstīt apkopojošā tabulā.",
+          "XML un JSON valodas lietošanas datu bāzē salīdzinājums (vaicājumi un izmantošanas ērtības)."]:
     A("<li>%s</li>" % E(t))
 A("</ol>")
-A('<h2>Uzdevumu izpildes pārskats</h2>')
-A(table(["Nr.", "Uzdevums", "Kur izpildīts (fails / sadaļa)"], [
-    ("1", "Divu tabulu ar XML dokumentiem projektēšana", "1. sadaļa, 1. att.; sql/01_xml_shemas_un_tabulas.sql"),
-    ("2", "XML dokumenti, grafiskais attēlojums, shēmu ģenerēšana", "2. sadaļa; xml/*.xml, xml/*_trang.xsd, xml/*.xsd"),
-    ("3", "XMLType binārā glabāšana ar shēmu", "3. sadaļa; sql/01_xml_shemas_un_tabulas.sql"),
-    ("4", "Datu ievade: teksts, BLOB, SQL*Loader (+ BFILE)", "4. sadaļa; sql/02_xml_datu_ievade.sql, sql/*.ctl"),
-    ("5", "XMLTable – 2 vaicājumi + ātrdarbība", "5. sadaļa; T1, T2"),
-    ("6", "XMLQuery – 2 vaicājumi + ātrdarbība", "6. sadaļa; Q1, Q2"),
-    ("7", "XMLCast – 2 vaicājumi + ātrdarbība", "7. sadaļa; C1, C2"),
-    ("8", "XML -> relāciju dati", "8. sadaļa; sql/06_xml_uz_relacijam.sql"),
-    ("9", "Relāciju dati -> XML (arī objektu tips ar metodēm)", "9. sadaļa; sql/07_relacijas_uz_xml.sql"),
-    ("10", "XML dokumenti JSON valodā + JSON shēmas", "10. sadaļa; json/*.json"),
-    ("11", "JSON tabulu definēšana un datu ievade", "11. sadaļa; sql/03_json_tabulas_un_ievade.sql"),
-    ("12", "Analogie JSON vaicājumi", "12. sadaļa; sql/08_json_vaicajumi.sql, sql/08a_*.sql"),
-    ("13", "Apkopojošā ātrdarbības tabula", "13. sadaļa; ATRDARBIBAS_KOPSAVILKUMS"),
-    ("14", "XML un JSON salīdzinājums", "14. sadaļa"),
+A('<p><b>Prasību izpildes karte:</b></p>')
+A(table(["Prasība", "Kur izpildīta"], [
+    ("1. Divas XML tabulas", "1. nodaļa; sql/01_xml_shemas_un_tabulas.sql"),
+    ("2. XML dokumenti, grafiskais attēlojums, shēmas", "2. nodaļa; xml/"),
+    ("3. XMLType binārā glabāšana ar shēmu", "3. nodaļa"),
+    ("4. Datu ievade: teksts, BLOB, SQL*Loader (+ BFILE)", "4. nodaļa; sql/02_xml_datu_ievade.sql, sql/*.ctl"),
+    ("5. XMLTable (T1, T2) + ātrdarbība", "5. nodaļa, 13. nodaļa"),
+    ("6. XMLQuery (Q1, Q2) + ātrdarbība", "6. nodaļa, 13. nodaļa"),
+    ("7. XMLCast (C1, C2) + ātrdarbība", "7. nodaļa, 13. nodaļa"),
+    ("8. XML -> relāciju dati", "8. nodaļa; sql/06_xml_uz_relacijam.sql"),
+    ("9. Relāciju dati -> XML (arī objektu tips ar metodēm)", "9. nodaļa; sql/07_relacijas_uz_xml.sql"),
+    ("10. XML dokumenti JSON valodā + JSON shēmas", "10. nodaļa; json/"),
+    ("11. JSON tabulas un datu ievade", "11. nodaļa; sql/03_json_tabulas_un_ievade.sql"),
+    ("12. Analogie JSON vaicājumi", "12. nodaļa"),
+    ("13. Apkopojošā ātrdarbības tabula", "13. nodaļa; ATRDARBIBAS_KOPSAVILKUMS"),
+    ("14. XML un JSON salīdzinājums", "14. nodaļa"),
 ]))
 
-# ---------------- ievads
-A('<h1>Ievads, darba vide un metodika</h1>')
+A('<h1>Ievads: viesnīcu tīkla XML un JSON dokumenti</h1>')
 A('<p><b>Darba mērķis</b> – noskaidrot, kura no datu bāzē izmantojamām daļēji strukturētu datu valodām – XML vai JSON – ir ātrdarbīgāka un vieglāk izmantojama. Abām valodām tika izveidotas līdzvērtīgas tabulas ar <i>vieniem un tiem pašiem datiem</i>, izpildīti analogi vaicājumi un izmērīts to izpildes laiks reālā Oracle datu bāzē.</p>')
 A('<p><b>Tēma – viesnīcu tīkls.</b> Datu bāzē glabājas divu veidu dokumenti: <i>viesnīca</i> (adrese, kontakti, numuru kolekcija ar ērtībām, pakalpojumi) un <i>rezervācija</i> (klients, periods, pasūtītie pakalpojumi, summa). Rezervācija atsaucas uz viesnīcu (viesnica_id) un tās numuru, tāpēc var veikt arī divu dokumentu tabulu savienojumus.</p>')
 A('<h2>Darba vide</h2>')
@@ -285,7 +298,7 @@ A('''<ul>
 </ul>''')
 
 # ---------------- 1
-A('<h1>1. Tabulu projektēšana XML dokumentu glabāšanai</h1>')
+A('<h1>1 Tabulu projektēšana XML dokumentu glabāšanai</h1>')
 A('<p>Izprojektētas divas tabulas XML dokumentu glabāšanai, izmantojot abus metodiskajos materiālos aprakstītos veidus: <b>XMLType objektu tabula</b> (VIESNICAS_XML – katra rinda ir viens XML dokuments) un <b>relāciju tabula ar XMLType kolonu</b> (REZERVACIJAS_XML – dokumentam pievienotas relāciju kolonas: primārā atslēga, ievades veids un laiks). Abas tabulas izmanto bināro XML glabāšanu ar reģistrētu XML shēmu. JSON salīdzināšanai izprojektētas analogas tabulas ar JSON tipa kolonu.</p>')
 A(fig("db_projekts.png", "Datu bāzes objektu projekts: XML un JSON tabulas, iegūtās relāciju tabulas, objektu tips un ātrdarbības tabulas"))
 A(tab_caption("Projektētās XML tabulas"))
@@ -295,48 +308,48 @@ A(table(["Tabula", "Veids", "Glabāšana", "Shēma / elements", "Saturs"], [
 ]))
 
 # ---------------- 2
-A('<h1>2. XML dokumenti un shēmas</h1>')
+A('<h1>2 XML dokumenti un shēmas</h1>')
 A('<p>Parauga dokumenti <code>xml/viesnica.xml</code> un <code>xml/rezervacija.xml</code> izveidoti kā teksta faili teksta redaktorā; pareizība (well-formed) un atbilstība shēmai pārbaudīta ar <code>xmllint</code> (<code>xmllint --noout --schema viesnica.xsd viesnica.xml</code> -> <i>validates</i>). XML shēmas <b>ģenerētas no dokumentiem ar rīku Trang</b> (<code>xml/*_trang.xsd</code>), pēc tam precizētas: NCName tipi aizstāti ar string (vērtībās ir atstarpes un garumzīmes), pievienoti ierobežojumi (zvaigznes 1..5, numura tipu un rezervācijas statusu uzskaitījumi, minOccurs="0" tukšām kolekcijām). Grafiskais attēlojums iegūts ar Graphviz no dokumenta un shēmas struktūras.</p>')
 A('<p class="note">Darbā netika izmantots grafiskais redaktors Altova XMLSpy (nav pieejams izpildes vidē, kur darbs tika izpildīts). Tā vietā dokumentu koka un shēmas diagrammas tika ģenerētas automātiski no tiem pašiem failiem, tāpēc tās precīzi atbilst izmantotajiem dokumentiem.</p>')
-A('<h2>2.1. Viesnīcas dokuments (viesnica.xml)</h2>')
+A('<h2>2.1 Viesnīcas dokuments (viesnica.xml)</h2>')
 A(code(rd("xml/viesnica.xml"), "xml"))
-A(fig("xml_viesnica_koks.png", "viesnica.xml dokumenta koka struktūra (elementi, atribūti @, vērtības)", "92%"))
-A('<h2>2.2. Rezervācijas dokuments (rezervacija.xml)</h2>')
+A(fig("xml_viesnica_koks.png", "viesnica.xml dokumenta koka struktūra (elementi, atribūti @, vērtības)", "60%"))
+A('<h2>2.2 Rezervācijas dokuments (rezervacija.xml)</h2>')
 A(code(rd("xml/rezervacija.xml"), "xml"))
 A(fig("xml_rezervacija_koks.png", "rezervacija.xml dokumenta koka struktūra", "85%"))
-A('<h2>2.3. Ģenerētā shēma (Trang) – viesnica_trang.xsd (fragments)</h2>')
+A('<h2>2.3 Ģenerētā shēma (Trang) – viesnica_trang.xsd (fragments)</h2>')
 A(code("\n".join(rd("xml/viesnica_trang.xsd").splitlines()[:40]) + "\n  ...", "xml"))
-A('<h2>2.4. Precizētā shēma viesnica.xsd</h2>')
+A('<h2>2.4 Precizētā shēma viesnica.xsd</h2>')
 A(code(rd("xml/viesnica.xsd"), "xml"))
 A(fig("xsd_viesnica.png", "viesnica.xsd shēmas diagramma (sequence, kardinalitāte, atribūti un tipi)"))
-A('<h2>2.5. Precizētā shēma rezervacija.xsd</h2>')
+A('<h2>2.5 Precizētā shēma rezervacija.xsd</h2>')
 A(code(rd("xml/rezervacija.xsd"), "xml"))
 A(fig("xsd_rezervacija.png", "rezervacija.xsd shēmas diagramma", "90%"))
-A('<h2>2.6. Testa datu kopa</h2>')
+A('<h2>2.6 Testa datu kopa</h2>')
 A('<p>Ātrdarbības mērījumiem ar skriptu <code>scripts/gen_data.py</code> (fiksēts random.seed, tātad atkārtojams) ģenerēti vēl 299 viesnīcu un 29 999 rezervāciju dokumenti tādā pašā struktūrā. 1. viesnīca un 1. rezervācija ir iepriekš parādītie parauga dokumenti. Visi ģenerētie dokumenti ir validēti pret XSD (lxml) un JSON shēmu (jsonschema) – kļūdu nav. XML un JSON datu faili tiek ģenerēti no viena un tā paša datu modeļa, tāpēc saturs abās tabulu grupās ir identisks.</p>')
 A(log("00_datu_generesana.log"))
 
 # ---------------- 3
-A('<h1>3. Binārās glabāšanas XMLType tabulas ar shēmu</h1>')
+A('<h1>3 Binārās glabāšanas XMLType tabulas ar shēmu</h1>')
 A('<p>Shēmas reģistrētas ar <code>DBMS_XMLSCHEMA.registerSchema</code>, norādot <code>OPTIONS => DBMS_XMLSCHEMA.REGISTER_BINARYXML</code>, GENTYPES un GENTABLES = FALSE (objektu-relāciju tipi netiek ģenerēti). Tabulas izveidotas ar klauzulām <code>XMLTYPE STORE AS SECUREFILE BINARY XML XMLSCHEMA ... ELEMENT ...</code>. Datu vārdnīca (USER_XML_TABLES, USER_XML_TAB_COLS) apstiprina glabāšanas tipu BINARY un piesaisti shēmai. Katalogs XML_DIR (sql/00_sys_iestatijumi.sql) norāda uz konteinera katalogu ar XML/JSON failiem.</p>')
 A('<p class="small">Turpmāk visos protokolos (SQL*Plus izvade) izpildītās komandas redzamas ar uzvedni <b>SQL&gt;</b> (zilā krāsā), aiz tām – Oracle atbilde. Kļūdas izceltas sarkanā krāsā (tās ir tikai apzināti shēmas validācijas testi).</p>')
-A('<h2>3.1. Sistēmas iestatījumi (SYS): katalogs XML_DIR un tiesības</h2>')
+A('<h2>3.1 Sistēmas iestatījumi (SYS): katalogs XML_DIR un tiesības</h2>')
 A(log("00_sys_iestatijumi.log"))
-A('<h2>3.2. Shēmu reģistrēšana un tabulu izveide (sql/01_xml_shemas_un_tabulas.sql)</h2>')
+A('<h2>3.2 Shēmu reģistrēšana un tabulu izveide (sql/01_xml_shemas_un_tabulas.sql)</h2>')
 A(log("01_xml_shemas_un_tabulas.log"))
 
 # ---------------- 4
-A('<h1>4. Datu ievade XML tabulās</h1>')
+A('<h1>4 Datu ievade XML tabulās</h1>')
 A('<p>Izmantoti visi uzdevumā minētie ievades varianti: (a) <b>tekstveida</b> – XML dokuments kā simbolu virkne konstruktorā XMLType(\'...\'); (b) <b>BFILE</b> – XMLType(bfilename(\'XML_DIR\', fails), nls_charset_id(\'AL32UTF8\')); (c) <b>BLOB</b> – fails ar DBMS_LOB.LOADBLOBFROMFILE ielādēts BLOB kolonā, tad XMLType(BLOB, csid); (d) <b>SQL*Loader</b> – masveida ielāde (297 viesnīcas, 29 997 rezervācijas). Pārbaudīts arī shēmas ierobežojums: dokuments ar zvaigznes="7" tiek noraidīts (LSX-00292 – vērtība pārsniedz maxInclusive).</p>')
 sql02 = rd("sql/02_xml_datu_ievade.sql")
 sql02 = re.sub(r"(insert into VIESNICAS_XML values \(XMLType\('\n)(.*?)(\n'\)\);)",
                lambda m: m.group(1) + "\n".join(m.group(2).splitlines()[:6]) + "\n  ... (pilns viesnica.xml saturs, sk. 2.1.) ..." + m.group(3),
                sql02, count=1, flags=re.S)
-A('<h2>4.1. SQL*Loader vadības faili</h2>')
+A('<h2>4.1 SQL*Loader vadības faili</h2>')
 A(code(rd("sql/viesnicas_xml.ctl")))
 A(code(rd("sql/rezervacijas_xml.ctl")))
 A('<p>Komanda (scripts/run_all.sh): <code>sqlldr userid=DB4/***@//localhost/FREEPDB1 control=rezervacijas_xml.ctl log=sqlldr_rezervacijas_xml.log</code></p>')
-A('<h2>4.2. Izpildes protokols: skripts sql/02_xml_datu_ievade.sql (teksts, BFILE, BLOB)</h2>')
+A('<h2>4.2 Izpildes protokols: skripts sql/02_xml_datu_ievade.sql (teksts, BFILE, BLOB)</h2>')
 log02 = clean_log(rd("results/02_xml_datu_ievade.log"))
 log02 = re.sub(r"(SQL> insert into VIESNICAS_XML values \(XMLType\('\n)(.*?)(\n +\d+  '\)\);)",
                lambda m: m.group(1) + "\n".join(m.group(2).splitlines()[:5]) + "\n ...  (dokumenta teksts saīsināts atskaitē)" + m.group(3),
@@ -345,9 +358,9 @@ log02 = re.sub(r"(SQL> insert into REZERVACIJAS_XML \(ID, IELADES_VEIDS, DOKUMEN
                lambda m: m.group(1) + "\n".join(m.group(2).splitlines()[:5]) + "\n ...  (dokumenta teksts saīsināts atskaitē)" + m.group(3),
                log02, count=1, flags=re.S)
 A(render_log(log02))
-A('<h2>4.3. SQL*Loader protokols (rezervācijas)</h2>')
+A('<h2>4.3 SQL*Loader protokols (rezervācijas)</h2>')
 A(render_log(clean_log(rd("results/sqlldr_rezervacijas_xml.log"))))
-A('<h2>4.4. Ielādes pārbaude, ielādes laiki un aizņemtā vieta</h2>')
+A('<h2>4.4 Ielādes pārbaude, ielādes laiki un aizņemtā vieta</h2>')
 A(log("04_ielades_parbaude.log"))
 
 # ---------------- 5-7 XML vaicājumi
@@ -387,7 +400,7 @@ EXPL = {
     "C2": "XMLCast agregācijā: visi 30 000 rezervāciju dokumenti, grupēšana pēc klienta valsts, summa un vidējais nakšu skaits.",
 }
 for k, sec, ttl in (("T", "5", "XMLTable vaicājumi"), ("Q", "6", "XMLQuery vaicājumi"), ("C", "7", "XMLCast vaicājumi")):
-    A('<h1>%s. %s</h1>' % (sec, ttl))
+    A('<h1>%s %s</h1>' % (sec, ttl))
     if k == "T":
         A('<p>XMLTable pārvērš XML dokumenta mezglus virtuālas tabulas rindās un kolonās (COLUMNS ... PATH). Vispirms parādīti pamata piemēri uz parauga dokumentu (pēc metodisko materiālu parauga), tad divi ātrdarbības vaicājumi.</p>')
         A('<h2>Pamata vaicājumi (XMLTable, XMLQuery, XMLExists, XMLCast) uz dokumentu V0001</h2>')
@@ -397,27 +410,27 @@ for k, sec, ttl in (("T", "5", "XMLTable vaicājumi"), ("Q", "6", "XMLQuery vaic
         A(query_block(kk, "xml"))
 
 # ---------------- 8
-A('<h1>8. XML datu izvadīšana relāciju datu veidā</h1>')
+A('<h1>8 XML datu izvadīšana relāciju datu veidā</h1>')
 A('<p>XML dokumentu dati transformēti relāciju datos ar XMLTable: (1) skats V_VIESNICAS_XML_REL; (2) relāciju tabulas VIESNICAS_REL, NUMURI_REL (ar primāro un ārējo atslēgu) un REZERVACIJAS_REL, izveidotas ar CREATE TABLE ... AS SELECT; (3) daudzvērtību elementa (ērtības) izvēršana rindās ar trīs secīgām XMLTable; (4) parasts relāciju vaicājums pār iegūtajām tabulām.</p>')
 A('<h2>Izpildes protokols</h2>')
 A(log("06_xml_uz_relacijam.log"))
 
 # ---------------- 9
-A('<h1>9. Relāciju datu izvadīšana XML formātā</h1>')
+A('<h1>9 Relāciju datu izvadīšana XML formātā</h1>')
 A('<p>No relāciju tabulām (8. uzdevuma rezultāts) ar SQL/XML funkcijām XMLElement, XMLAttributes, XMLForest, XMLAgg, XMLConcat, XMLRoot un XMLSerialize veidoti XML dokumenti: vienkārši elementi, hierarhisks viesnīcas dokuments ar numuriem, agregēts pārskats pa pilsētām. Papildus izveidots <b>objektu tips T_NUMURS ar metodēm</b> CENA_AR_PVN(), KA_XML() un KA_JSON() un objektu skats V_NUMURI_OBJ – relāciju rindas tiek attēlotas kā objekti, kas paši sevi pārvērš XML vai JSON.</p>')
 A('<h2>Izpildes protokols</h2>')
 A(log("07_relacijas_uz_xml.log"))
 
 # ---------------- 10
-A('<h1>10. XML dokumenti JSON valodā</h1>')
+A('<h1>10 XML dokumenti JSON valodā</h1>')
 A('<p>XML dokumenti pārrakstīti JSON valodā, saglabājot to pašu informāciju. Kartēšanas noteikumi: XML atribūti un vienkāršie elementi -> JSON īpašības (skaitļi kā JSON number); atkārtojamie elementi (numurs, ertiba, pakalpojums, telefons) -> JSON masīvi; elementa ar atribūtu vērtība (piem. <code>&lt;cena valuta="EUR"&gt;75.00&lt;/cena&gt;</code>) -> divas īpašības <code>cena</code> un <code>valuta</code>. JSON dokumentus no XML dokumentiem izveido skripts <code>scripts/gen_data.py</code> (XML nolasīšana un JSON izvade ar atkāpēm – tā rezultāts ir <code>json/viesnica.json</code> un <code>json/rezervacija.json</code>); JSON shēmas ģenerētas ar <b>genson</b> un precizētas (enum, minimum/maximum), visi dokumenti validēti ar Python jsonschema.</p>')
-A('<h2>10.1. viesnica.json</h2>')
+A('<h2>10.1 viesnica.json</h2>')
 A(code(rd("json/viesnica.json"), "json"))
 A(fig("json_viesnica_koks.png", "viesnica.json struktūra (objekti {}, masīvi [n])", "92%"))
-A('<h2>10.2. rezervacija.json</h2>')
+A('<h2>10.2 rezervacija.json</h2>')
 A(code(rd("json/rezervacija.json"), "json"))
 A(fig("json_rezervacija_koks.png", "rezervacija.json struktūra", "80%"))
-A('<h2>10.3. JSON shēmas</h2>')
+A('<h2>10.3 JSON shēmas</h2>')
 A(code(rd("json/viesnica.schema.json"), "json"))
 A(fig("jsonschema_viesnica.png", "viesnica.schema.json diagramma (* – obligāta īpašība)", "85%"))
 A(code(rd("json/rezervacija.schema.json"), "json"))
@@ -426,7 +439,7 @@ xs = len(rd("xml/viesnica.xml").encode()); js = len(rd("json/viesnica.json").enc
 A('<p>Teksta apjoms: viesnica.xml – %d baiti, viesnica.json (formatēts) – %d baiti. Kompaktā pierakstā (bez atstarpēm) 30 000 rezervāciju SQL*Loader datu fails XML formātā ir ~16,0 MB, JSON formātā ~11,5 MB (results/00_datu_generesana.log, scripts/gen_data.py): JSON ir kompaktāks, jo nav aizverošo tagu.</p>' % (xs, js))
 
 # ---------------- 11
-A('<h1>11. Tabulas JSON datu glabāšanai</h1>')
+A('<h1>11 Tabulas JSON datu glabāšanai</h1>')
 A('<p>Izveidotas tabulas VIESNICAS_JSON un REZERVACIJAS_JSON ar <b>JSON datu tipa</b> kolonu (Oracle binārais formāts OSON – analogs binārajam XML). Shēmas ierobežojuma analogs ir pārbaudes ierobežojums <code>CHECK (DOKUMENTS IS JSON VALIDATE \'&lt;JSON shēma&gt;\')</code>. Datu ievade veikta ar tiem pašiem variantiem kā XML: teksts, fails (BFILE -> CLOB), BLOB, SQL*Loader. Nederīgs dokuments (zvaigznes = 7) tiek noraidīts ar ORA-40875.</p>')
 A(code(rd("sql/rezervacijas_json.ctl")))
 A('<h2>Izpildes protokols</h2>')
@@ -440,14 +453,14 @@ A('<h2>SQL*Loader protokols (JSON rezervācijas)</h2>')
 A(render_log(clean_log(rd("results/sqlldr_rezervacijas_json.log"))))
 
 # ---------------- 12
-A('<h1>12. Datu izgūšana no JSON tabulām</h1>')
+A('<h1>12 Datu izgūšana no JSON tabulām</h1>')
 A('<p>Vispirms parādīti JSON pamata vaicājumi (punktu notācija, JSON_VALUE, JSON_QUERY ar WRAPPER, JSON_EXISTS ar filtru) un JSON -> relāciju / relāciju -> JSON transformācijas (salīdzinājumam ar 8. un 9. uzdevumu). Pēc tam – seši analogie ātrdarbības vaicājumi.</p>')
 A(log("08a_json_pamata_vaicajumi.log"))
 for kk in ORDER:
     A(query_block(kk, "json"))
 
 # ---------------- 13
-A('<h1>13. Ātrdarbības rezultātu apkopojošā tabula</h1>')
+A('<h1>13 Ātrdarbības rezultātu apkopojošā tabula</h1>')
 A('<p>Visi mērījumi (%d ieraksti) saglabāti tabulā <code>ATRDARBIBAS_MERIJUMI</code>, apkopojums – tabulā <code>ATRDARBIBAS_KOPSAVILKUMS</code> (sql/10_kopsavilkums.sql). Attiecība = XML mediāna / JSON mediāna (vērtība &gt; 1 nozīmē, ka JSON ir ātrāks).</p>' % len(M))
 A(tab_caption("Apkopojošā ātrdarbības tabula (ATRDARBIBAS_KOPSAVILKUMS)"))
 rows = []
@@ -459,7 +472,7 @@ rows.append(("Kopā", "", "", "", ms(sum_xml), ms(sum_json), "", "", lv(sum_xml 
 A(table(["Kods", "XML funkcija", "JSON funkcija", "Rindas", "XML mediāna", "JSON mediāna", "XML vid.", "JSON vid.", "XML/JSON", "Ātrāks"], rows, "num"))
 A(fig("atrdarbiba.png", "Vaicājumu izpildes laika mediāna XML un JSON (katram vaicājumam sava skala)"))
 A(fig("attieciba.png", "Cik reizes XML vaicājums ir lēnāks par analogo JSON vaicājumu", "85%"))
-A('<h2>13.1. Visi mērījumi</h2>')
+A('<h2>13.1 Visi mērījumi</h2>')
 A(tab_caption("Visi 7 mērījumi katram vaicājumam, ms (ATRDARBIBAS_MERIJUMI)"))
 rows = []
 for k in ORDER:
@@ -467,23 +480,23 @@ for k in ORDER:
         v = [num(m["LAIKS_MS"]) for m in M if m["KODS"] == k and m["VALODA"] == lang]
         rows.append([k, lang] + [lv(x, 1) for x in v] + [lv(statistics.stdev(v), 2)])
 A(table(["Kods", "Valoda", "1", "2", "3", "4", "5", "6", "7", "Std. novirze"], rows, "num"))
-A('<h2>13.2. Datu bāzes kopsavilkuma vaicājums</h2>')
+A('<h2>13.2 Datu bāzes kopsavilkuma vaicājums</h2>')
 A(log("10_kopsavilkums.log"))
-A('<h2>13.3. Ielāde un aizņemtā vieta</h2>')
+A('<h2>13.3 Ielāde un aizņemtā vieta</h2>')
 A(fig("ielade_izmers.png", "SQL*Loader ielādes laiks un tabulu (ar LOB segmentiem) aizņemtā vieta"))
 A(tab_caption("Ielādes laiki (SQL*Loader, conventional path)"))
 A(table(["Formāts", "Tabula", "Rindas", "Laiks, s", "Rindas/s"],
         [(r["FORMATS"], r["TABULA"], int(num(r["RINDAS"])), lv(num(r["LAIKS_S"]), 2), "%d" % (num(r["RINDAS"]) / max(num(r["LAIKS_S"]), 0.001))) for r in IL], "num"))
-A('<h2>13.4. Rezultātu vienādības pārbaude</h2>')
+A('<h2>13.4 Rezultātu vienādības pārbaude</h2>')
 A('<p>Lai salīdzinājums būtu korekts, katram relāciju rezultātu atgriezošajam vaicājumu pārim pārbaudīta simetriskā starpība (XML MINUS JSON) + (JSON MINUS XML). Q1 un Q2 rezultāti ir dažādos formātos (XML/JSON teksts), tiem sakrīt rindu skaits.</p>')
 A(log("09d_rezultatu_salidzinasana.log"))
-A('<h2>13.5. Izpildes plāni (T2, C2)</h2>')
+A('<h2>13.5 Izpildes plāni (T2, C2)</h2>')
 A('<p>Plāni parāda, kā Oracle izpilda XML un JSON vaicājumus. Binārā XML gadījumā XMLTable un XMLCast(XMLQuery) tiek izpildītas kā rindu avots <code>XPATH EVALUATION</code>, JSON gadījumā – <code>JSONTABLE EVALUATION</code> (vai filtrs ar JSON_VALUE). T2 plāns abām valodām ir vienāds: <code>MERGE JOIN CARTESIAN</code> starp rezervācijām un viesnīcu rindām (BUFFER SORT), un tikai pēc tam (operācija Id 10) katram pārim tiek novērtēts viesnīcas dokuments, lai pārbaudītu <code>r.viesnica_id = v.id</code>. Tātad viesnīcas dokuments tiek apstrādāts katrai apstiprinātajai rezervācijai atkārtoti – tādēļ T2 ir lēnākais vaicājums abās valodās, un XML gadījumā katra novērtēšana ir dārgāka. Ievērojams arī, ka optimizētāja kardinalitātes novērtējums XML vaicājumam ir ļoti neprecīzs (57G rindas), bet JSON – tuvāks reālajam (9 rindas).</p>')
 A(log("09c_izpildes_plani.log"))
-A('<h2>13.6. Mērīšanas procedūra un protokols</h2>')
+A('<h2>13.6 Mērīšanas procedūra un protokols</h2>')
 A(render_log(outputs_only(clean_log(rd('results/09b_atrdarbiba.log')))))
 if K_PREV:
-    A('<h2>13.7. Atkārtojamība</h2>')
+    A('<h2>13.7 Atkārtojamība</h2>')
     A('<p>Tā pati testu kopa iepriekš tika izpildīta citā GitHub Actions virtuālajā mašīnā (iepriekšējā darbplūsmas palaišana, rezultāti saglabāti report/dati/). Absolūtie laiki atšķiras (cita mašīna, cita slodze), bet XML/JSON attiecība un secinājumi saglabājas:</p>')
     rows = [(k, ms(K_PREV[k]["XML_MED_MS"]), ms(K_PREV[k]["JSON_MED_MS"]), lv(num(K_PREV[k]["ATTIECIBA_XML_JSON"])),
              ms(K[k]["XML_MED_MS"]), ms(K[k]["JSON_MED_MS"]), lv(num(K[k]["ATTIECIBA_XML_JSON"]))) for k in ORDER if k in K_PREV]
@@ -491,8 +504,8 @@ if K_PREV:
     A(table(["Kods", "XML (iepr.)", "JSON (iepr.)", "Attiecība (iepr.)", "XML (gala)", "JSON (gala)", "Attiecība (gala)"], rows, "num"))
 
 # ---------------- 14
-A('<h1>14. XML un JSON salīdzinājums un secinājumi</h1>')
-A('<h2>14.1. Ātrdarbība</h2>')
+A('<h1>14 XML un JSON salīdzinājums un secinājumi</h1>')
+A('<h2>14.1 Ātrdarbība</h2>')
 best = max(ORDER, key=lambda k: ratios[k]); worst = min(ORDER, key=lambda k: ratios[k])
 A('<p>Visos %d vaicājumu pāros JSON variants bija ātrāks%s. Atšķirība ir no %s reizēm (%s, %s) līdz %s reizēm (%s, %s). Visu sešu vaicājumu mediānu summa: XML – %s, JSON – %s (%s reizes ātrāk JSON). Lielākā daļa laika abos gadījumos ir T2 (dokumentu tabulu savienojums bez indeksiem); bez T2 summa ir XML %s pret JSON %s.</p>' % (
     len(faster_json), "" if not faster_xml else " (izņemot %s)" % ", ".join(faster_xml),
@@ -509,7 +522,7 @@ A('<li><b>Ielāde</b>: SQL*Loader ielādēja 29 997 rezervācijas XML formātā 
 A('<li><b>Aizņemtā vieta</b> – vienīgais rādītājs, kurā XML bija labāks: rezervācijas aizņem XML %s MB, JSON %s MB; viesnīcas %s MB pret %s MB (segmentu apjoms, ieskaitot LOB). Uz shēmu balstītais binārais XML kodē elementu nosaukumus ar kopīgu tokenu vārdnīcu, savukārt OSON (visticamāk) katrā dokumentā glabā arī lauku nosaukumu vārdnīcu un navigācijas nobīdes, kas paātrina piekļuvi, bet palielina apjomu.</li>' % (
     lv(IZ["REZERVACIJAS_XML"]), lv(IZ["REZERVACIJAS_JSON"]), lv(IZ["VIESNICAS_XML"]), lv(IZ["VIESNICAS_JSON"])))
 A('</ul>')
-A('<h2>14.2. Vaicājumi un izmantošanas ērtības</h2>')
+A('<h2>14.2 Vaicājumi un izmantošanas ērtības</h2>')
 A(tab_caption("XML un JSON izmantošanas salīdzinājums Oracle datu bāzē (pēc darba pieredzes)"))
 A(table(["Kritērijs", "XML (XMLType)", "JSON (JSON tips)"], [
     ("Tabulas izveide", "Jāreģistrē shēma (DBMS_XMLSCHEMA), jānorāda STORE AS BINARY XML XMLSCHEMA ... ELEMENT ...", "Pietiek ar kolonu JSON; shēma neobligāta (IS JSON VALIDATE)"),
@@ -524,7 +537,7 @@ A(table(["Kritērijs", "XML (XMLType)", "JSON (JSON tips)"], [
     ("Atribūti / jaukts saturs", "Ir (atribūti, nosaukumvietas, jaukts saturs)", "Nav – atribūtus modelē kā īpašības"),
     ("Kļūdu ziņojumi", "Bieži vispārīgi (piem. ORA-64464 + LSX kods)", "Arī vispārīgi (ORA-40875 + JZN kods)"),
 ]))
-A('<h2>14.3. Secinājumi</h2>')
+A('<h2>14.3 Secinājumi</h2>')
 A('<ol>')
 A('<li>Abas valodas Oracle datu bāzē ir pilnvērtīgi atbalstītas: binārā glabāšana (BINARY XML / OSON), shēmas validācija, ievade no teksta, failiem, BLOB un ar SQL*Loader, dokumentu transformēšana relāciju datos un pretēji.</li>')
 A('<li><b>Ātrdarbība.</b> Šajā eksperimentā (Oracle 26ai Free, 300 + 30 000 dokumenti, bez satura indeksiem) JSON bija ātrāks visos sešos vaicājumu pāros: %s līdz %s reizes; kopējais laiks %s reizes mazāks. JSON arī ielādējās ātrāk. XML priekšrocība bija mazāks aizņemtais apjoms.</li>' % (lv(ratios[worst]), lv(ratios[best]), lv(sum_xml / sum_json)))
@@ -562,7 +575,7 @@ const { chromium } = require('playwright');
   await p.pdf({ path: process.argv[3], format: 'A4', printBackground: true,
     displayHeaderFooter: true,
     headerTemplate: '<div></div>',
-    footerTemplate: '<div style="font-size:8px;width:100%;text-align:center;color:#666;font-family:DejaVu Sans">4. praktiskais darbs: XML un JSON – <span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+    footerTemplate: '<div style="font-size:9px;width:100%;text-align:center;color:#000;font-family:Liberation Serif"><span class="pageNumber"></span></div>',
     margin: { top: '16mm', bottom: '16mm', left: '16mm', right: '14mm' } });
   await b.close();
 })();

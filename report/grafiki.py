@@ -12,9 +12,9 @@ RES = os.path.join(HERE, "..", "results")
 OUT = os.path.join(HERE, "img")
 os.makedirs(OUT, exist_ok=True)
 
-XML_C, JSON_C = "#257de0", "#f47230"     # kategoriskie slotu 1 un 2 toņi
-TXT, TXT2, GRID = "#191919", "#666666", "#e6e6e6"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": "#bdbdbd",
+XML_C, JSON_C = "#1a1a1a", "#bfbfbf"     # kategoriskie slotu 1 un 2 toņi
+TXT, TXT2, GRID = "#000000", "#333333", "#e0e0e0"
+plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 9, "axes.edgecolor": "#bdbdbd",
                      "axes.labelcolor": TXT2, "xtick.color": TXT2, "ytick.color": TXT2,
                      "axes.spines.top": False, "axes.spines.right": False})
 ORDER = ["T1", "T2", "Q1", "Q2", "C1", "C2"]
@@ -45,8 +45,9 @@ def atrdarbiba():
         med = [fnum(r["XML_MED_MS"]), fnum(r["JSON_MED_MS"])]
         lo = [med[0] - fnum(r["XML_MIN_MS"]), med[1] - fnum(r["JSON_MIN_MS"])]
         hi = [fnum(r["XML_MAX_MS"]) - med[0], fnum(r["JSON_MAX_MS"]) - med[1]]
-        bars = ax.bar([0, 1], med, width=0.55, color=[XML_C, JSON_C], edgecolor="white", linewidth=2,
+        bars = ax.bar([0, 1], med, width=0.55, color=[XML_C, JSON_C], edgecolor="black", linewidth=0.8, hatch=None,
                       yerr=[lo, hi], error_kw=dict(ecolor="#555555", capsize=3, lw=1))
+        bars[1].set_hatch("//")
         ax.set_xticks([0, 1], ["XML\n" + r["XML_FUNKCIJA"], "JSON\n" + r["JSON_FUNKCIJA"]], fontsize=7.5)
         ax.set_title("%s  (XML/JSON = %.2f)" % (kods, fnum(r["ATTIECIBA_XML_JSON"])), fontsize=10, color=TXT, loc="left")
         ax.yaxis.grid(True, color=GRID, lw=0.8)
@@ -65,7 +66,7 @@ def atrdarbiba():
     # Attiecība XML/JSON visiem vaicājumiem
     fig, ax = plt.subplots(figsize=(8, 2.9))
     vals = [fnum(k[x]["ATTIECIBA_XML_JSON"]) for x in ORDER]
-    bars = ax.barh(range(len(ORDER)), vals, color=XML_C, height=0.55, edgecolor="white", linewidth=2)
+    bars = ax.barh(range(len(ORDER)), vals, color="#7f7f7f", height=0.55, edgecolor="black", linewidth=0.8)
     ax.axvline(1, color="#555555", lw=1, ls="--")
     ax.text(1.05, len(ORDER) - 0.45, "vienāds ātrums (1,0)", fontsize=8, color=TXT2)
     ax.set_yticks(range(len(ORDER)), ["%s %s" % (x, k[x]["XML_FUNKCIJA"]) for x in ORDER])
@@ -91,7 +92,7 @@ def ielade_un_izmers():
     ax = axes[0]
     for i, (fmt, c) in enumerate((("XML", XML_C), ("JSON", JSON_C))):
         v = [il[(fmt, g)] for g in groups]
-        b = ax.bar([x + (i - 0.5) * w for x in range(2)], v, w, color=c, edgecolor="white", linewidth=2, label=fmt)
+        b = ax.bar([x + (i - 0.5) * w for x in range(2)], v, w, color=c, edgecolor="black", linewidth=0.8, hatch=("" if fmt == "XML" else "//"), label=fmt)
         for bb, vv in zip(b, v):
             ax.text(bb.get_x() + bb.get_width() / 2, vv + 0.2, "%.2f s" % vv, ha="center", fontsize=8.5, color=TXT)
     ax.set_xticks(range(2), labels)
@@ -102,7 +103,7 @@ def ielade_un_izmers():
     ax = axes[1]
     for i, (fmt, c) in enumerate((("XML", XML_C), ("JSON", JSON_C))):
         v = [iz["%s_%s" % (g, fmt)] for g in groups]
-        b = ax.bar([x + (i - 0.5) * w for x in range(2)], v, w, color=c, edgecolor="white", linewidth=2, label=fmt)
+        b = ax.bar([x + (i - 0.5) * w for x in range(2)], v, w, color=c, edgecolor="black", linewidth=0.8, hatch=("" if fmt == "XML" else "//"), label=fmt)
         for bb, vv in zip(b, v):
             ax.text(bb.get_x() + bb.get_width() / 2, vv + 0.25, "%.2f MB" % vv, ha="center", fontsize=8.5, color=TXT)
     ax.set_xticks(range(2), labels)
