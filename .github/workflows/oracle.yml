@@ -1,0 +1,40 @@
+name: Oracle XML/JSON tests
+
+on:
+  push:
+    branches: [ 'claude/**' ]
+    paths: [ 'sql/**', 'xml/**', 'json/**', 'scripts/**', '.github/workflows/oracle.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Oracle Database Free
+        run: |
+          mkdir -p work results
+          chmod 777 work results
+          docker run -d --name ora -p 1521:1521 \
+            -e ORACLE_PASSWORD=Sys_Parole1 -e APP_USER=DB4 -e APP_USER_PASSWORD=Db4_Parole1 \
+            -v "$PWD/work:/opt/oracle/xml_dati" -v "$PWD/results:/opt/oracle/rezultati" \
+            gvenzl/oracle-free:23
+          for i in $(seq 1 120); do
+            if docker logs ora 2>&1 | grep -q "DATABASE IS READY TO USE"; then echo ready; break; fi
+            sleep 5
+          done
+          docker logs ora 2>&1 | tail -5
+      - name: Run test scripts
+        run: bash scripts/run_all.sh
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f results
+          git commit -m "Oracle testu rezultati (run ${{ github.run_number }})" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
