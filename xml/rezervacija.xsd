@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Rezervācijas XML dokumenta shēma.
+     Sākotnēji ģenerēta no rezervacija.xml ar Trang (rezervacija_trang.xsd),
+     pēc tam precizēti datu tipi un ierobežojumi. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="rezervacija">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="viesnica_id"/>
+        <xs:element ref="numura_nr"/>
+        <xs:element ref="klients"/>
+        <xs:element ref="periods"/>
+        <xs:element ref="viesu_skaits"/>
+        <xs:element ref="pakalpojumi"/>
+        <xs:element ref="summa"/>
+      </xs:sequence>
+      <xs:attribute name="id" use="required" type="xs:string"/>
+      <xs:attribute name="statuss" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="apstiprināta"/>
+            <xs:enumeration value="gaida"/>
+            <xs:enumeration value="atcelta"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="viesnica_id" type="xs:string"/>
+  <xs:element name="numura_nr" type="xs:integer"/>
+  <xs:element name="klients">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="vards"/>
+        <xs:element ref="uzvards"/>
+        <xs:element ref="valsts"/>
+        <xs:element ref="epasts"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="vards" type="xs:string"/>
+  <xs:element name="uzvards" type="xs:string"/>
+  <xs:element name="valsts" type="xs:string"/>
+  <xs:element name="epasts" type="xs:string"/>
+  <xs:element name="periods">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="ierasanas"/>
+        <xs:element ref="izbrauksana"/>
+        <xs:element ref="naktis"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ierasanas" type="xs:date"/>
+  <xs:element name="izbrauksana" type="xs:date"/>
+  <xs:element name="naktis" type="xs:positiveInteger"/>
+  <xs:element name="viesu_skaits" type="xs:positiveInteger"/>
+  <xs:element name="pakalpojumi">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="pakalpojums"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="pakalpojums">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:decimal">
+          <xs:attribute name="kods" use="required" type="xs:string"/>
+          <xs:attribute name="daudzums" use="required" type="xs:integer"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="summa">
+    <xs:complexType>
+      <xs:simpleContent>
+        <xs:extension base="xs:decimal">
+          <xs:attribute name="valuta" use="required" type="xs:string"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

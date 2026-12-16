@@ -1,0 +1,32 @@
+{
+  "id": "R0000001",
+  "statuss": "apstiprināta",
+  "viesnica_id": "V0001",
+  "numura_nr": 205,
+  "klients": {
+    "vards": "Anna",
+    "uzvards": "Bērziņa",
+    "valsts": "Latvija",
+    "epasts": "anna.berzina@epasts.lv"
+  },
+  "periods": {
+    "ierasanas": "2026-03-12",
+    "izbrauksana": "2026-03-15",
+    "naktis": 3
+  },
+  "viesu_skaits": 2,
+  "pakalpojumi": [
+    {
+      "kods": "BRK",
+      "daudzums": 6,
+      "cena": 12.5
+    },
+    {
+      "kods": "SPA",
+      "daudzums": 2,
+      "cena": 45.0
+    }
+  ],
+  "summa": 495.0,
+  "valuta": "EUR"
+}

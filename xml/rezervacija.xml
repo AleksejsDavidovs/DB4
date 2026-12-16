@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rezervacija id="R0000001" statuss="apstiprināta">
+  <viesnica_id>V0001</viesnica_id>
+  <numura_nr>205</numura_nr>
+  <klients>
+    <vards>Anna</vards>
+    <uzvards>Bērziņa</uzvards>
+    <valsts>Latvija</valsts>
+    <epasts>anna.berzina@epasts.lv</epasts>
+  </klients>
+  <periods>
+    <ierasanas>2026-03-12</ierasanas>
+    <izbrauksana>2026-03-15</izbrauksana>
+    <naktis>3</naktis>
+  </periods>
+  <viesu_skaits>2</viesu_skaits>
+  <pakalpojumi>
+    <pakalpojums kods="BRK" daudzums="6">12.50</pakalpojums>
+    <pakalpojums kods="SPA" daudzums="2">45.00</pakalpojums>
+  </pakalpojumi>
+  <summa valuta="EUR">495.00</summa>
+</rezervacija>

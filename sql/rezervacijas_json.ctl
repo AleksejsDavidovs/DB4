@@ -1,0 +1,15 @@
+-- SQL*Loader vadības fails: rezervāciju JSON dokumentu ielāde tabulā ar JSON tipa kolonu
+-- Ieraksta formāts: ID|{"id":...}
+OPTIONS (ROWS=500, BINDSIZE=20000000, READSIZE=20000000, ERRORS=0)
+LOAD DATA
+CHARACTERSET AL32UTF8
+INFILE '/opt/oracle/xml_dati/rezervacijas_json.dat'
+APPEND
+INTO TABLE REZERVACIJAS_JSON
+FIELDS TERMINATED BY '|'
+(
+  ID             INTEGER EXTERNAL,
+  IELADES_VEIDS  CONSTANT 'SQLLDR',
+  IELADES_LAIKS  EXPRESSION "SYSTIMESTAMP",
+  DOKUMENTS      CHAR(20000)
+)

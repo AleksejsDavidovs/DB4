@@ -1,0 +1,82 @@
+{
+  "id": "V0001",
+  "zvaigznes": 4,
+  "nosaukums": "Rīgas Pērle",
+  "adrese": {
+    "iela": "Brīvības iela 10",
+    "pilseta": "Rīga",
+    "pasta_indekss": "LV-1010",
+    "valsts": "Latvija"
+  },
+  "kontakti": {
+    "telefoni": [
+      {
+        "tips": "reģistratūra",
+        "numurs": "67000001"
+      },
+      {
+        "tips": "rezervācijas",
+        "numurs": "67000002"
+      }
+    ],
+    "epasts": "info@rigasperle.lv"
+  },
+  "numuri": [
+    {
+      "nr": 101,
+      "tips": "Standarta",
+      "stavs": 1,
+      "vietas": 2,
+      "cena": 75.0,
+      "valuta": "EUR",
+      "ertibas": [
+        "TV",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "nr": 205,
+      "tips": "Komforta",
+      "stavs": 2,
+      "vietas": 2,
+      "cena": 110.0,
+      "valuta": "EUR",
+      "ertibas": [
+        "TV",
+        "Wi-Fi",
+        "Minibārs"
+      ]
+    },
+    {
+      "nr": 501,
+      "tips": "Lukss",
+      "stavs": 5,
+      "vietas": 4,
+      "cena": 240.0,
+      "valuta": "EUR",
+      "ertibas": [
+        "TV",
+        "Wi-Fi",
+        "Minibārs",
+        "Džakuzi"
+      ]
+    }
+  ],
+  "pakalpojumi": [
+    {
+      "kods": "BRK",
+      "nosaukums": "Brokastis",
+      "cena": 12.5
+    },
+    {
+      "kods": "SPA",
+      "nosaukums": "SPA apmeklējums",
+      "cena": 45.0
+    },
+    {
+      "kods": "PRK",
+      "nosaukums": "Autostāvvieta",
+      "cena": 15.0
+    }
+  ]
+}
