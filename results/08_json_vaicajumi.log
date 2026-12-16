@@ -1,0 +1,102 @@
+===== T1 (JSON_TABLE): 4-5 zvaigžņu viesnīcu numuri ar cenu virs 150 EUR (ligzdota kolekcija) =====
+  from VIESNICAS_JSON x,
+       *
+ERROR at line 3:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.01
+  from VIESNICAS_JSON x,
+       *
+ERROR at line 3:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+===== T2 (JSON_TABLE): Apstiprināto rezervāciju ieņēmumi pa pilsētām (divu dokumentu tabulu savienojums) =====
+       VIESNICAS_JSON vj,
+       *
+ERROR at line 10:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+       VIESNICAS_JSON vj,
+       *
+ERROR at line 10:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+===== Q1 (JSON_OBJECT + JSON_VALUE): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
+         'min_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.min()' RETURNING number),
+                                                                                                 *
+ERROR at line 7:
+ORA-40178: Item method min() cannot be used at the end of the path expression for this operator.
+Help: https://docs.oracle.com/error-help/db/ora-40178/
+
+
+Elapsed: 00:00:00.00
+         'min_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.min()' RETURNING number),
+                                                                                                 *
+ERROR at line 7:
+ORA-40178: Item method min() cannot be used at the end of the path expression for this operator.
+Help: https://docs.oracle.com/error-help/db/ora-40178/
+
+
+Elapsed: 00:00:00.00
+===== Q2 (JSON_QUERY + JSON_EXISTS): Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana =====
+  from REZERVACIJAS_JSON rj
+       *
+ERROR at line 10:
+ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+  from REZERVACIJAS_JSON rj
+       *
+ERROR at line 10:
+ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+===== C1 (JSON_VALUE): Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana =====
+  from VIESNICAS_JSON x
+       *
+ERROR at line 6:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+  from VIESNICAS_JSON x
+       *
+ERROR at line 6:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+===== C2 (JSON_VALUE): Apstiprināto rezervāciju agregācija pa klientu valstīm (visi 30 000 dokumenti) =====
+  from REZERVACIJAS_JSON rj
+       *
+ERROR at line 6:
+ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00
+  from REZERVACIJAS_JSON rj
+       *
+ERROR at line 6:
+ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Elapsed: 00:00:00.00

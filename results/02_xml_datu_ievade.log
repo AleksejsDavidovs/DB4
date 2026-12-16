@@ -1,0 +1,197 @@
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+Procedure created.
+
+
+PL/SQL procedure successfully completed.
+
+
+FAILS                                                             BAITI
+------------------------------------------------------------ ----------
+rezervacija3.xml                                                    674
+viesnica3.xml                                                     11041
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+insert into VIESNICAS_XML values (XMLType('<viesnica id="V9999" zvaigznes="7"><nosaukums>Kļūdaina</nosaukums><adrese><iela>Iela 1</iela><pilseta>Rīga</pilseta><pasta_indekss>LV-1000</pasta_indekss><valsts>Latvija</valsts></adrese><kontakti><telefons tips="x">1</telefons><epasts>a@b.lv</epasts></kontakti><numuri><numurs nr="1" tips="Standarta" stavs="1"><vietas>1</vietas><cena valuta="EUR">1</cena><ertibas/></numurs></numuri><pakalpojumi/></viesnica>'))
+            *
+ERROR at line 1:
+ORA-64464: XML event error
+ORA-19202: error in XML processing
+LSX-00292: XDK-00292
+Help: https://docs.oracle.com/error-help/db/ora-64464/
+
+
+
+Rollback complete.
+
+
+VIESNICU_SKAITS
+---------------
+              3
+
+
+IELADES_VE     SKAITS
+---------- ----------
+BFILE               1
+BLOB                1
+TEKSTS              1
+
+
+VIESNICA
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<viesnica id="V0001" zvaigznes="4">
+  <nosaukums>Rīgas Pērle</nosaukums>
+  <adrese>
+    <iela>Brīvības iela 10</iela>
+    <pilseta>Rīga</pilseta>
+    <pasta_indekss>LV-1010</pasta_indekss>
+    <valsts>Latvija</valsts>
+  </adrese>
+  <kontakti>
+    <telefons tips="reģistratūra">67000001</telefons>
+    <telefons tips="rezervācijas">67000002</telefons>
+    <epasts>info@rigasperle.lv</epasts>
+  </kontakti>
+  <numuri>
+    <numurs nr="101" tips="Standarta" stavs="1">
+      <vietas>2</vietas>
+      <cena valuta="EUR">75.00</cena>
+      <ertibas>
+        <ertiba>TV</ertiba>
+        <ertiba>Wi-Fi</ertiba>
+      </ertibas>
+    </numurs>
+    <numurs nr="205" tips="Komforta" stavs="2">
+      <vietas>2</vietas>
+      <cena valuta="EUR">110.00</cena>
+      <ertibas>
+        <ertiba>TV</ertiba>
+        <ertiba>Wi-Fi</ertiba>
+        <ertiba>Minibārs</ertiba>
+      </ertibas>
+    </numurs>
+    <numurs nr="501" tips="Lukss" stavs="5">
+      <vietas>4</vietas>
+      <cena valuta="EUR">240.00</cena>
+      <ertibas>
+        <ertiba>TV</ertiba>
+        <ertiba>Wi-Fi</ertiba>
+        <ertiba>Minibārs</ertiba>
+        <ertiba>Džakuzi</ertiba>
+      </ertibas>
+    </numurs>
+  </numuri>
+  <pakalpojumi>
+    <pakalpojums kods="BRK" cena="12.5">Brokastis</pakalpojums>
+    <pakalpojums kods="SPA" cena="45">SPA apmeklējums</pakalpojums>
+    <pakalpojums kods="PRK" cena="15">Autostāvvieta</pakalpojums>
+  </pakalpojumi>
+</viesnica>
+
+
+
+
+        ID IELADES_VE
+---------- ----------
+REZERVACIJA
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 TEKSTS
+<rezervacija id="R0000001" statuss="apstiprināta">
+  <viesnica_id>V0001</viesnica_id>
+  <numura_nr>205</numura_nr>
+  <klients>
+    <vards>Anna</vards>
+    <uzvards>Bērziņa</uzvards>
+    <valsts>Latvija</valsts>
+    <epasts>anna.berzina@epasts.lv</epasts>
+  </klients>
+  <periods>
+    <ierasanas>2026-03-12</ierasanas>
+    <izbrauksana>2026-03-15</izbrauksana>
+    <naktis>3</naktis>
+  </periods>
+  <viesu_skaits>2</viesu_skaits>
+  <pakalpojumi>
+    <pakalpojums kods="BRK" daudzums="6">12.50</pakalpojums>
+    <pakalpojums kods="SPA" daudzums="2">45.00</pakalpojums>
+  </pakalpojumi>
+  <summa valuta="EUR">495.00</summa>
+</rezervacija>
+
+
+         2 BFILE
+<?xml version="1.0" encoding="UTF-8"?>
+<rezervacija id="R0000002" statuss="apstiprināta">
+  <viesnica_id>V0069</viesnica_id>
+  <numura_nr>239</numura_nr>
+  <klients>
+    <vards>Anna</vards>
+    <uzvards>Kalniņa</uzvards>
+    <valsts>Francija</valsts>
+    <epasts>klients2@epasts.lv</epasts>
+  </klients>
+  <periods>
+    <ierasanas>2026-06-21</ierasanas>
+    <izbrauksana>2026-06-28</izbrauksana>
+    <naktis>7</naktis>
+  </periods>
+  <viesu_skaits>2</viesu_skaits>
+  <pakalpojumi>
+    <pakalpojums kods="VAK" daudzums="7">25.00</pakalpojums>
+    <pakalpojums kods="SPO" daudzums="9">8.00</pakalpojums>
+  </pakalpojumi>
+  <summa valuta="EUR">592.52</summa>
+</rezervacija>
+
+
+         3 BLOB
+<?xml version="1.0" encoding="UTF-8"?>
+<rezervacija id="R0000003" statuss="apstiprināta">
+  <viesnica_id>V0291</viesnica_id>
+  <numura_nr>214</numura_nr>
+  <klients>
+    <vards>Laura</vards>
+    <uzvards>Tamm</uzvards>
+    <valsts>Norvēģija</valsts>
+    <epasts>klients3@epasts.lv</epasts>
+  </klients>
+  <periods>
+    <ierasanas>2026-10-24</ierasanas>
+    <izbrauksana>2026-10-28</izbrauksana>
+    <naktis>4</naktis>
+  </periods>
+  <viesu_skaits>4</viesu_skaits>
+  <pakalpojumi>
+    <pakalpojums kods="VAK" daudzums="1">25.00</pakalpojums>
+    <pakalpojums kods="SPO" daudzums="2">8.00</pakalpojums>
+  </pakalpojumi>
+  <summa valuta="EUR">1041.96</summa>
+</rezervacija>
+
+
+

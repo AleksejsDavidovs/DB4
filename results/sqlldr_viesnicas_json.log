@@ -1,0 +1,35 @@
+
+SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:02:23 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   /opt/oracle/xml_dati/sql/viesnicas_json.ctl
+Character Set AL32UTF8 specified for all input.
+
+Data File:      /opt/oracle/xml_dati/viesnicas_json.dat
+  Bad File:     /opt/oracle/rezultati/sqlldr_viesnicas_json.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 0
+Errors allowed: 0
+Bind array:     100 rows, maximum of 20000000 bytes
+Continuation:    none specified
+Path used:      Conventional
+Silent options: FEEDBACK
+Table VIESNICAS_JSON, loaded from every logical record.
+Insert option in effect for this table: APPEND
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+ID                                  FIRST    10   |       CHARACTER            
+DOKUMENTS                            NEXT *****   |       CHARACTER            
+    Maximum field length is 200000
+
+SQL*Loader-941: Error during describe of table VIESNICAS_JSON
+ORA-04043: Object VIESNICAS_JSON does not exist.
+Help: https://docs.oracle.com/error-help/db/ora-04043/
+

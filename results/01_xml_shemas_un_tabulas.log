@@ -1,0 +1,83 @@
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+SCHEMA_URL                               LOC BIN HIER_TYPE
+---------------------------------------- --- --- -----------
+http://www.db4.lv/xml/rezervacija.xsd    YES YES CONTENTS
+http://www.db4.lv/xml/viesnica.xsd       YES YES CONTENTS
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+TABLE_NAME             XMLSCHEMA                            ELEMENT_NAME   STORAGE_TYPE
+---------------------- ------------------------------------ -------------- --------------
+VIESNICAS_XML          http://www.db4.lv/xml/viesnica.xsd   viesnica       BINARY
+
+
+TABLE_NAME             COLUMN_NAME      XMLSCHEMA                            ELEMENT_NAME   STORAGE_TYPE
+---------------------- ---------------- ------------------------------------ -------------- --------------
+REZERVACIJAS_XML       DOKUMENTS        http://www.db4.lv/xml/rezervacija.xs rezervacija    BINARY
+                                        d
+
+
+
+TABLE_NAME             COLUMN_NAME      DATA_TYPE
+---------------------- ---------------- ------------
+REZERVACIJAS_XML       ID               NUMBER
+REZERVACIJAS_XML       IELADES_VEIDS    VARCHAR2
+REZERVACIJAS_XML       IELADES_LAIKS    TIMESTAMP(6)
+REZERVACIJAS_XML       DOKUMENTS        XMLTYPE
+VIESNICAS_XML          SYS_NC_ROWINFO$  XMLTYPE
+
+
+DDL
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  CREATE TABLE "DB4"."VIESNICAS_XML" OF XMLTYPE
+  SEGMENT CREATION DEFERRED
+ XMLTYPE STORE AS SECUREFILE BINARY XML (
+  TABLESPACE "USERS" ENABLE STORAGE IN ROW 4000 CHUNK 8192
+  CACHE LOGGING  NOCOMPRESS  KEEP_DUPLICATES )
+   XMLSCHEMA "http://www.db4.lv/xml/viesnica.xsd" ELEMENT "viesnica" DISALLOW NONSCHEMA
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255
+ NOCOMPRESS LOGGING
+  TABLESPACE "USERS"
+
+
+
+DDL
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  CREATE TABLE "DB4"."REZERVACIJAS_XML"
+   (	"ID" NUMBER,
+	"IELADES_VEIDS" VARCHAR2(10) NOT NULL ENABLE,
+	"IELADES_LAIKS" TIMESTAMP (6) DEFAULT systimestamp,
+	"DOKUMENTS" "SYS"."XMLTYPE"  NOT NULL ENABLE,
+	 CONSTRAINT "REZ_XML_PK" PRIMARY KEY ("ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255
+  TABLESPACE "USERS"  ENABLE
+   ) SEGMENT CREATION DEFERRED
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255
+ NOCOMPRESS LOGGING
+  TABLESPACE "USERS"
+  XMLTYPE COLUMN "DOKUMENTS" STORE AS SECUREFILE BINARY XML  (
+  TABLESPACE "USERS" ENABLE STORAGE IN ROW 4000 CHUNK 8192
+  CACHE LOGGING  NOCOMPRESS  KEEP_DUPLICATES )
+ XMLSCHEMA "http://www.db4.lv/xml/rezervacija.xsd" ELEMENT "rezervacija" DISALLOW NONSCHEMA
+
+
+

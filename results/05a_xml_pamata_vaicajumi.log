@@ -1,0 +1,93 @@
+
+COLUMN_VALUE
+------------------------------------------------------------------------------------------------------------------------
+<numurs nr="101" tips="Standarta" stavs="1">
+  <vietas>2</vietas>
+  <cena valuta="EUR">75.00</cena>
+  <ertibas>
+    <ertiba>TV</ertiba>
+    <ertiba>Wi-Fi</ertiba>
+  </ertibas>
+</numurs>
+
+<numurs nr="205" tips="Komforta" stavs="2">
+  <vietas>2</vietas>
+  <cena valuta="EUR">110.00</cena>
+  <ertibas>
+    <ertiba>TV</ertiba>
+    <ertiba>Wi-Fi</ertiba>
+    <ertiba>Minibārs</ertiba>
+  </ertibas>
+</numurs>
+
+<numurs nr="501" tips="Lukss" stavs="5">
+  <vietas>4</vietas>
+  <cena valuta="EUR">240.00</cena>
+  <ertibas>
+    <ertiba>TV</ertiba>
+    <ertiba>Wi-Fi</ertiba>
+    <ertiba>Minibārs</ertiba>
+    <ertiba>Džakuzi</ertiba>
+  </ertibas>
+</numurs>
+
+
+
+COLUMN_VALUE
+------------------------------------------------------------------------------------------------------------------------
+<iela>Brīvības iela 10</iela>
+<pilseta>Rīga</pilseta>
+<pasta_indekss>LV-1010</pasta_indekss>
+<valsts>Latvija</valsts>
+
+
+COLUMN_VALUE
+------------------------------------------------------------------------------------------------------------------------
+TV
+Wi-Fi
+Minibārs
+
+
+        NR TIPS                       CENA ERTIBA1              ERTIBA2
+---------- -------------------- ---------- -------------------- --------------------
+       205 Komforta                    110 TV                   Wi-Fi
+       501 Lukss                       240 TV                   Wi-Fi
+
+
+REZULTATS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+<pakalpojumi>
+  <pakalpojums kods="BRK" cena="12.5">Brokastis</pakalpojums>
+  <pakalpojums kods="SPA" cena="45">SPA apmeklējums</pakalpojums>
+  <pakalpojums kods="PRK" cena="15">Autostāvvieta</pakalpojums>
+</pakalpojumi>
+
+
+
+REZULTATS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+<NUMURS nr="101"><cena valuta="EUR">75.00</cena>
+lēts</NUMURS><NUMURS nr="205"><cena valuta="EUR">110.00</cena>
+dārgs</NUMURS><NUMURS nr="501"><cena valuta="EUR">240.00</cena>
+dārgs</NUMURS>
+
+
+
+    AR_SPA
+----------
+       203
+
+
+RIGA_5_ZVAIGZNES
+----------------
+              11
+
+
+NOSAUKUMS                          NUMURI CENU_SUMMA
+------------------------------ ---------- ----------
+Daugavas Pērle                         29    3470.17
+Dzintara Nams                          29    4025.47
+Rīgas Pērle                             3        425
+Vidzemes Rezidence                     40    4706.13
+Zelta Nams                             26    3995.39
+

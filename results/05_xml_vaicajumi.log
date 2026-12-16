@@ -1,0 +1,188 @@
+===== T1 (XMLTable): 4-5 zvaigžņu viesnīcu numuri ar cenu virs 150 EUR (ligzdota kolekcija) =====
+
+RINDU_SKAITS
+------------
+        1181
+
+Elapsed: 00:00:00.04
+
+NOSAUKUMS              PILSETA       ZVAIGZNES         NR TIPS               CENA
+---------------------- ------------ ---------- ---------- ------------ ----------
+Meža Parks             Ventspils             5        137 Lukss            344.35
+Vecpilsētas Viesnīca   Tallina               5        127 Lukss            344.18
+Kurzemes Parks         Rīga                  5        237 Lukss            344.06
+Rīgas Osta             Liepāja               5        619 Lukss            343.63
+Daugavas Nams          Sigulda               5        122 Lukss            343.29
+Kurzemes Viesnīca      Ventspils             5        805 Lukss            343.12
+Vidzemes Parks         Kauņa                 5        605 Lukss             343.1
+Jūras Osta             Jūrmala               5        734 Lukss            343.01
+
+8 rows selected.
+
+Elapsed: 00:00:00.02
+===== T2 (XMLTable): Apstiprināto rezervāciju ieņēmumi pa pilsētām (divu dokumentu tabulu savienojums) =====
+
+RINDU_SKAITS
+------------
+          10
+
+Elapsed: 00:00:33.40
+
+PILSETA      REZERVACIJU_SKAITS   KOPSUMMA VID_NAKTIS
+------------ ------------------ ---------- ----------
+Jūrmala                    2772 2317520.51       5.45
+Cēsis                      2319 2040880.93        5.6
+Tallina                    2427 2000903.78       5.53
+Viļņa                      2208 1836743.25       5.51
+Rīga                       2120 1821830.66       5.58
+Kauņa                      1969 1747273.12       5.53
+Ventspils                  2018 1630300.41        5.4
+Liepāja                    1788 1598633.46       5.45
+
+8 rows selected.
+
+Elapsed: 00:00:33.35
+===== Q1 (XMLQuery): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
+
+RINDU_SKAITS
+------------
+         300
+
+Elapsed: 00:00:00.03
+
+KOPSAVILKUMS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<kopsavilkums id="V0001" pilseta="Rīga"><nosaukums>Rīgas Pērle</nosaukums><numuru_skaits>3</numuru_skaits><min_cena>75</min_cena><max_cena>240</max_cena></kopsavilkums>
+<kopsavilkums id="V0002" pilseta="Jūrmala"><nosaukums>Zelta Nams</nosaukums><numuru_skaits>26</numuru_skaits><min_cena>38.68</min_cena><max_cena>308.68</max_cena></kopsavilkums>
+<kopsavilkums id="V0003" pilseta="Viļņa"><nosaukums>Vidzemes Rezidence</nosaukums><numuru_skaits>40</numuru_skaits><min_cena>35.14</min_cena><max_cena>265.93</max_cena></kopsavilkums>
+<kopsavilkums id="V0004" pilseta="Viļņa"><nosaukums>Dzintara Nams</nosaukums><numuru_skaits>29</numuru_skaits><min_cena>39.73</min_cena><max_cena>297.22</max_cena></kopsavilkums>
+<kopsavilkums id="V0005" pilseta="Tallina"><nosaukums>Daugavas Pērle</nosaukums><numuru_skaits>29</numuru_skaits><min_cena>36.92</min_cena><max_cena>261.21</max_cena></kopsavilkums>
+<kopsavilkums id="V0006" pilseta="Sigulda"><nosaukums>Baltijas Nams</nosaukums><numuru_skaits>32</numuru_skaits><min_cena>35.94</min_cena><max_cena>270.52</max_cena></kopsavilkums>
+<kopsavilkums id="V0007" pilseta="Liepāja"><nosaukums>Jūras Parks</nosaukums><numuru_skaits>27</numuru_skaits><min_cena>34.7</min_cena><max_cena>267.57</max_cena></kopsavilkums>
+<kopsavilkums id="V0008" pilseta="Rīga"><nosaukums>Rīgas Muiža</nosaukums><numuru_skaits>11</numuru_skaits><min_cena>36.39</min_cena><max_cena>245.53</max_cena></kopsavilkums>
+
+8 rows selected.
+
+Elapsed: 00:00:00.03
+===== Q2 (XMLQuery + XMLExists): Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana =====
+
+RINDU_SKAITS
+------------
+        3841
+
+Elapsed: 00:00:00.22
+
+REZULTATS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<spa_rezervacija id="R0000011" viesnica="V0037">
+  <uzvards>Krūmiņš</uzvards>
+  <valsts>Lielbritānija</valsts>
+  <pakalpojums kods="SPA" daudzums="1">45.00</pakalpojums>
+  <summa valuta="EUR">528.04</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000019" viesnica="V0008">
+  <uzvards>Vītola</uzvards>
+  <valsts>Francija</valsts>
+  <pakalpojums kods="SPA" daudzums="3">45.00</pakalpojums>
+  <summa valuta="EUR">2718.30</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000085" viesnica="V0173">
+  <uzvards>Jansons</uzvards>
+  <valsts>Norvēģija</valsts>
+  <pakalpojums kods="SPA" daudzums="8">45.00</pakalpojums>
+  <summa valuta="EUR">918.28</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000098" viesnica="V0158">
+  <uzvards>Bērziņš</uzvards>
+  <valsts>Norvēģija</valsts>
+  <pakalpojums kods="SPA" daudzums="15">45.00</pakalpojums>
+  <summa valuta="EUR">1783.00</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000112" viesnica="V0122">
+  <uzvards>Johansson</uzvards>
+  <valsts>Somija</valsts>
+  <pakalpojums kods="SPA" daudzums="1">45.00</pakalpojums>
+  <summa valuta="EUR">472.83</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000122" viesnica="V0185">
+  <uzvards>Smith</uzvards>
+  <valsts>Igaunija</valsts>
+  <pakalpojums kods="SPA" daudzums="4">45.00</pakalpojums>
+  <summa valuta="EUR">887.24</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000137" viesnica="V0021">
+  <uzvards>Bērziņš</uzvards>
+  <valsts>Vācija</valsts>
+  <pakalpojums kods="SPA" daudzums="2">45.00</pakalpojums>
+  <summa valuta="EUR">466.47</summa>
+</spa_rezervacija>
+
+
+<spa_rezervacija id="R0000049" viesnica="V0257">
+  <uzvards>Johansson</uzvards>
+  <valsts>Lietuva</valsts>
+  <pakalpojums kods="SPA" daudzums="9">45.00</pakalpojums>
+  <summa valuta="EUR">925.84</summa>
+</spa_rezervacija>
+
+
+
+8 rows selected.
+
+Elapsed: 00:00:00.02
+===== C1 (XMLCast): Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana =====
+
+RINDU_SKAITS
+------------
+          63
+
+Elapsed: 00:00:00.00
+
+ID       NOSAUKUMS              PILSETA      EPASTS
+-------- ---------------------- ------------ ----------------------------
+V0046    Baltijas Osta          Cēsis        info@viesnica0046.lv
+V0160    Baltijas Pils          Cēsis        info@viesnica0160.lv
+V0185    Daugavas Viesnīca      Cēsis        info@viesnica0185.lv
+V0184    Jūras Muiža            Cēsis        info@viesnica0184.lv
+V0116    Meža Muiža             Cēsis        info@viesnica0116.lv
+V0127    Saules Muiža           Cēsis        info@viesnica0127.lv
+V0074    Vecpilsētas Muiža      Cēsis        info@viesnica0074.lv
+V0117    Vecpilsētas Rezidence  Cēsis        info@viesnica0117.lv
+
+8 rows selected.
+
+Elapsed: 00:00:00.01
+===== C2 (XMLCast): Apstiprināto rezervāciju agregācija pa klientu valstīm (visi 30 000 dokumenti) =====
+
+RINDU_SKAITS
+------------
+          10
+
+Elapsed: 00:00:00.15
+
+VALSTS               SKAITS   KOPSUMMA VID_NAKTIS
+---------------- ---------- ---------- ----------
+Latvija                5330 4563260.29       5.57
+Polija                 1801 1523637.92       5.48
+Zviedrija              1843 1521558.76       5.44
+Lietuva                1759 1508891.57       5.52
+Igaunija               1767 1481531.68       5.45
+Francija               1705 1470581.87       5.54
+Norvēģija              1728 1468635.72       5.46
+Lielbritānija          1722 1464730.93       5.55
+
+8 rows selected.
+
+Elapsed: 00:00:00.15

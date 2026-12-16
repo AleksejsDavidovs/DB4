@@ -1,0 +1,87 @@
+
+Table truncated.
+
+T1 XML	   nr=0 rindas=1181 laiks_ms=37.8 cpu_ms=40 lr=1355
+begin
+*
+ERROR at line 1:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 54
+ORA-06512: at "SYS.DBMS_SQL", line 1316
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 23
+ORA-06512: at "DB4.MERIT_PARI", line 12
+ORA-06512: at "DB4.MERIT_PARI", line 25
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+T2 XML	   nr=0 rindas=10 laiks_ms=32545.2 cpu_ms=32540 lr=1598
+begin
+*
+ERROR at line 1:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 54
+ORA-06512: at "SYS.DBMS_SQL", line 1316
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 23
+ORA-06512: at "DB4.MERIT_PARI", line 12
+ORA-06512: at "DB4.MERIT_PARI", line 25
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+Q1 XML	   nr=0 rindas=300 laiks_ms=70 cpu_ms=70 lr=1523
+begin
+*
+ERROR at line 1:
+ORA-40178: Item method min() cannot be used at the end of the path expression for this operator.
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 54
+ORA-06512: at "SYS.DBMS_SQL", line 1316
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 23
+ORA-06512: at "DB4.MERIT_PARI", line 12
+ORA-06512: at "DB4.MERIT_PARI", line 25
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-40178/
+
+
+Q2 XML	   nr=0 rindas=3841 laiks_ms=685 cpu_ms=690 lr=5485
+begin
+*
+ERROR at line 1:
+ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 54
+ORA-06512: at "SYS.DBMS_SQL", line 1316
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 23
+ORA-06512: at "DB4.MERIT_PARI", line 12
+ORA-06512: at "DB4.MERIT_PARI", line 25
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+C1 XML	   nr=0 rindas=63 laiks_ms=5.9 cpu_ms=10 lr=103
+begin
+*
+ERROR at line 1:
+ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 54
+ORA-06512: at "SYS.DBMS_SQL", line 1316
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 23
+ORA-06512: at "DB4.MERIT_PARI", line 12
+ORA-06512: at "DB4.MERIT_PARI", line 25
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+C2 XML	   nr=0 rindas=10 laiks_ms=147.9 cpu_ms=150 lr=1134
+begin
+*
+ERROR at line 1:
+ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 54
+ORA-06512: at "SYS.DBMS_SQL", line 1316
+ORA-06512: at "DB4.IZPILDIT_VAICAJUMU", line 23
+ORA-06512: at "DB4.MERIT_PARI", line 12
+ORA-06512: at "DB4.MERIT_PARI", line 25
+ORA-06512: at line 2
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+

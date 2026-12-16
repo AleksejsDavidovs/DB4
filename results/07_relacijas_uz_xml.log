@@ -1,0 +1,185 @@
+
+XML
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<viesnica id="V0001" zvaigznes="4"><nosaukums>Rīgas Pērle</nosaukums><pilseta>Rīga</pilseta><epasts>info@rigasperle.lv</epasts></viesnica>
+<viesnica id="V0002" zvaigznes="4"><nosaukums>Zelta Nams</nosaukums><pilseta>Jūrmala</pilseta><epasts>info@viesnica0002.lv</epasts></viesnica>
+<viesnica id="V0003" zvaigznes="3"><nosaukums>Vidzemes Rezidence</nosaukums><pilseta>Viļņa</pilseta><epasts>info@viesnica0003.lv</epasts></viesnica>
+
+
+XML_DOKUMENTS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<viesnica id="V0001" zvaigznes="4">
+  <nosaukums>Rīgas Pērle</nosaukums>
+  <adrese>
+    <iela>Brīvības iela 10</iela>
+    <pilseta>Rīga</pilseta>
+    <valsts>Latvija</valsts>
+  </adrese>
+  <numuri>
+    <numurs nr="101" tips="Standarta">
+      <vietas>2</vietas>
+      <cena>75</cena>
+    </numurs>
+    <numurs nr="205" tips="Komforta">
+      <vietas>2</vietas>
+      <cena>110</cena>
+    </numurs>
+    <numurs nr="501" tips="Lukss">
+      <vietas>4</vietas>
+      <cena>240</cena>
+    </numurs>
+  </numuri>
+</viesnica>
+
+
+
+
+XML_DOKUMENTS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<parskats datums="2026-12-16">
+  <pilseta nosaukums="Jūrmala">
+    <viesnicas>39</viesnicas>
+    <rezervacijas>2772</rezervacijas>
+    <ienemumi>2317520.51</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Cēsis">
+    <viesnicas>33</viesnicas>
+    <rezervacijas>2319</rezervacijas>
+    <ienemumi>2040880.93</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Tallina">
+    <viesnicas>35</viesnicas>
+    <rezervacijas>2427</rezervacijas>
+    <ienemumi>2000903.78</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Viļņa">
+    <viesnicas>31</viesnicas>
+    <rezervacijas>2208</rezervacijas>
+    <ienemumi>1836743.25</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Rīga">
+    <viesnicas>31</viesnicas>
+    <rezervacijas>2120</rezervacijas>
+    <ienemumi>1821830.66</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Kauņa">
+    <viesnicas>28</viesnicas>
+    <rezervacijas>1969</rezervacijas>
+    <ienemumi>1747273.12</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Ventspils">
+    <viesnicas>29</viesnicas>
+    <rezervacijas>2018</rezervacijas>
+    <ienemumi>1630300.41</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Liepāja">
+    <viesnicas>26</viesnicas>
+    <rezervacijas>1788</rezervacijas>
+    <ienemumi>1598633.46</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Daugavpils">
+    <viesnicas>26</viesnicas>
+    <rezervacijas>1872</rezervacijas>
+    <ienemumi>1541842.58</ienemumi>
+  </pilseta>
+  <pilseta nosaukums="Sigulda">
+    <viesnicas>22</viesnicas>
+    <rezervacijas>1590</rezervacijas>
+    <ienemumi>1331880.71</ienemumi>
+  </pilseta>
+</parskats>
+
+
+
+
+XML
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<klients>Anna Bērziņa</klients><periods>2026-03-12 - 2026-03-15</periods><summa>495</summa>
+<klients>Anna Kalniņa</klients><periods>2026-06-21 - 2026-06-28</periods><summa>592.52</summa>
+
+
+PL/SQL procedure successfully completed.
+
+
+Type created.
+
+
+Type body created.
+
+No errors.
+
+XML
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+JSON_DOKUMENTS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<numurs viesnica="V0001" nr="101" tips="Standarta"><vietas>2</vietas><cena>75</cena><cena_ar_pvn>84</cena_ar_pvn></numurs>
+{"viesnica":"V0001","nr":101,"tips":"Standarta","vietas":2,"cena":75,"cena_ar_pvn":84}
+
+<numurs viesnica="V0001" nr="205" tips="Komforta"><vietas>2</vietas><cena>110</cena><cena_ar_pvn>123.2</cena_ar_pvn></numurs>
+{"viesnica":"V0001","nr":205,"tips":"Komforta","vietas":2,"cena":110,"cena_ar_pvn":123.2}
+
+<numurs viesnica="V0001" nr="501" tips="Lukss"><vietas>4</vietas><cena>240</cena><cena_ar_pvn>268.8</cena_ar_pvn></numurs>
+{"viesnica":"V0001","nr":501,"tips":"Lukss","vietas":4,"cena":240,"cena_ar_pvn":268.8}
+
+
+
+View created.
+
+
+XML_DOKUMENTS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<numuri viesnica="V0002">
+  <numurs viesnica="V0002" nr="102" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>242.33</cena>
+    <cena_ar_pvn>271.41</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="215" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>287.35</cena>
+    <cena_ar_pvn>321.83</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="218" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>246.52</cena>
+    <cena_ar_pvn>276.1</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="240" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>256.39</cena>
+    <cena_ar_pvn>287.16</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="339" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>289.34</cena>
+    <cena_ar_pvn>324.06</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="405" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>213.32</cena>
+    <cena_ar_pvn>238.92</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="530" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>308.68</cena>
+    <cena_ar_pvn>345.72</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="735" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>295.71</cena>
+    <cena_ar_pvn>331.2</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="808" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>259.98</cena>
+    <cena_ar_pvn>291.18</cena_ar_pvn>
+  </numurs>
+  <numurs viesnica="V0002" nr="832" tips="Lukss">
+    <vietas>4</vietas>
+    <cena>265.06</cena>
+    <cena_ar_pvn>296.87</cena_ar_pvn>
+  </numurs>
+</numuri>
+
+
+

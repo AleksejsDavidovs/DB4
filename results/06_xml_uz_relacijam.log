@@ -1,0 +1,113 @@
+
+PL/SQL procedure successfully completed.
+
+
+View created.
+
+ Name                                                                                                                          Null?    Type
+ ----------------------------------------------------------------------------------------------------------------------------- -------- ------------------------------------------------------------------------------------
+ ID                                                                                                                                     VARCHAR2(10)
+ ZVAIGZNES                                                                                                                              NUMBER(1)
+ NOSAUKUMS                                                                                                                              VARCHAR2(60)
+ IELA                                                                                                                                   VARCHAR2(60)
+ PILSETA                                                                                                                                VARCHAR2(30)
+ PASTA_INDEKSS                                                                                                                          VARCHAR2(10)
+ VALSTS                                                                                                                                 VARCHAR2(30)
+ EPASTS                                                                                                                                 VARCHAR2(60)
+
+
+ID          ZVAIGZNES NOSAUKUMS              IELA                   PILSETA      PASTA_INDE VALSTS         EPASTS
+---------- ---------- ---------------------- ---------------------- ------------ ---------- -------------- ----------------------------
+V0001               4 Rīgas Pērle            Brīvības iela 10       Rīga         LV-1010    Latvija        info@rigasperle.lv
+V0002               4 Zelta Nams             Brīvības iela 12       Jūrmala      LV-2059    Latvija        info@viesnica0002.lv
+V0003               3 Vidzemes Rezidence     Lielā iela 42          Viļņa        LT-0103    Lietuva        info@viesnica0003.lv
+V0004               4 Dzintara Nams          Parka iela 111         Viļņa        LT-0141    Lietuva        info@viesnica0004.lv
+V0005               3 Daugavas Pērle         Kalēju iela 66         Tallina      EE-1044    Igaunija       info@viesnica0005.lv
+
+
+Table created.
+
+
+Table altered.
+
+
+Table created.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table created.
+
+
+TABLE_NAME                                                                                                                         NUM_ROWS
+-------------------------------------------------------------------------------------------------------------------------------- ----------
+NUMURI_REL                                                                                                                             7587
+REZERVACIJAS_REL                                                                                                                      30000
+VIESNICAS_REL                                                                                                                           300
+
+
+VIESNICAS_REL
+-------------
+          300
+
+
+NUMURI_REL
+----------
+      7587
+
+
+REZERVACIJAS_REL
+----------------
+           30000
+
+
+VIESNICA_I         NR TIPS              STAVS     VIETAS       CENA ERTIBU_SKAITS
+---------- ---------- ------------ ---------- ---------- ---------- -------------
+V0001             101 Standarta             1          2         75             2
+V0001             205 Komforta              2          2        110             3
+V0001             501 Lukss                 5          4        240             4
+
+
+ID         STATUSS              VIESNICA_I  NUMURA_NR VARDS      UZVARDS      VALSTS         IERASANAS          IZBRAUKSANA            NAKTIS VIESU_SKAITS      SUMMA
+---------- -------------------- ---------- ---------- ---------- ------------ -------------- ------------------ ------------------ ---------- ------------ ----------
+R0000001   apstiprināta         V0001             205 Anna       Bērziņa      Latvija        12-MAR-26          15-MAR-26                   3            2        495
+R0000002   apstiprināta         V0069             239 Anna       Kalniņa      Francija       21-JUN-26          28-JUN-26                   7            2     592.52
+R0000003   apstiprināta         V0291             214 Laura      Tamm         Norvēģija      24-OCT-26          28-OCT-26                   4            4    1041.96
+
+
+ID                 NR ERTIBA
+---------- ---------- ----------------
+V0001             101 TV
+V0001             101 Wi-Fi
+V0001             205 Minibārs
+V0001             205 TV
+V0001             205 Wi-Fi
+V0001             501 Džakuzi
+V0001             501 Minibārs
+V0001             501 TV
+V0001             501 Wi-Fi
+
+9 rows selected.
+
+
+PILSETA      TIPS         NUMURU_SKAITS   VID_CENA
+------------ ------------ ------------- ----------
+Cēsis        Ekonomiskais           200      46.07
+Cēsis        Standarta              214       79.7
+Cēsis        Komforta               204     123.19
+Cēsis        Lukss                  201     246.55
+Daugavpils   Ekonomiskais           211         43
+Daugavpils   Standarta              186      75.68
+Daugavpils   Komforta               182     117.08
+Daugavpils   Lukss                  158     244.87
+Jūrmala      Ekonomiskais           254      44.97
+Jūrmala      Standarta              244      76.99
+Jūrmala      Komforta               256     124.28
+Jūrmala      Lukss                  259     247.93
+
+12 rows selected.
+
