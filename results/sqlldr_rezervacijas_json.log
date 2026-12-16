@@ -1,5 +1,5 @@
 
-SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:02:24 2026
+SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:07:38 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
@@ -32,7 +32,24 @@ IELADES_LAIKS                                             EXPRESSION
     SQL string for column : "SYSTIMESTAMP"
 DOKUMENTS                            NEXT 20000   |       CHARACTER            
 
-SQL*Loader-941: Error during describe of table REZERVACIJAS_JSON
-ORA-04043: Object REZERVACIJAS_JSON does not exist.
-Help: https://docs.oracle.com/error-help/db/ora-04043/
 
+Table REZERVACIJAS_JSON:
+  29997 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:               10133500 bytes(500 rows)
+Read   buffer bytes:20000000
+
+Total logical records skipped:          0
+Total logical records read:         29997
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Wed Dec 16 18:07:38 2026
+Run ended on Wed Dec 16 18:07:45 2026
+
+Elapsed time was:     00:00:07.45
+CPU time was:         00:00:00.15

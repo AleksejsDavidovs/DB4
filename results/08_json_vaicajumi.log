@@ -1,102 +1,132 @@
 ===== T1 (JSON_TABLE): 4-5 zvaigžņu viesnīcu numuri ar cenu virs 150 EUR (ligzdota kolekcija) =====
-  from VIESNICAS_JSON x,
-       *
-ERROR at line 3:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+RINDU_SKAITS
+------------
+        1181
 
 Elapsed: 00:00:00.01
-  from VIESNICAS_JSON x,
-       *
-ERROR at line 3:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+NOSAUKUMS              PILSETA       ZVAIGZNES         NR TIPS               CENA
+---------------------- ------------ ---------- ---------- ------------ ----------
+Meža Parks             Ventspils             5        137 Lukss            344.35
+Vecpilsētas Viesnīca   Tallina               5        127 Lukss            344.18
+Kurzemes Parks         Rīga                  5        237 Lukss            344.06
+Rīgas Osta             Liepāja               5        619 Lukss            343.63
+Daugavas Nams          Sigulda               5        122 Lukss            343.29
+Kurzemes Viesnīca      Ventspils             5        805 Lukss            343.12
+Vidzemes Parks         Kauņa                 5        605 Lukss             343.1
+Jūras Osta             Jūrmala               5        734 Lukss            343.01
+
+8 rows selected.
 
 Elapsed: 00:00:00.00
 ===== T2 (JSON_TABLE): Apstiprināto rezervāciju ieņēmumi pa pilsētām (divu dokumentu tabulu savienojums) =====
-       VIESNICAS_JSON vj,
-       *
-ERROR at line 10:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+RINDU_SKAITS
+------------
+          10
 
-Elapsed: 00:00:00.00
-       VIESNICAS_JSON vj,
-       *
-ERROR at line 10:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+Elapsed: 00:00:05.20
 
+PILSETA      REZERVACIJU_SKAITS   KOPSUMMA VID_NAKTIS
+------------ ------------------ ---------- ----------
+Jūrmala                    2772 2317520.51       5.45
+Cēsis                      2319 2040880.93        5.6
+Tallina                    2427 2000903.78       5.53
+Viļņa                      2208 1836743.25       5.51
+Rīga                       2120 1821830.66       5.58
+Kauņa                      1969 1747273.12       5.53
+Ventspils                  2018 1630300.41        5.4
+Liepāja                    1788 1598633.46       5.45
 
-Elapsed: 00:00:00.00
-===== Q1 (JSON_OBJECT + JSON_VALUE): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
-         'min_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.min()' RETURNING number),
-                                                                                                 *
-ERROR at line 7:
-ORA-40178: Item method min() cannot be used at the end of the path expression for this operator.
-Help: https://docs.oracle.com/error-help/db/ora-40178/
+8 rows selected.
 
+Elapsed: 00:00:05.36
+===== Q1 (JSON_OBJECT + JSON_TABLE): Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē) =====
 
-Elapsed: 00:00:00.00
-         'min_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.min()' RETURNING number),
-                                                                                                 *
-ERROR at line 7:
-ORA-40178: Item method min() cannot be used at the end of the path expression for this operator.
-Help: https://docs.oracle.com/error-help/db/ora-40178/
+RINDU_SKAITS
+------------
+         300
 
+Elapsed: 00:00:00.01
 
-Elapsed: 00:00:00.00
+KOPSAVILKUMS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{"id":"V0001","pilseta":"Rīga","nosaukums":"Rīgas Pērle","numuru_skaits":3,"min_cena":75,"max_cena":240}
+{"id":"V0002","pilseta":"Jūrmala","nosaukums":"Zelta Nams","numuru_skaits":26,"min_cena":38.68,"max_cena":308.68}
+{"id":"V0003","pilseta":"Viļņa","nosaukums":"Vidzemes Rezidence","numuru_skaits":40,"min_cena":35.14,"max_cena":265.93}
+{"id":"V0004","pilseta":"Viļņa","nosaukums":"Dzintara Nams","numuru_skaits":29,"min_cena":39.73,"max_cena":297.22}
+{"id":"V0005","pilseta":"Tallina","nosaukums":"Daugavas Pērle","numuru_skaits":29,"min_cena":36.92,"max_cena":261.21}
+{"id":"V0006","pilseta":"Sigulda","nosaukums":"Baltijas Nams","numuru_skaits":32,"min_cena":35.94,"max_cena":270.52}
+{"id":"V0007","pilseta":"Liepāja","nosaukums":"Jūras Parks","numuru_skaits":27,"min_cena":34.7,"max_cena":267.57}
+{"id":"V0008","pilseta":"Rīga","nosaukums":"Rīgas Muiža","numuru_skaits":11,"min_cena":36.39,"max_cena":245.53}
+
+8 rows selected.
+
+Elapsed: 00:00:00.01
 ===== Q2 (JSON_QUERY + JSON_EXISTS): Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana =====
-  from REZERVACIJAS_JSON rj
-       *
-ERROR at line 10:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+RINDU_SKAITS
+------------
+        3841
 
-Elapsed: 00:00:00.00
-  from REZERVACIJAS_JSON rj
-       *
-ERROR at line 10:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+Elapsed: 00:00:00.06
 
+REZULTATS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{"id":"R0000049","viesnica":"V0257","uzvards":"Johansson","valsts":"Lietuva","spa":{"kods":"SPA","daudzums":9,"cena":45},"summa":925.84}
+{"id":"R0000053","viesnica":"V0234","uzvards":"Kļaviņš","valsts":"Francija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":362.6}
+{"id":"R0000054","viesnica":"V0110","uzvards":"Zariņa","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1005.42}
+{"id":"R0000068","viesnica":"V0047","uzvards":"Johansson","valsts":"Zviedrija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":335.4}
+{"id":"R0000071","viesnica":"V0172","uzvards":"Jansons","valsts":"Francija","spa":{"kods":"SPA","daudzums":4,"cena":45},"summa":1653.3}
+{"id":"R0000011","viesnica":"V0037","uzvards":"Krūmiņš","valsts":"Lielbritānija","spa":{"kods":"SPA","daudzums":1,"cena":45},"summa":528.04}
+{"id":"R0000019","viesnica":"V0008","uzvards":"Vītola","valsts":"Francija","spa":{"kods":"SPA","daudzums":3,"cena":45},"summa":2718.3}
+{"id":"R0000137","viesnica":"V0021","uzvards":"Bērziņš","valsts":"Vācija","spa":{"kods":"SPA","daudzums":2,"cena":45},"summa":466.47}
+
+8 rows selected.
 
 Elapsed: 00:00:00.00
 ===== C1 (JSON_VALUE): Latvijas 5 zvaigžņu viesnīcu skalāro vērtību izgūšana un filtrēšana =====
-  from VIESNICAS_JSON x
-       *
-ERROR at line 6:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+RINDU_SKAITS
+------------
+          63
 
 Elapsed: 00:00:00.00
-  from VIESNICAS_JSON x
-       *
-ERROR at line 6:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+ID       NOSAUKUMS              PILSETA      EPASTS
+-------- ---------------------- ------------ ----------------------------
+V0046    Baltijas Osta          Cēsis        info@viesnica0046.lv
+V0160    Baltijas Pils          Cēsis        info@viesnica0160.lv
+V0185    Daugavas Viesnīca      Cēsis        info@viesnica0185.lv
+V0184    Jūras Muiža            Cēsis        info@viesnica0184.lv
+V0116    Meža Muiža             Cēsis        info@viesnica0116.lv
+V0127    Saules Muiža           Cēsis        info@viesnica0127.lv
+V0074    Vecpilsētas Muiža      Cēsis        info@viesnica0074.lv
+V0117    Vecpilsētas Rezidence  Cēsis        info@viesnica0117.lv
 
-Elapsed: 00:00:00.00
+8 rows selected.
+
+Elapsed: 00:00:00.01
 ===== C2 (JSON_VALUE): Apstiprināto rezervāciju agregācija pa klientu valstīm (visi 30 000 dokumenti) =====
-  from REZERVACIJAS_JSON rj
-       *
-ERROR at line 6:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+RINDU_SKAITS
+------------
+          10
 
-Elapsed: 00:00:00.00
-  from REZERVACIJAS_JSON rj
-       *
-ERROR at line 6:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+Elapsed: 00:00:00.03
 
+VALSTS               SKAITS   KOPSUMMA VID_NAKTIS
+---------------- ---------- ---------- ----------
+Latvija                5330 4563260.29       5.57
+Polija                 1801 1523637.92       5.48
+Zviedrija              1843 1521558.76       5.44
+Lietuva                1759 1508891.57       5.52
+Igaunija               1767 1481531.68       5.45
+Francija               1705 1470581.87       5.54
+Norvēģija              1728 1468635.72       5.46
+Lielbritānija          1722 1464730.93       5.55
 
-Elapsed: 00:00:00.00
+8 rows selected.
+
+Elapsed: 00:00:00.03

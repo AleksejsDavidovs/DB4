@@ -1,72 +1,63 @@
 
 PL/SQL procedure successfully completed.
 
-             VALIDATE '{"type":"object","properties":{"id":{"type":"string"},"zvaigznes":{"type":"integer","minimum":1,"maximum":5},"nosaukums":{"type":"string"},"adrese":{"type":"object","properties":{"iela":{"type":"string"},"pilseta":{"type":"string"},"pasta_indekss":{"type":"string"},"valsts":{"type":"string"}},"required":["iela","pasta_indekss","pilseta","valsts"]},"kontakti":{"type":"object","properties":{"telefoni":{"type":"array","items":{"type":"object","properties":{"tips":{"type":"string"},"numurs":{"type":"string"}},"required":["numurs","tips"]}},"epasts":{"type":"string"}},"required":["epasts","telefoni"]},"numuri":{"type":"array","items":{"type":"object","properties":{"nr":{"type":"integer"},"tips":{"type":"string","enum":["Ekonomiskais","Standarta","Komforta","Lukss"]},"stavs":{"type":"integer"},"vietas":{"type":"integer"},"cena":{"type":"number"},"valuta":{"type":"string"},"ertibas":{"type":"array","items":{"type":"string"}}},"required":["cena","ertibas","nr","stavs","tips","valuta","vietas"]},"minItems":1},"pakalpojumi":{"type":"array","items":{"type":"object","properties":{"kods":{"type":"string"},"nosaukums":{"type":"string"},"cena":{"type":"number"}},"required":["cena","kods","nosaukums"]}}},"required":["adrese","id","kontakti","nosaukums","numuri","pakalpojumi","zvaigznes"]}')
-                      *
-ERROR at line 4:
-ORA-03076: unexpected item
-{"type":"object","properties":{"id":{"type":"string"},"zvaigznes":{"type":"integer","minimum":1,"maximum":5},"nosaukums":{"type":"string"},"adrese":{"type":"object","properties":{"iela":{"type":"string"},"pilseta":{"type
-":"string"},"pasta_indekss":{"type":"string"},"valsts":{"type":"string"}},"required":["iela","pasta_indekss","pilseta","valsts"]},"kontakti":{"type":"object","properties":{"telefoni":{"type":"array","items":{"type":"obje
-ct","properties":{"tips":{"type":"string"},"numurs":{"type":"string"}},"required":["numurs","tips"]}},"epasts":{"type":"string"}},"required":["epasts","telefoni"]},"numuri":{"type":"array","items":{"type":"object","prope
-rties":{"nr":{"type":"integer"},"tips":{"type":"string","enum":["Ekonomiskais","Standarta","Komforta","Lukss"]},"stavs":{"type":"integer"},"vietas":{"type":"integer"},"cena":{"type":"number"},"valuta":{"type":"string"},"
-ertibas":{"type":"array","items":{"type":"string"}}},"required":["cena","ertibas","nr","stavs","tips","valuta","vietas"]},"minItems":1},"pakalpojumi":{"type":"array","items":{"type":"object","properties":{"kods":{"type":
-"string"},"nosaukums":{"type":"string"},"cena":{"type":"number"}},"required":["cena","kods","nosaukums"]}}},"required":["adrese","id","kontakti","nosaukums","numuri","pakalpojumi","zvaigznes"]} in a column definition or
-inline constraint
-Help: https://docs.oracle.com/error-help/db/ora-03076/
 
-
-                 VALIDATE '{"type":"object","properties":{"id":{"type":"string"},"statuss":{"type":"string","enum":["apstiprināta","gaida","atcelta"]},"viesnica_id":{"type":"string"},"numura_nr":{"type":"integer"},"klients":{"type":"object","properties":{"vards":{"type":"string"},"uzvards":{"type":"string"},"valsts":{"type":"string"},"epasts":{"type":"string"}},"required":["epasts","uzvards","valsts","vards"]},"periods":{"type":"object","properties":{"ierasanas":{"type":"string"},"izbrauksana":{"type":"string"},"naktis":{"type":"integer","minimum":1}},"required":["ierasanas","izbrauksana","naktis"]},"viesu_skaits":{"type":"integer","minimum":1},"pakalpojumi":{"type":"array","items":{"type":"object","properties":{"kods":{"type":"string"},"daudzums":{"type":"integer"},"cena":{"type":"number"}},"required":["cena","daudzums","kods"]}},"summa":{"type":"number"},"valuta":{"type":"string"}},"required":["id","klients","numura_nr","pakalpojumi","periods","statuss","summa","valuta","viesnica_id","viesu_skaits"]}')
-                          *
-ERROR at line 6:
-ORA-03076: unexpected item
-{"type":"object","properties":{"id":{"type":"string"},"statuss":{"type":"string","enum":["apstiprināta","gaida","atcelta"]},"viesnica_id":{"type":"string"},"numura_nr":{"type":"integer"},"klients":{"type":"object","prope
-rties":{"vards":{"type":"string"},"uzvards":{"type":"string"},"valsts":{"type":"string"},"epasts":{"type":"string"}},"required":["epasts","uzvards","valsts","vards"]},"periods":{"type":"object","properties":{"ierasanas":
-{"type":"string"},"izbrauksana":{"type":"string"},"naktis":{"type":"integer","minimum":1}},"required":["ierasanas","izbrauksana","naktis"]},"viesu_skaits":{"type":"integer","minimum":1},"pakalpojumi":{"type":"array","ite
-ms":{"type":"object","properties":{"kods":{"type":"string"},"daudzums":{"type":"integer"},"cena":{"type":"number"}},"required":["cena","daudzums","kods"]}},"summa":{"type":"number"},"valuta":{"type":"string"}},"required"
-:["id","klients","numura_nr","pakalpojumi","periods","statuss","summa","valuta","viesnica_id","viesu_skaits"]} in a column definition or inline constraint
-Help: https://docs.oracle.com/error-help/db/ora-03076/
-
+Table created.
 
 
 Table created.
 
 
-no rows selected
+Table created.
 
 
-no rows selected
+TABLE_NAME             COLUMN_NAME      DATA_TYPE
+---------------------- ---------------- ------------
+REZERVACIJAS_JSON      ID               NUMBER
+REZERVACIJAS_JSON      IELADES_VEIDS    VARCHAR2
+REZERVACIJAS_JSON      IELADES_LAIKS    TIMESTAMP(6)
+REZERVACIJAS_JSON      DOKUMENTS        JSON
+VIESNICAS_JSON         ID               VARCHAR2
+VIESNICAS_JSON         DOKUMENTS        JSON
 
-ERROR:
-ORA-31603: object "REZERVACIJAS_JSON" of type TABLE not found in schema "DB4"
-ORA-06512: at "SYS.DBMS_METADATA", line 6775
-ORA-06512: at "SYS.DBMS_SYS_ERROR", line 150
-ORA-06512: at "SYS.DBMS_METADATA", line 2564
-ORA-06512: at "SYS.DBMS_METADATA", line 2804
-ORA-06512: at "SYS.DBMS_METADATA", line 3590
-ORA-06512: at "SYS.DBMS_METADATA", line 5078
-ORA-06512: at "SYS.DBMS_METADATA", line 5397
-ORA-06512: at "SYS.DBMS_METADATA", line 6746
-ORA-06512: at "SYS.DBMS_METADATA", line 9739
-ORA-06512: at line 1
-Help: https://docs.oracle.com/error-help/db/ora-31603/
+6 rows selected.
 
 
-
-no rows selected
-
-insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V0001', '
-            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+TABLE_NAME             COLUMN_NAME      FORMAT     DATA_TYPE
+---------------------- ---------------- ---------- ------------
+REZERVACIJAS_JSON      DOKUMENTS        OSON       JSON
+VIESNICAS_JSON         DOKUMENTS        OSON       JSON
 
 
-insert into REZERVACIJAS_JSON (ID, IELADES_VEIDS, DOKUMENTS) values (1, 'TEKSTS', '
-            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+DDL
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+  CREATE TABLE "DB4"."REZERVACIJAS_JSON"
+   (	"ID" NUMBER,
+	"IELADES_VEIDS" VARCHAR2(10) NOT NULL ENABLE,
+	"IELADES_LAIKS" TIMESTAMP (6) DEFAULT systimestamp,
+	"DOKUMENTS" JSON NOT NULL ENABLE,
+	 CONSTRAINT "REZ_JSON_SHEMA" CHECK (DOKUMENTS is json validate '{"type":"object","properties":{"id":{"type":"string"},"statuss":{"type":"string","enum":["apstiprināta","gaida","atcelta"]},"viesnica_id":{"type":"string"}
+,"numura_nr":{"type":"integer"},"klients":{"type":"object","properties":{"vards":{"type":"string"},"uzvards":{"type":"string"},"valsts":{"type":"string"},"epasts":{"type":"string"}},"required":["epasts","uzvards","valsts
+","vards"]},"periods":{"type":"object","properties":{"ierasanas":{"type":"string"},"izbrauksana":{"type":"string"},"naktis":{"type":"integer","minimum":1}},"required":["ierasanas","izbrauksana","naktis"]},"viesu_skaits":
+{"type":"integer","minimum":1},"pakalpojumi":{"type":"array","items":{"type":"object","properties":{"kods":{"type":"string"},"daudzums":{"type":"integer"},"cena":{"type":"number"}},"required":["cena","daudzums","kods"]}}
+,"summa":{"type":"number"},"valuta":{"type":"string"}},"required":["id","klients","numura_nr","pakalpojumi","periods","statuss","summa","valuta","viesnica_id","viesu_skaits"]}') ENABLE,
+	 CONSTRAINT "REZ_JSON_PK" PRIMARY KEY ("ID")
+  USING INDEX PCTFREE 10 INITRANS 2 MAXTRANS 255
+  TABLESPACE "USERS"  ENABLE
+   ) SEGMENT CREATION DEFERRED
+  PCTFREE 10 PCTUSED 40 INITRANS 1 MAXTRANS 255
+ NOCOMPRESS LOGGING
+  TABLESPACE "USERS"
+ JSON ("DOKUMENTS") STORE AS (
+  TABLESPACE "USERS"  CHUNK 8192 RETENTION MIN 1800)
+
+
+
+1 row created.
+
+
+1 row created.
 
 
 Commit complete.
@@ -74,19 +65,11 @@ Commit complete.
 
 Function created.
 
-insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V0002', JSON(FAILS_KA_CLOB('viesnica2.json')))
-            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+1 row created.
 
 
-insert into REZERVACIJAS_JSON (ID, IELADES_VEIDS, DOKUMENTS)
-            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
-
+1 row created.
 
 
 Commit complete.
@@ -100,19 +83,11 @@ FAILS                                                             BAITI
 rezervacija3.json                                                   557
 viesnica3.json                                                     9705
 
-insert into VIESNICAS_JSON (ID, DOKUMENTS)
-            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+1 row created.
 
 
-insert into REZERVACIJAS_JSON (ID, IELADES_VEIDS, DOKUMENTS)
-            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
-
+1 row created.
 
 
 Commit complete.
@@ -120,38 +95,235 @@ Commit complete.
 insert into VIESNICAS_JSON (ID, DOKUMENTS) values ('V9999',
             *
 ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+ORA-40875: JSON schema validation error
+JZN-00501: XDK-00501
+Help: https://docs.oracle.com/error-help/db/ora-40875/
 
 
 
 Rollback complete.
 
-select count(*) VIESNICU_SKAITS from VIESNICAS_JSON
-                                     *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+VIESNICU_SKAITS
+---------------
+              3
 
 
-select IELADES_VEIDS, count(*) SKAITS from REZERVACIJAS_JSON group by IELADES_VEIDS order by 1
-                                           *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+IELADES_VE     SKAITS
+---------- ----------
+BFILE               1
+BLOB                1
+TEKSTS              1
 
 
-select json_serialize(DOKUMENTS returning clob pretty) VIESNICA from VIESNICAS_JSON where ID = 'V0001'
-                                                                     *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+VIESNICA
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{
+  "id" : "V0001",
+  "zvaigznes" : 4,
+  "nosaukums" : "Rīgas Pērle",
+  "adrese" :
+  {
+    "iela" : "Brīvības iela 10",
+    "pilseta" : "Rīga",
+    "pasta_indekss" : "LV-1010",
+    "valsts" : "Latvija"
+  },
+  "kontakti" :
+  {
+    "telefoni" :
+    [
+      {
+        "tips" : "reģistratūra",
+        "numurs" : "67000001"
+      },
+      {
+        "tips" : "rezervācijas",
+        "numurs" : "67000002"
+      }
+    ],
+    "epasts" : "info@rigasperle.lv"
+  },
+  "numuri" :
+  [
+    {
+      "nr" : 101,
+      "tips" : "Standarta",
+      "stavs" : 1,
+      "vietas" : 2,
+      "cena" : 75,
+      "valuta" : "EUR",
+      "ertibas" :
+      [
+        "TV",
+        "Wi-Fi"
+      ]
+    },
+    {
+      "nr" : 205,
+      "tips" : "Komforta",
+      "stavs" : 2,
+      "vietas" : 2,
+      "cena" : 110,
+      "valuta" : "EUR",
+      "ertibas" :
+      [
+        "TV",
+        "Wi-Fi",
+        "Minibārs"
+      ]
+    },
+    {
+      "nr" : 501,
+      "tips" : "Lukss",
+      "stavs" : 5,
+      "vietas" : 4,
+      "cena" : 240,
+      "valuta" : "EUR",
+      "ertibas" :
+      [
+        "TV",
+        "Wi-Fi",
+        "Minibārs",
+        "Džakuzi"
+      ]
+    }
+  ],
+  "pakalpojumi" :
+  [
+    {
+      "kods" : "BRK",
+      "nosaukums" : "Brokastis",
+      "cena" : 12.5
+    },
+    {
+      "kods" : "SPA",
+      "nosaukums" : "SPA apmeklējums",
+      "cena" : 45
+    },
+    {
+      "kods" : "PRK",
+      "nosaukums" : "Autostāvvieta",
+      "cena" : 15
+    }
+  ]
+}
 
 
-  from REZERVACIJAS_JSON where ID <= 3 order by ID
-       *
-ERROR at line 2:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+        ID IELADES_VE
+---------- ----------
+REZERVACIJA
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 TEKSTS
+{
+  "id" : "R0000001",
+  "statuss" : "apstiprināta",
+  "viesnica_id" : "V0001",
+  "numura_nr" : 205,
+  "klients" :
+  {
+    "vards" : "Anna",
+    "uzvards" : "Bērziņa",
+    "valsts" : "Latvija",
+    "epasts" : "anna.berzina@epasts.lv"
+  },
+  "periods" :
+  {
+    "ierasanas" : "2026-03-12",
+    "izbrauksana" : "2026-03-15",
+    "naktis" : 3
+  },
+  "viesu_skaits" : 2,
+  "pakalpojumi" :
+  [
+    {
+      "kods" : "BRK",
+      "daudzums" : 6,
+      "cena" : 12.5
+    },
+    {
+      "kods" : "SPA",
+      "daudzums" : 2,
+      "cena" : 45
+    }
+  ],
+  "summa" : 495,
+  "valuta" : "EUR"
+}
+
+         2 BFILE
+{
+  "id" : "R0000002",
+  "statuss" : "apstiprināta",
+  "viesnica_id" : "V0069",
+  "numura_nr" : 239,
+  "klients" :
+  {
+    "vards" : "Anna",
+    "uzvards" : "Kalniņa",
+    "valsts" : "Francija",
+    "epasts" : "klients2@epasts.lv"
+  },
+  "periods" :
+  {
+    "ierasanas" : "2026-06-21",
+    "izbrauksana" : "2026-06-28",
+    "naktis" : 7
+  },
+  "viesu_skaits" : 2,
+  "pakalpojumi" :
+  [
+    {
+      "kods" : "VAK",
+      "daudzums" : 7,
+      "cena" : 25
+    },
+    {
+      "kods" : "SPO",
+      "daudzums" : 9,
+      "cena" : 8
+    }
+  ],
+  "summa" : 592.52,
+  "valuta" : "EUR"
+}
+
+         3 BLOB
+{
+  "id" : "R0000003",
+  "statuss" : "apstiprināta",
+  "viesnica_id" : "V0291",
+  "numura_nr" : 214,
+  "klients" :
+  {
+    "vards" : "Laura",
+    "uzvards" : "Tamm",
+    "valsts" : "Norvēģija",
+    "epasts" : "klients3@epasts.lv"
+  },
+  "periods" :
+  {
+    "ierasanas" : "2026-10-24",
+    "izbrauksana" : "2026-10-28",
+    "naktis" : 4
+  },
+  "viesu_skaits" : 4,
+  "pakalpojumi" :
+  [
+    {
+      "kods" : "VAK",
+      "daudzums" : 1,
+      "cena" : 25
+    },
+    {
+      "kods" : "SPO",
+      "daudzums" : 2,
+      "cena" : 8
+    }
+  ],
+  "summa" : 1041.96,
+  "valuta" : "EUR"
+}
 
 

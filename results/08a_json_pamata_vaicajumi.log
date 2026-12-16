@@ -1,93 +1,71 @@
-  from VIESNICAS_JSON v where v.ID = 'V0001'
-       *
-ERROR at line 2:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+NOSAUKUMS                  ADRESE
+-------------------------- --------------------------------------------------------------------------------------------------------------
+Rīgas Pērle                {"iela":"Brīvības iela 10","pilseta":"Rīga","pasta_indekss":"LV-1010","valsts":"Latvija"}
 
 
-select v.DOKUMENTS.numuri[1] NUMURS2 from VIESNICAS_JSON v where v.ID = 'V0001'
-                                          *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+NUMURS2
+--------------------------------------------------------------------------------------------------------------
+{"nr":205,"tips":"Komforta","stavs":2,"vietas":2,"cena":110,"valuta":"EUR","ertibas":["TV","Wi-Fi","Minibārs"]
+}
 
 
-select v.DOKUMENTS.numuri[*].tips TIPI from VIESNICAS_JSON v where v.ID = 'V0001'
-                                            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+TIPI
+--------------------------------------------------------------------------------
+["Standarta","Komforta","Lukss"]
 
 
-select v.DOKUMENTS.numuri.size() NUMURU_SKAITS from VIESNICAS_JSON v where v.ID = 'V0001'
-                                                    *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+NUMURU_SKAITS
+-------------
+            3
 
 
-  from VIESNICAS_JSON where ID = 'V0001'
-       *
-ERROR at line 4:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+NOSAUKUMS                   ZVAIGZNES TRESA_NUMURA_CENA
+-------------------------- ---------- -----------------
+Rīgas Pērle                         4               240
 
 
-  from VIESNICAS_JSON where ID = 'V0001'
-       *
-ERROR at line 2:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+ERTIBAS
+------------------------------------------------------------
+["TV","Wi-Fi","TV","Wi-Fi","Minibārs","TV","Wi-Fi","Minibārs
+","Džakuzi"]
 
 
-  from VIESNICAS_JSON where ID = 'V0001'
-       *
-ERROR at line 2:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+ERTIBAS
+------------------------------------------------------------
+[205,501]
 
 
-select count(*) AR_SPA from VIESNICAS_JSON
-                            *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+    AR_SPA
+----------
+       203
 
 
-select count(*) RIGA_5_ZVAIGZNES from VIESNICAS_JSON
-                                      *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+RIGA_5_ZVAIGZNES
+----------------
+              11
 
 
-  from VIESNICAS_JSON v,
-       *
-ERROR at line 3:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+View created.
 
 
-select count(*) NUMURI_NO_JSON from V_NUMURI_JSON_REL
-                                    *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."V_NUMURI_JSON_REL" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+NUMURI_NO_JSON
+--------------
+          7587
 
 
-select * from V_NUMURI_JSON_REL where VIESNICA_ID = 'V0001' order by NR
-              *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."V_NUMURI_JSON_REL" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
+VIESNICA_I         NR TIPS                      STAVS     VIETAS       CENA ERTIBU_SKAITS
+---------- ---------- -------------------- ---------- ---------- ---------- -------------
+V0001             101 Standarta                     1          2         75             2
+V0001             205 Komforta                      2          2        110             3
+V0001             501 Lukss                         5          4        240             4
 
 
-  select VIESNICA_ID, NR, TIPS, STAVS, VIETAS, CENA, ERTIBU_SKAITS from V_NUMURI_JSON_REL
-                                                                        *
-ERROR at line 2:
-ORA-00942: table or view "DB4"."V_NUMURI_JSON_REL" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
-
+ATSKIRIGAS_RINDAS
+-----------------
+                0
 
 
 JSON_DOKUMENTS

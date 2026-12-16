@@ -5,13 +5,31 @@ PL/SQL procedure successfully completed.
 Table created.
 
 
-no rows selected
+KODS XML_FUNKCIJA         JSON_FUNKCIJA            XML_RINDAS JSON_RINDAS XML_MED_MS JSON_MED_MS XML_VID_MS JSON_VID_MS ATTIECIBA_XML_JSON ATRAKA
+---- -------------------- ------------------------ ---------- ----------- ---------- ----------- ---------- ----------- ------------------ ------
+T1   XMLTable             JSON_TABLE                     1181        1181       16.5        8.96      16.55        9.31               1.84 JSON
+T2   XMLTable             JSON_TABLE                       10          10    32590.1     5114.55   32849.23     5108.23               6.37 JSON
+Q1   XMLQuery             JSON_OBJECT + JSON_TABLE        300         300      37.45        6.14      37.54        6.31                6.1 JSON
+Q2   XMLQuery + XMLExists JSON_QUERY + JSON_EXISTS       3841        3841     662.82       66.37     665.16       67.24               9.99 JSON
+C1   XMLCast              JSON_VALUE                       63          63       2.81         .81       3.21        1.25               3.46 JSON
+C2   XMLCast              JSON_VALUE                       10          10     147.79       49.53     148.02       49.76               2.98 JSON
+
+6 rows selected.
 
 
-no rows selected
+KODS XML_MIN_MS XML_MAX_MS JSON_MIN_MS JSON_MAX_MS XML_LOG_LASIJUMI JSON_LOG_LASIJUMI
+---- ---------- ---------- ----------- ----------- ---------------- -----------------
+T1        16.32      16.94        8.79       10.77               99               159
+T2     32152.92   34371.34     5070.32     5145.31             1229              2299
+Q1         36.8      38.17         5.8        7.13              304               158
+Q2       657.66     678.18       65.24       70.92             4844              5717
+C1          2.7       4.37         .72        3.23               99               159
+C2       145.84     150.53       48.85       52.13             1130              2140
+
+6 rows selected.
 
 
 XML_KOPA_MS JSON_KOPA_MS
 ----------- ------------
-
+    33457.5       5246.4
 

@@ -1,5 +1,5 @@
 
-SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:02:09 2026
+SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:07:20 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
@@ -48,8 +48,8 @@ Total logical records read:         29997
 Total logical records rejected:         0
 Total logical records discarded:        0
 
-Run began on Wed Dec 16 18:02:09 2026
-Run ended on Wed Dec 16 18:02:23 2026
+Run began on Wed Dec 16 18:07:20 2026
+Run ended on Wed Dec 16 18:07:35 2026
 
-Elapsed time was:     00:00:14.24
-CPU time was:         00:00:01.51
+Elapsed time was:     00:00:15.70
+CPU time was:         00:00:01.54

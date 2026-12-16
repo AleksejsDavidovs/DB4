@@ -3,12 +3,10 @@ VIESNICAS_XML
 -------------
 	  300
 
-select count(*) VIESNICAS_JSON from VIESNICAS_JSON
-                                    *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."VIESNICAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+VIESNICAS_JSON
+--------------
+	   300
 
 
 IELADES_VE REZERVACIJAS_XML
@@ -18,12 +16,13 @@ BLOB			  1
 SQLLDR		      29997
 TEKSTS			  1
 
-select IELADES_VEIDS, count(*) REZERVACIJAS_JSON from REZERVACIJAS_JSON group by IELADES_VEIDS order by 1
-                                                      *
-ERROR at line 1:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+IELADES_VE REZERVACIJAS_JSON
+---------- -----------------
+BFILE			   1
+BLOB			   1
+SQLLDR		       29997
+TEKSTS			   1
 
 
 PL/SQL procedure successfully completed.
@@ -49,10 +48,10 @@ Commit complete.
 
 FORMAT TABULA		    METODE	     RINDAS    LAIKS_S RINDAS_SEKUNDE
 ------ -------------------- ------------ ---------- ---------- --------------
-JSON   REZERVACIJAS_JSON    SQL*Loader		  0	  .114		    0
-XML    REZERVACIJAS_XML     SQL*Loader	      29997	14.331		 2093
-JSON   VIESNICAS_JSON	    SQL*Loader		  0	   .18		    0
-XML    VIESNICAS_XML	    SQL*Loader		297	 3.423		   87
+JSON   REZERVACIJAS_JSON    SQL*Loader	      29997	 7.525		 3986
+XML    REZERVACIJAS_XML     SQL*Loader	      29997	15.772		 1902
+JSON   VIESNICAS_JSON	    SQL*Loader		297	   .56		  530
+XML    VIESNICAS_XML	    SQL*Loader		297	 4.828		   62
 
 
 PL/SQL procedure successfully completed.
@@ -60,13 +59,14 @@ PL/SQL procedure successfully completed.
 
 TABULA		      TABULA_MB     LOB_MB    KOPA_MB
 -------------------- ---------- ---------- ----------
+REZERVACIJAS_JSON	     17        .25	17.31
 REZERVACIJAS_XML	      9        .25	 9.31
+VIESNICAS_JSON		      2        .25	 2.31
 VIESNICAS_XML		    .81        .25	 1.13
 
-  from REZERVACIJAS_JSON
-       *
-ERROR at line 5:
-ORA-00942: table or view "DB4"."REZERVACIJAS_JSON" does not exist
-Help: https://docs.oracle.com/error-help/db/ora-00942/
 
+TABULA		     TEKSTA_GARUMS
+-------------------- -------------
+REZERVACIJAS_XML	       594
+REZERVACIJAS_JSON	       371
 

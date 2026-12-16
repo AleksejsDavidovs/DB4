@@ -1,7 +1,7 @@
 /opt/oracle/product/26ai/dbhomeFree/bin/sqlplus
 /opt/oracle/product/26ai/dbhomeFree/bin/sqlldr
 2
-MemTotal:        8122092 kB
-Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+MemTotal:        8122060 kB
+Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
 CPU(s):                                  2
 Model name:                              AMD EPYC 9V74 80-Core Processor

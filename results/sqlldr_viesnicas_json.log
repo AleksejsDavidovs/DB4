@@ -1,5 +1,5 @@
 
-SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:02:23 2026
+SQL*Loader: Release 23.26.4.0.0 - Production on Wed Dec 16 18:07:37 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
@@ -29,7 +29,25 @@ ID                                  FIRST    10   |       CHARACTER
 DOKUMENTS                            NEXT *****   |       CHARACTER            
     Maximum field length is 200000
 
-SQL*Loader-941: Error during describe of table VIESNICAS_JSON
-ORA-04043: Object VIESNICAS_JSON does not exist.
-Help: https://docs.oracle.com/error-help/db/ora-04043/
+value used for ROWS parameter changed from 100 to 99
 
+Table VIESNICAS_JSON:
+  297 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:               19801584 bytes(99 rows)
+Read   buffer bytes:20000000
+
+Total logical records skipped:          0
+Total logical records read:           297
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Wed Dec 16 18:07:37 2026
+Run ended on Wed Dec 16 18:07:38 2026
+
+Elapsed time was:     00:00:00.49
+CPU time was:         00:00:00.04
