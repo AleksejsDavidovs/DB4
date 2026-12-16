@@ -86,7 +86,7 @@ end;
 /
 
 begin
-  MERIT_PARI(p_kods => 'Q1', p_xml_funkcija => 'XMLQuery', p_json_funkcija => 'JSON_OBJECT + JSON_VALUE',
+  MERIT_PARI(p_kods => 'Q1', p_xml_funkcija => 'XMLQuery', p_json_funkcija => 'JSON_OBJECT + JSON_TABLE',
     p_apraksts => 'Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē)',
     p_xml_sql => q'~select XMLSerialize(CONTENT
          XMLQuery('for $v in /viesnica
@@ -99,14 +99,20 @@ begin
                   PASSING x.OBJECT_VALUE RETURNING CONTENT) AS CLOB) kopsavilkums
   from VIESNICAS_XML x~',
     p_json_sql => q'~select JSON_OBJECT(
-         'id'            VALUE json_value(x.DOKUMENTS, '$.id'),
-         'pilseta'       VALUE json_value(x.DOKUMENTS, '$.adrese.pilseta'),
-         'nosaukums'     VALUE json_value(x.DOKUMENTS, '$.nosaukums'),
-         'numuru_skaits' VALUE json_value(x.DOKUMENTS, '$.numuri.size()' RETURNING number),
-         'min_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.min()' RETURNING number),
-         'max_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.max()' RETURNING number)
+         'id'            VALUE j.id,
+         'pilseta'       VALUE j.pilseta,
+         'nosaukums'     VALUE j.nosaukums,
+         'numuru_skaits' VALUE count(*),
+         'min_cena'      VALUE min(j.cena),
+         'max_cena'      VALUE max(j.cena)
          RETURNING CLOB) kopsavilkums
-  from VIESNICAS_JSON x~',
+  from VIESNICAS_JSON x,
+       JSON_TABLE(x.DOKUMENTS, '$'
+         COLUMNS (id        varchar2(10) PATH '$.id',
+                  pilseta   varchar2(30) PATH '$.adrese.pilseta',
+                  nosaukums varchar2(60) PATH '$.nosaukums',
+                  NESTED PATH '$.numuri[*]' COLUMNS (cena number(8,2) PATH '$.cena'))) j
+ group by x.ID, j.id, j.pilseta, j.nosaukums~',
     p_reizes => 7);
 end;
 /

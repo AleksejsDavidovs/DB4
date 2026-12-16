@@ -75,7 +75,7 @@ QUERIES = [
  group by v.pilseta
  order by kopsumma desc"""),
     # ------------------------------------------------------------------ XMLQuery
-    dict(kods="Q1", funkcija="XMLQuery", json_funkcija="JSON_OBJECT + JSON_VALUE",
+    dict(kods="Q1", funkcija="XMLQuery", json_funkcija="JSON_OBJECT + JSON_TABLE",
          apraksts="Jauna kopsavilkuma dokumenta konstruēšana katrai viesnīcai (agregāti dokumenta iekšienē)",
          xml="""select XMLSerialize(CONTENT
          XMLQuery('for $v in /viesnica
@@ -88,14 +88,20 @@ QUERIES = [
                   PASSING x.OBJECT_VALUE RETURNING CONTENT) AS CLOB) kopsavilkums
   from VIESNICAS_XML x""",
          json="""select JSON_OBJECT(
-         'id'            VALUE json_value(x.DOKUMENTS, '$.id'),
-         'pilseta'       VALUE json_value(x.DOKUMENTS, '$.adrese.pilseta'),
-         'nosaukums'     VALUE json_value(x.DOKUMENTS, '$.nosaukums'),
-         'numuru_skaits' VALUE json_value(x.DOKUMENTS, '$.numuri.size()' RETURNING number),
-         'min_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.min()' RETURNING number),
-         'max_cena'      VALUE json_value(x.DOKUMENTS, '$.numuri[*].cena.max()' RETURNING number)
+         'id'            VALUE j.id,
+         'pilseta'       VALUE j.pilseta,
+         'nosaukums'     VALUE j.nosaukums,
+         'numuru_skaits' VALUE count(*),
+         'min_cena'      VALUE min(j.cena),
+         'max_cena'      VALUE max(j.cena)
          RETURNING CLOB) kopsavilkums
-  from VIESNICAS_JSON x"""),
+  from VIESNICAS_JSON x,
+       JSON_TABLE(x.DOKUMENTS, '$'
+         COLUMNS (id        varchar2(10) PATH '$.id',
+                  pilseta   varchar2(30) PATH '$.adrese.pilseta',
+                  nosaukums varchar2(60) PATH '$.nosaukums',
+                  NESTED PATH '$.numuri[*]' COLUMNS (cena number(8,2) PATH '$.cena'))) j
+ group by x.ID, j.id, j.pilseta, j.nosaukums"""),
     dict(kods="Q2", funkcija="XMLQuery + XMLExists", json_funkcija="JSON_QUERY + JSON_EXISTS",
          apraksts="Ārvalstu klientu apstiprinātās rezervācijas ar SPA: dokumenta fragmenta izgūšana",
          xml="""select XMLSerialize(CONTENT

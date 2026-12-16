@@ -60,6 +60,7 @@ run_sql "$APP" 08a_json_pamata_vaicajumi.sql
 run_sql "$APP" 08_json_vaicajumi.sql
 run_sql "$APP" 09a_merisanas_procedura.sql
 run_sql "$APP" 09b_atrdarbiba.sql
+run_sql "$APP" 09c_izpildes_plani.sql
 run_sql "$APP" 10_kopsavilkums.sql
 run_sql "$APP" 11_eksports_csv.sql
 ls -la $R
