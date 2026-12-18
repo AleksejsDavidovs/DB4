@@ -21,7 +21,7 @@ run_sql () {   # $1 = lietotājs, $2 = skripts
     "set serveroutput on size unlimited format wrapped" \
     "set linesize 250 pagesize 200 long 100000 longchunksize 100000 trimout on tab off" \
     "whenever sqlerror continue" "@/opt/oracle/dati/sql/$f" "exit" \
-    | $DX sqlplus -L "$who" > $R/${f%.sql}.log 2>&1
+    | docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 -w /opt/oracle/rezultati ora2 sqlplus -L "$who" > $R/${f%.sql}.log 2>&1
   grep -E "ORA-|SP2-|PLS-|LSX-" $R/${f%.sql}.log | head -10
 }
 
