@@ -1,0 +1,2 @@
+sqlldr pasutijumi_xml: .123136343 s
+sqlldr pasutijumi_json: .094111105 s

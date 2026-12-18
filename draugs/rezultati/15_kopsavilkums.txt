@@ -1,0 +1,10 @@
+== 09_merijumi: 1 pirmā izpilde + 5 atkārtojumi ==
+kods       pirmā mērījumi (ms)                                 vid.      med.       min       max  rindas kontrolsumma
+
+== XML/JSON attiecība (5 atkārtojumu vidējais) un rezultātu sakritība ==
+
+== 10_papildu: T2 pārrakstīšana ==
+kods       pirmā mērījumi (ms)                                 vid.      med.       min       max  rindas kontrolsumma
+
+== 10_papildu: ar indeksiem (1 pirmā + 5) ==
+kods       pirmā mērījumi (ms)                                 vid.      med.       min       max  rindas kontrolsumma

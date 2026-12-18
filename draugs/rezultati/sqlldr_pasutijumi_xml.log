@@ -1,0 +1,9 @@
+
+SQL*Loader: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+SQL*Loader-500: Unable to open file (/opt/oracle/dati/pasutijumi_xml.dat)
+SQL*Loader-553: file not found
+SQL*Loader-509: System error: No such file or directory
