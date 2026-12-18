@@ -1,5 +1,4 @@
 4
-MemTotal:       16365588 kB
+MemTotal:       16366632 kB
 CPU(s):                                  4
-Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
-CPU(s) scaling MHz:                      131%
+Model name:                              AMD EPYC 9V74 80-Core Processor

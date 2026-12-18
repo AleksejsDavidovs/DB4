@@ -1,14 +1,103 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:04 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:30 +00:00
+Last Successful login time: Fri Dec 18 2026 11:53:59 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 06_shemu_parbaude.sql : XSD un JSON shēmas darbības pārbaude ar nepareiziem dokumentiem (6.3. nodaļa).
+SQL> -- Par pamatu ņemts 1. pasūtījums (DATI.PASUTIJUMS_XML(1) / PASUTIJUMS_JSON(1)), kurā tiek ievesta viena kļūda.
+SQL> -- Visi mēģinājumi beigās tiek atcelti (rollback), tabulu saturs nemainās.
+SQL> 
+SQL> -- Parauga dokuments (tas pats, kas atskaites 4. nodaļā)
+SQL> select DATI.PASUTIJUMS_XML(1) dok from dual;
+
+DOK
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<pasutijums nr="100001" statuss="piegādāts"><datums>2025-11-05</datums><klients id="K0418"><vards>Roberts</vards><uzvards>Vītols</uzvards><epasts>klients418@pasts.lv</epasts><pilseta>Rīga</pilseta></klients><piegade veids="veikals"><adrese>Skolas iel
+a 1, Rīga</adrese><cena>0.00</cena></piegade><rindas><rinda produkts="P0040" daudzums="4" cena="391.59"/><rinda produkts="P0059" daudzums="3" cena="308.20"/><rinda produkts="P0042" daudzums="1" cena="152.97"/><rinda produkts="P0263" daudzums="1" cena
+="185.96"/><rinda produkts="P0036" daudzums="2" cena="74.83"/></rindas><summa>2979.55</summa></pasutijums>
+
+
+SQL> select DATI.PASUTIJUMS_JSON(1) dok from dual;
+
+DOK
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{"nr":100001,"statuss":"piegādāts","datums":"2025-11-05","klients":{"id":"K0418","vards":"Roberts","uzvards":"Vītols","epasts":"klients418@pasts.lv","pilseta":"Rīga"},"piegade":{"veids":"veikals","adrese":"Skolas iela 1, Rīga","cena":0.00},"rindas":[
+{"produkts":"P0040","daudzums":4,"cena":391.59},{"produkts":"P0059","daudzums":3,"cena":308.20},{"produkts":"P0042","daudzums":1,"cena":152.97},{"produkts":"P0263","daudzums":1,"cena":185.96},{"produkts":"P0036","daudzums":2,"cena":74.83}],"summa":29
+79.55}
+
+
+SQL> 
+SQL> -- 1) XML: statusa vērtība, kuras nav uzskaitījumā (gaidāma kļūda ORA-64464 / LSX-00290)
+SQL> insert into PASUTIJUMI_XML values (900001, 'tests',
+  2    XMLType(replace(DATI.PASUTIJUMS_XML(1), 'statuss="piegādāts"', 'statuss="pazudis"')));
+  XMLType(replace(DATI.PASUTIJUMS_XML(1), 'statuss="piegādāts"', 'statuss="pazudis"')))
+  *
+ERROR at line 2:
+ORA-64464: XML event error
+ORA-19202: error in XML processing
+LSX-00290: XDK-00290
+Help: https://docs.oracle.com/error-help/db/ora-64464/
+
+
+SQL> 
+SQL> -- 2) XML: elements datums pārvietots aiz elementa klients (xs:sequence nosaka secību; gaidāma kļūda)
+SQL> insert into PASUTIJUMI_XML values (900002, 'tests',
+  2    XMLType(replace(replace(DATI.PASUTIJUMS_XML(1), '<datums>2025-11-05</datums>', ''),
+  3                    '</klients>', '</klients><datums>2025-11-05</datums>')));
+  XMLType(replace(replace(DATI.PASUTIJUMS_XML(1), '<datums>2025-11-05</datums>', ''),
+  *
+ERROR at line 2:
+ORA-64464: XML event error
+ORA-19202: error in XML processing
+LSX-00213: XDK-00213
+Help: https://docs.oracle.com/error-help/db/ora-64464/
+
+
+SQL> 
+SQL> -- 3) JSON: statusa vērtība, kuras nav enum sarakstā (gaidāma kļūda ORA-40875)
+SQL> insert into PASUTIJUMI_JSON values (900003, 'tests',
+  2    JSON(replace(DATI.PASUTIJUMS_JSON(1), '"statuss":"piegādāts"', '"statuss":"pazudis"')));
+insert into PASUTIJUMI_JSON values (900003, 'tests',
+            *
+ERROR at line 1:
+ORA-40875: JSON schema validation error
+Help: https://docs.oracle.com/error-help/db/ora-40875/
+
+
+SQL> 
+SQL> -- 4) JSON: lauks datums pārvietots aiz klients (JSON objektā lauku secībai nav nozīmes; gaidāms 1 row created)
+SQL> insert into PASUTIJUMI_JSON values (900004, 'tests',
+  2    JSON(replace(replace(DATI.PASUTIJUMS_JSON(1), ',"datums":"2025-11-05"', ''),
+  3                 ',"piegade":', ',"datums":"2025-11-05","piegade":')));
+
+1 row created.
+
+SQL> 
+SQL> select ID, json_serialize(DOK returning varchar2(400)) dok from PASUTIJUMI_JSON where ID = 900004;
+select ID, json_serialize(DOK returning varchar2(400)) dok from PASUTIJUMI_JSON where ID = 900004
+                                                                *
+ERROR at line 1:
+ORA-40478: output value too large (maximum: 400)
+JZN-00018: XDK-00018
+Help: https://docs.oracle.com/error-help/db/ora-40478/
+
+
+SQL> rollback;
+
+Rollback complete.
+
+SQL> select count(*) testa_rindas from PASUTIJUMI_JSON where ID > 900000;
+
+TESTA_RINDAS
+------------
+           0
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

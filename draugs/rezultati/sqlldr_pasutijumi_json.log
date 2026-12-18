@@ -1,9 +1,53 @@
 
-SQL*Loader: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+SQL*Loader: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:47 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
 
-SQL*Loader-500: Unable to open file (/opt/oracle/dati/pasutijumi_json.dat)
-SQL*Loader-553: file not found
-SQL*Loader-509: System error: No such file or directory
+Control File:   /opt/oracle/dati/sql/pasutijumi_json.ctl
+Character Set AL32UTF8 specified for all input.
+
+Data File:      /opt/oracle/dati/pasutijumi_json.dat
+  Bad File:     /opt/oracle/rezultati/sqlldr_pasutijumi_json.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 0
+Errors allowed: 0
+Bind array:     500 rows, maximum of 20000000 bytes
+Continuation:    none specified
+Path used:      Conventional
+Silent options: FEEDBACK
+Table PASUTIJUMI_JSON_SL, loaded from every logical record.
+Insert option in effect for this table: APPEND
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+ID                                  FIRST     *   |       CHARACTER            
+IEVADE                                                    CONSTANT
+    Value is 'sqlldr'
+DOK                                  NEXT 20000   |       CHARACTER            
+
+
+Table PASUTIJUMI_JSON_SL:
+  5000 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:               10133500 bytes(500 rows)
+Read   buffer bytes:20000000
+
+Total logical records skipped:          0
+Total logical records read:          5000
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Fri Dec 18 11:54:47 2026
+Run ended on Fri Dec 18 11:54:47 2026
+
+Elapsed time was:     00:00:00.54
+CPU time was:         00:00:00.04

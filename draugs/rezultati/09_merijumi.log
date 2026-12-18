@@ -1,14 +1,302 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:06 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:30 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:05 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 09_merijumi.sql : ātrdarbības mērīšana.
+SQL> -- Procedūra VIENS izpilda vaicājumu ar DBMS_SQL (parse + execute + visu rindu fetch) un izmēra laiku ar SYSTIMESTAMP.
+SQL> -- Rezultāta rindām tiek aprēķināta kontrolsumma (vienādiem rezultātiem XML un JSON variantā tā sakrīt).
+SQL> create or replace package MERIJUMI as
+  2    procedure IZPILDIT(p_kodi varchar2, p_reizes pls_integer default 1, p_birka varchar2 default null);
+  3  end MERIJUMI;
+  4  /
+
+Package created.
+
+SQL> create or replace package body MERIJUMI as
+  2    type t_vaic is table of varchar2(32767) index by varchar2(10);
+  3    g_q t_vaic;
+  4    procedure VIENS(p_kods varchar2, p_nr pls_integer, p_birka varchar2) is
+  5      c integer; ign integer; cnt integer; d dbms_sql.desc_tab2; v varchar2(4000); s varchar2(32767);
+  6      n number := 0; chk number := 0; t0 timestamp(6); t1 timestamp(6); ms number;
+  7      q varchar2(32767) := g_q(p_kods);
+  8    begin
+  9      if p_birka is not null then q := q || ' /* ' || p_birka || ' */'; end if;   -- jauns SQL teksts = cietā parsēšana
+ 10      t0 := systimestamp;
+ 11      c := dbms_sql.open_cursor;
+ 12      dbms_sql.parse(c, q, dbms_sql.native);
+ 13      dbms_sql.describe_columns2(c, cnt, d);
+ 14      for i in 1 .. cnt loop dbms_sql.define_column(c, i, v, 4000); end loop;
+ 15      ign := dbms_sql.execute(c);
+ 16      loop
+ 17        exit when dbms_sql.fetch_rows(c) = 0;
+ 18        n := n + 1; s := null;
+ 19        for i in 1 .. cnt loop dbms_sql.column_value(c, i, v); s := s || '|' || v; end loop;
+ 20        chk := mod(chk + dbms_utility.get_hash_value(s, 0, 1073741824), 1000000000000);
+ 21      end loop;
+ 22      dbms_sql.close_cursor(c);
+ 23      t1 := systimestamp;
+ 24      ms := extract(minute from (t1 - t0)) * 60000 + extract(second from (t1 - t0)) * 1000;
+ 25      dbms_output.put_line('#;' || p_kods || ';' || p_nr || ';' || to_char(ms, 'FM999990.00') || ';' || n || ';' || chk);
+ 26    exception when others then
+ 27      if dbms_sql.is_open(c) then dbms_sql.close_cursor(c); end if;
+ 28      dbms_output.put_line('#;' || p_kods || ';' || p_nr || ';KLUDA;' || substr(sqlerrm, 1, 300));
+ 29    end VIENS;
+ 30    procedure IZPILDIT(p_kodi varchar2, p_reizes pls_integer default 1, p_birka varchar2 default null) is
+ 31      k varchar2(10); i pls_integer;
+ 32    begin
+ 33      for r in 1 .. p_reizes loop
+ 34        i := 1;
+ 35        loop
+ 36          k := regexp_substr(p_kodi, '[^,]+', 1, i);
+ 37          exit when k is null;
+ 38          VIENS(trim(k), r, p_birka);
+ 39          i := i + 1;
+ 40        end loop;
+ 41      end loop;
+ 42    end IZPILDIT;
+ 43  begin
+ 44    g_q('T1') := q'~select p.kods, p.nosaukums, p.cena, n.vieta, n.atlikums
+ 45  from PRODUKTI_XML x,
+ 46       XMLTable('/produkts' PASSING x.OBJECT_VALUE
+ 47         COLUMNS kods       varchar2(5)   PATH '@kods',
+ 48                 aktivs     varchar2(5)   PATH '@aktivs',
+ 49                 nosaukums  varchar2(60)  PATH 'nosaukums',
+ 50                 kategorija varchar2(30)  PATH 'kategorija',
+ 51                 cena       number(8,2)   PATH 'cena',
+ 52                 noliktava  XMLType       PATH 'noliktava') p,
+ 53       XMLTable('/noliktava/atlikums' PASSING p.noliktava
+ 54         COLUMNS vieta     varchar2(20) PATH '@vieta',
+ 55                 atlikums  number(4)    PATH '.') n
+ 56  where p.kategorija = 'Elektronika'
+ 57    and p.aktivs = 'true'
+ 58    and n.vieta = 'Rīga'
+ 59    and n.atlikums > 0
+ 60  order by p.kods~';
+ 61    g_q('T2') := q'~select pr.kategorija,
+ 62         count(*)                         rindu_sk,
+ 63         sum(r.daudzums)                  gab,
+ 64         sum(r.daudzums * r.cena)         ienemumi
+ 65  from PASUTIJUMI_XML px,
+ 66       XMLTable('/pasutijums' PASSING px.DOK
+ 67         COLUMNS statuss varchar2(12) PATH '@statuss',
+ 68                 datums  date         PATH 'datums',
+ 69                 rindas  XMLType      PATH 'rindas') o,
+ 70       XMLTable('/rindas/rinda' PASSING o.rindas
+ 71         COLUMNS produkts varchar2(5)  PATH '@produkts',
+ 72                 daudzums number(3)    PATH '@daudzums',
+ 73                 cena     number(8,2)  PATH '@cena') r,
+ 74       PRODUKTI_XML x,
+ 75       XMLTable('/produkts' PASSING x.OBJECT_VALUE
+ 76         COLUMNS kods       varchar2(5)  PATH '@kods',
+ 77                 kategorija varchar2(30) PATH 'kategorija') pr
+ 78  where o.statuss = 'piegādāts'
+ 79    and o.datums >= date '2026-01-01'
+ 80    and r.produkts = pr.kods
+ 81  group by pr.kategorija
+ 82  order by ienemumi desc~';
+ 83    g_q('Q1') := q'~select px.ID,
+ 84         XMLSerialize(CONTENT XMLQuery('for $p in /pasutijums
+ 85                   let $r := $p/rindas/rinda
+ 86                   return <kopsavilkums nr="{$p/@nr}" klients="{$p/klients/@id}">
+ 87                            <rindas>{count($r)}</rindas>
+ 88                            <preces>{sum($r/@daudzums)}</preces>
+ 89                            <dargaka_rinda>{max(for $x in $r return $x/@daudzums * $x/@cena)}</dargaka_rinda>
+ 90                          </kopsavilkums>'
+ 91                  PASSING px.DOK RETURNING CONTENT) AS varchar2(4000)) kopsavilkums
+ 92  from PASUTIJUMI_XML px
+ 93  where XMLExists('/pasutijums[klients/pilseta = "Liepāja" and piegade/@veids = "kurjers"]'
+ 94                  PASSING px.DOK)
+ 95  order by px.ID~';
+ 96    g_q('Q2') := q'~select px.ID,
+ 97         XMLSerialize(CONTENT XMLQuery('/pasutijums/rindas/rinda[@daudzums = 4]'
+ 98                                       PASSING px.DOK RETURNING CONTENT) AS varchar2(4000)) rindas
+ 99  from PASUTIJUMI_XML px
+100  where XMLExists('/pasutijums[@statuss = "piegādāts"]/rindas/rinda[@daudzums = 4]' PASSING px.DOK)
+101  order by px.ID~';
+102    g_q('C1') := q'~select XMLCast(XMLQuery('/pasutijums/@nr'             PASSING px.DOK RETURNING CONTENT) as number(6))     nr,
+103         XMLCast(XMLQuery('/pasutijums/datums'          PASSING px.DOK RETURNING CONTENT) as date)          datums,
+104         XMLCast(XMLQuery('/pasutijums/klients/uzvards' PASSING px.DOK RETURNING CONTENT) as varchar2(30))  uzvards,
+105         XMLCast(XMLQuery('/pasutijums/summa'           PASSING px.DOK RETURNING CONTENT) as number(10,2))  summa
+106  from PASUTIJUMI_XML px
+107  where XMLCast(XMLQuery('/pasutijums/@statuss' PASSING px.DOK RETURNING CONTENT) as varchar2(12)) = 'atcelts'
+108    and XMLCast(XMLQuery('/pasutijums/summa'    PASSING px.DOK RETURNING CONTENT) as number(10,2)) > 1000
+109  order by nr~';
+110    g_q('C2') := q'~select XMLCast(XMLQuery('/pasutijums/piegade/@veids' PASSING px.DOK RETURNING CONTENT) as varchar2(10)) veids,
+111         count(*) skaits,
+112         sum(XMLCast(XMLQuery('/pasutijums/summa' PASSING px.DOK RETURNING CONTENT) as number(10,2))) kopsumma,
+113         round(avg(XMLCast(XMLQuery('/pasutijums/summa' PASSING px.DOK RETURNING CONTENT) as number(10,2))), 2) vid_summa
+114  from PASUTIJUMI_XML px
+115  group by XMLCast(XMLQuery('/pasutijums/piegade/@veids' PASSING px.DOK RETURNING CONTENT) as varchar2(10))
+116  order by veids~';
+117    g_q('JT1') := q'~select p.kods, p.nosaukums, p.cena, p.vieta, p.atlikums
+118  from PRODUKTI_JSON j,
+119       JSON_TABLE(j.DOK, '$'
+120         COLUMNS (kods       varchar2(5)  PATH '$.kods',
+121                  aktivs     varchar2(5)  PATH '$.aktivs',
+122                  nosaukums  varchar2(60) PATH '$.nosaukums',
+123                  kategorija varchar2(30) PATH '$.kategorija',
+124                  cena       number(8,2)  PATH '$.cena.summa',
+125                  NESTED PATH '$.noliktava[*]'
+126                    COLUMNS (vieta    varchar2(20) PATH '$.vieta',
+127                             atlikums number(4)    PATH '$.atlikums'))) p
+128  where p.kategorija = 'Elektronika'
+129    and p.aktivs = 'true'
+130    and p.vieta = 'Rīga'
+131    and p.atlikums > 0
+132  order by p.kods~';
+133    g_q('JT2') := q'~select pr.kategorija,
+134         count(*)                  rindu_sk,
+135         sum(o.daudzums)           gab,
+136         sum(o.daudzums * o.cena)  ienemumi
+137  from PASUTIJUMI_JSON pj,
+138       JSON_TABLE(pj.DOK, '$'
+139         COLUMNS (statuss varchar2(12) PATH '$.statuss',
+140                  datums  date         PATH '$.datums',
+141                  NESTED PATH '$.rindas[*]'
+142                    COLUMNS (produkts varchar2(5) PATH '$.produkts',
+143                             daudzums number(3)   PATH '$.daudzums',
+144                             cena     number(8,2) PATH '$.cena'))) o,
+145       PRODUKTI_JSON j,
+146       JSON_TABLE(j.DOK, '$'
+147         COLUMNS (kods       varchar2(5)  PATH '$.kods',
+148                  kategorija varchar2(30) PATH '$.kategorija')) pr
+149  where o.statuss = 'piegādāts'
+150    and o.datums >= date '2026-01-01'
+151    and o.produkts = pr.kods
+152  group by pr.kategorija
+153  order by ienemumi desc~';
+154    g_q('JQ1') := q'~select pj.ID,
+155         JSON_OBJECT(
+156           'nr'            value pj.DOK.nr.number(),
+157           'klients'       value pj.DOK.klients.id.string(),
+158           'rindas'        value JSON_VALUE(pj.DOK, '$.rindas.size()'),
+159           'preces'        value JSON_VALUE(pj.DOK, '$.rindas[*].daudzums.sum()'),
+160           'dargaka_rinda' value (select max(r.daudzums * r.cena)
+161                                  from JSON_TABLE(pj.DOK, '$.rindas[*]'
+162                                         COLUMNS (daudzums number PATH '$.daudzums',
+163                                                  cena     number PATH '$.cena')) r)
+164           RETURNING varchar2(4000)) kopsavilkums
+165  from PASUTIJUMI_JSON pj
+166  where JSON_EXISTS(pj.DOK, '$?(@.klients.pilseta == "Liepāja" && @.piegade.veids == "kurjers")')
+167  order by pj.ID~';
+168    g_q('JQ2') := q'~select pj.ID,
+169         JSON_QUERY(pj.DOK, '$.rindas[*]?(@.daudzums == 4)' RETURNING varchar2(4000) WITH ARRAY WRAPPER) rindas
+170  from PASUTIJUMI_JSON pj
+171  where JSON_EXISTS(pj.DOK, '$?(@.statuss == "piegādāts" && exists(@.rindas[*]?(@.daudzums == 4)))')
+172  order by pj.ID~';
+173    g_q('JC1') := q'~select JSON_VALUE(pj.DOK, '$.nr'              RETURNING number(6))     nr,
+174         JSON_VALUE(pj.DOK, '$.datums'          RETURNING date)          datums,
+175         JSON_VALUE(pj.DOK, '$.klients.uzvards' RETURNING varchar2(30))  uzvards,
+176         JSON_VALUE(pj.DOK, '$.summa'           RETURNING number(10,2))  summa
+177  from PASUTIJUMI_JSON pj
+178  where JSON_VALUE(pj.DOK, '$.statuss' RETURNING varchar2(12)) = 'atcelts'
+179    and JSON_VALUE(pj.DOK, '$.summa'   RETURNING number(10,2)) > 1000
+180  order by nr~';
+181    g_q('JC2') := q'~select JSON_VALUE(pj.DOK, '$.piegade.veids' RETURNING varchar2(10)) veids,
+182         count(*) skaits,
+183         sum(JSON_VALUE(pj.DOK, '$.summa' RETURNING number(10,2))) kopsumma,
+184         round(avg(JSON_VALUE(pj.DOK, '$.summa' RETURNING number(10,2))), 2) vid_summa
+185  from PASUTIJUMI_JSON pj
+186  group by JSON_VALUE(pj.DOK, '$.piegade.veids' RETURNING varchar2(10))
+187  order by veids~';
+188  end MERIJUMI;
+189  /
+
+Package body created.
+
+SQL> 
+SQL> -- Mērījumu izpilde (skriptam jāsākas ar SET DEFINE OFF, jo JSON filtros ir &&):
+SQL> -- 1) pirmā izpilde ar jaunu SQL tekstu:
+SQL> begin MERIJUMI.IZPILDIT('T1,JT1,T2,JT2,Q1,JQ1,Q2,JQ2,C1,JC1,C2,JC2', 1, 'pirma'); end;
+  2  /
+#;T1;1;19.35;49;27012020329
+#;JT1;1;3.07;49;27012020329
+#;T2;1;4011.69;6;5008302880
+#;JT2;1;699.06;6;5008302880
+#;Q1;1;69.03;172;90702340301
+#;JQ1;1;8.06;172;85177010290
+#;Q2;1;101.06;1191;651113609555
+#;JQ2;1;12.47;1191;628901925498
+#;C1;1;34.02;486;255268842075
+#;JC1;1;7.05;486;255268842075
+#;C2;1;20.48;3;1208038221
+#;JC2;1;7.56;3;1208038221
+
+PL/SQL procedure successfully completed.
+
+SQL> -- 2) 5 atkārtojumi, XML un JSON pamīšus:
+SQL> begin MERIJUMI.IZPILDIT('T1,JT1,T2,JT2,Q1,JQ1,Q2,JQ2,C1,JC1,C2,JC2', 5); end;
+  2  /
+#;T1;1;12.84;49;27012020329
+#;JT1;1;2.53;49;27012020329
+#;T2;1;4068.40;6;5008302880
+#;JT2;1;701.91;6;5008302880
+#;Q1;1;66.50;172;90702340301
+#;JQ1;1;8.42;172;85177010290
+#;Q2;1;99.02;1191;651113609555
+#;JQ2;1;14.45;1191;628901925498
+#;C1;1;33.14;486;255268842075
+#;JC1;1;6.85;486;255268842075
+#;C2;1;19.46;3;1208038221
+#;JC2;1;7.88;3;1208038221
+#;T1;2;1.94;49;27012020329
+#;JT1;2;0.82;49;27012020329
+#;T2;2;3971.79;6;5008302880
+#;JT2;2;716.62;6;5008302880
+#;Q1;2;32.05;172;90702340301
+#;JQ1;2;8.09;172;85177010290
+#;Q2;2;75.35;1191;651113609555
+#;JQ2;2;12.09;1191;628901925498
+#;C1;2;30.94;486;255268842075
+#;JC1;2;6.77;486;255268842075
+#;C2;2;17.66;3;1208038221
+#;JC2;2;6.28;3;1208038221
+#;T1;3;1.92;49;27012020329
+#;JT1;3;0.81;49;27012020329
+#;T2;3;3996.48;6;5008302880
+#;JT2;3;694.00;6;5008302880
+#;Q1;3;31.49;172;90702340301
+#;JQ1;3;5.79;172;85177010290
+#;Q2;3;65.29;1191;651113609555
+#;JQ2;3;10.42;1191;628901925498
+#;C1;3;30.58;486;255268842075
+#;JC1;3;5.15;486;255268842075
+#;C2;3;17.48;3;1208038221
+#;JC2;3;6.20;3;1208038221
+#;T1;4;1.90;49;27012020329
+#;JT1;4;0.80;49;27012020329
+#;T2;4;3988.76;6;5008302880
+#;JT2;4;690.19;6;5008302880
+#;Q1;4;30.93;172;90702340301
+#;JQ1;4;5.61;172;85177010290
+#;Q2;4;62.90;1191;651113609555
+#;JQ2;4;10.40;1191;628901925498
+#;C1;4;30.83;486;255268842075
+#;JC1;4;5.46;486;255268842075
+#;C2;4;17.99;3;1208038221
+#;JC2;4;6.22;3;1208038221
+#;T1;5;1.86;49;27012020329
+#;JT1;5;0.81;49;27012020329
+#;T2;5;4014.34;6;5008302880
+#;JT2;5;694.42;6;5008302880
+#;Q1;5;31.75;172;90702340301
+#;JQ1;5;5.76;172;85177010290
+#;Q2;5;63.44;1191;651113609555
+#;JQ2;5;10.47;1191;628901925498
+#;C1;5;30.81;486;255268842075
+#;JC1;5;5.35;486;255268842075
+#;C2;5;17.66;3;1208038221
+#;JC2;5;6.25;3;1208038221
+
+PL/SQL procedure successfully completed.
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

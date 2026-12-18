@@ -1,5 +1,5 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:53:48 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
@@ -8,6 +8,42 @@ Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 00_sys.sql : vide un lietotāja tiesības (izpilda SYS, PDB FREEPDB1)
+SQL> select banner_full from v$version;
+
+BANNER_FULL
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+Version 23.26.4.0.0
+
+
+SQL> select name, value from v$parameter where name in ('cpu_count','sga_target','pga_aggregate_target','compatible');
+
+NAME
+--------------------------------------------------------------------------------
+VALUE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+cpu_count
+2
+
+sga_target
+0
+
+compatible
+23.6.0
+
+pga_aggregate_target
+536870912
+
+
+SQL> alter user DRAUGS quota unlimited on users;
+
+User altered.
+
+SQL> grant create session, create table, create view, create procedure, create type, create sequence to DRAUGS;
+
+Grant succeeded.
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

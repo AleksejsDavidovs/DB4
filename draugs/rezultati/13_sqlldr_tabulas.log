@@ -1,14 +1,33 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:39 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:31 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:36 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 13_sqlldr_tabulas.sql : SQL*Loader ievades varianta sagatavošana.
+SQL> -- Tabulas ar tādu pašu definīciju kā PASUTIJUMI_XML / PASUTIJUMI_JSON (tā pati shēma), kurās datus ievada SQL*Loader.
+SQL> create table PASUTIJUMI_XML_SL(
+  2    ID      number(6) primary key,
+  3    IEVADE  varchar2(10),
+  4    DOK     XMLType)
+  5    XMLTYPE COLUMN DOK STORE AS BINARY XML
+  6    XMLSCHEMA "pasutijums.xsd" ELEMENT "pasutijums";
+
+Table created.
+
+SQL> 
+SQL> create table PASUTIJUMI_JSON_SL(
+  2    ID      number(6) primary key,
+  3    IEVADE  varchar2(10),
+  4    DOK     JSON VALIDATE '{"type":"object","properties":{"nr":{"type":"integer"},"statuss":{"type":"string","enum":["jauns","apmaksāts","nosūtīts","piegādāts","atcelts"]},"datums":{"type":"string"},"klients":{"type":"object","properties":{"id":{"type":"string"},"vards":{"type":"string"},"uzvards":{"type":"string"},"epasts":{"type":"string"},"pilseta":{"type":"string"}},"required":["epasts","id","pilseta","uzvards","vards"]},"piegade":{"type":"object","properties":{"veids":{"type":"string","enum":["kurjers","pakomāts","veikals"]},"adrese":{"type":"string"},"cena":{"type":"number"}},"required":["adrese","cena","veids"]},"rindas":{"type":"array","items":{"type":"object","properties":{"produkts":{"type":"string"},"daudzums":{"type":"integer","minimum":1},"cena":{"type":"number"}},"required":["cena","daudzums","produkts"]},"minItems":1},"summa":{"type":"number"}},"required":["datums","klients","nr","piegade","rindas","statuss","summa"]}');
+
+Table created.
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

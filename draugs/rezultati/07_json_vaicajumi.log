@@ -1,14 +1,4877 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:04 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:30 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:04 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 07_json_vaicajumi.sql : JSON vaicājumi, kas atbilst XML vaicājumiem (tie paši dati, tas pats rezultāts)
+SQL> 
+SQL> -- [JT1] JSON_TABLE (atbilst T1). NESTED PATH aizstāj otro XMLTable - masīva noliktava elementi kļūst par rindām.
+SQL> select p.kods, p.nosaukums, p.cena, p.vieta, p.atlikums
+  2  from PRODUKTI_JSON j,
+  3       JSON_TABLE(j.DOK, '$'
+  4         COLUMNS (kods       varchar2(5)  PATH '$.kods',
+  5                  aktivs     varchar2(5)  PATH '$.aktivs',
+  6                  nosaukums  varchar2(60) PATH '$.nosaukums',
+  7                  kategorija varchar2(30) PATH '$.kategorija',
+  8                  cena       number(8,2)  PATH '$.cena.summa',
+  9                  NESTED PATH '$.noliktava[*]'
+ 10                    COLUMNS (vieta    varchar2(20) PATH '$.vieta',
+ 11                             atlikums number(4)    PATH '$.atlikums'))) p
+ 12  where p.kategorija = 'Elektronika'
+ 13    and p.aktivs = 'true'
+ 14    and p.vieta = 'Rīga'
+ 15    and p.atlikums > 0
+ 16  order by p.kods;
+
+KODS  NOSAUKUMS                                                          CENA VIETA                  ATLIKUMS
+----- ------------------------------------------------------------ ---------- -------------------- ----------
+P0001 Dzintars Tastatūra J111                                           82.18 Rīga                          9
+P0007 Nordtek Austiņas K943                                            160.32 Rīga                         21
+P0013 Lumo Austiņas O440                                               238.46 Rīga                         13
+P0019 Polaris Austiņas P184                                             316.6 Rīga                         31
+P0025 Lumo Tastatūra D449                                              394.74 Rīga                         22
+P0031 Nordtek Viedpulkstenis Z681                                       75.88 Rīga                         38
+P0037 Lumo Austiņas G327                                               154.02 Rīga                         37
+P0043 Polaris Monitors U155                                            232.16 Rīga                         33
+P0049 Kvant Austiņas K777                                               310.3 Rīga                         29
+P0055 Arka Viedpulkstenis N646                                         388.44 Rīga                          4
+P0061 Polaris Tastatūra Y532                                            69.58 Rīga                         12
+P0067 Dzintars Austiņas P525                                           147.72 Rīga                         34
+P0073 Arka Monitors R360                                               225.86 Rīga                         15
+P0079 Vento Austiņas T443                                                 304 Rīga                         11
+P0085 Baltix Viedpulkstenis N739                                       382.14 Rīga                         28
+P0091 Dzintars Monitors W669                                            63.28 Rīga                         32
+P0097 Lumo Austiņas E793                                               141.42 Rīga                         36
+P0103 Polaris Monitors Q479                                            219.56 Rīga                         28
+P0109 Arka Austiņas K212                                                297.7 Rīga                         32
+P0115 Baltix Viedpulkstenis E394                                       375.84 Rīga                         14
+P0121 Vento Tastatūra R993                                              56.98 Rīga                         40
+P0127 Dzintars Viedpulkstenis A136                                     135.12 Rīga                         29
+P0133 Polaris Austiņas V344                                            213.26 Rīga                          8
+P0139 Lumo Austiņas Z785                                                291.4 Rīga                         34
+P0145 Vento Viedpulkstenis D937                                        369.54 Rīga                          9
+P0151 Dzintars Monitors T229                                            50.68 Rīga                         32
+P0157 Polaris Tastatūra X991                                           128.82 Rīga                          7
+P0163 Baltix Monitors I548                                             206.96 Rīga                         40
+P0169 Kvant Austiņas F498                                               285.1 Rīga                          3
+P0175 Vento Tastatūra A173                                             363.24 Rīga                         13
+P0187 Dzintars Monitors S237                                           122.52 Rīga                          1
+P0193 Vento Tastatūra H604                                             200.66 Rīga                         36
+P0199 Dzintars Tastatūra U631                                           278.8 Rīga                          9
+P0205 Lumo Viedpulkstenis N689                                         356.94 Rīga                         30
+P0211 Kvant Monitors S598                                               38.08 Rīga                         18
+P0217 Nordtek Austiņas X966                                            116.22 Rīga                         23
+P0223 Kvant Tastatūra P372                                             194.36 Rīga                         40
+P0229 Lumo Austiņas Z236                                                272.5 Rīga                         28
+P0235 Lumo Tastatūra U879                                              350.64 Rīga                         26
+P0241 Nordtek Monitors T285                                             31.78 Rīga                          8
+P0247 Arka Tastatūra U241                                              109.92 Rīga                         25
+P0253 Vento Monitors E649                                              188.06 Rīga                         19
+P0259 Polaris Monitors W785                                             266.2 Rīga                         16
+P0265 Vento Tastatūra C582                                             344.34 Rīga                         30
+P0271 Dzintars Austiņas F960                                            25.48 Rīga                         10
+P0277 Kvant Monitors O958                                              103.62 Rīga                         37
+P0283 Lumo Austiņas O916                                               181.76 Rīga                         20
+P0289 Vento Austiņas W758                                               259.9 Rīga                         39
+P0295 Lumo Tastatūra M657                                              338.04 Rīga                         18
+
+49 rows selected.
+
+SQL> 
+SQL> -- [JT2] JSON_TABLE ar divām tabulām (atbilst T2)
+SQL> select pr.kategorija,
+  2         count(*)                  rindu_sk,
+  3         sum(o.daudzums)           gab,
+  4         sum(o.daudzums * o.cena)  ienemumi
+  5  from PASUTIJUMI_JSON pj,
+  6       JSON_TABLE(pj.DOK, '$'
+  7         COLUMNS (statuss varchar2(12) PATH '$.statuss',
+  8                  datums  date         PATH '$.datums',
+  9                  NESTED PATH '$.rindas[*]'
+ 10                    COLUMNS (produkts varchar2(5) PATH '$.produkts',
+ 11                             daudzums number(3)   PATH '$.daudzums',
+ 12                             cena     number(8,2) PATH '$.cena'))) o,
+ 13       PRODUKTI_JSON j,
+ 14       JSON_TABLE(j.DOK, '$'
+ 15         COLUMNS (kods       varchar2(5)  PATH '$.kods',
+ 16                  kategorija varchar2(30) PATH '$.kategorija')) pr
+ 17  where o.statuss = 'piegādāts'
+ 18    and o.datums >= date '2026-01-01'
+ 19    and o.produkts = pr.kods
+ 20  group by pr.kategorija
+ 21  order by ienemumi desc;
+
+KATEGORIJA                       RINDU_SK        GAB   IENEMUMI
+------------------------------ ---------- ---------- ----------
+Elektronika                           544       1339  296044.28
+Apģērbs                               539       1357  293608.72
+Rotaļlietas                           530       1373  291509.01
+Grāmatas                              546       1394   287584.9
+Sports                                522       1331  276728.58
+Mājsaimniecība                        480       1224   266920.7
+
+6 rows selected.
+
+SQL> 
+SQL> -- [JQ1] (atbilst Q1) JSON dokumenta konstruēšana ar JSON_OBJECT. Rindu skaitam un preču skaitam
+SQL> -- izmantotas ceļa izteiksmju funkcijas size() un sum(); dārgākajai rindai vajadzīgs apakšvaicājums
+SQL> -- ar JSON_TABLE, jo SQL/JSON ceļa valodā nav aprēķinu starp diviem laukiem (daudzums * cena).
+SQL> select pj.ID,
+  2         JSON_OBJECT(
+  3           'nr'            value pj.DOK.nr.number(),
+  4           'klients'       value pj.DOK.klients.id.string(),
+  5           'rindas'        value JSON_VALUE(pj.DOK, '$.rindas.size()'),
+  6           'preces'        value JSON_VALUE(pj.DOK, '$.rindas[*].daudzums.sum()'),
+  7           'dargaka_rinda' value (select max(r.daudzums * r.cena)
+  8                                  from JSON_TABLE(pj.DOK, '$.rindas[*]'
+  9                                         COLUMNS (daudzums number PATH '$.daudzums',
+ 10                                                  cena     number PATH '$.cena')) r)
+ 11           RETURNING varchar2(4000)) kopsavilkums
+ 12  from PASUTIJUMI_JSON pj
+ 13  where JSON_EXISTS(pj.DOK, '$?(@.klients.pilseta == "Liepāja" && @.piegade.veids == "kurjers")')
+ 14  order by pj.ID;
+
+        ID
+----------
+KOPSAVILKUMS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        56
+{"nr":100056,"klients":"K0179","rindas":1,"preces":4,"dargaka_rinda":861.44}
+
+        79
+{"nr":100079,"klients":"K0611","rindas":2,"preces":6,"dargaka_rinda":611.43}
+
+       108
+{"nr":100108,"klients":"K0523","rindas":2,"preces":2,"dargaka_rinda":158.22}
+
+       127
+{"nr":100127,"klients":"K0195","rindas":1,"preces":1,"dargaka_rinda":103.62}
+
+       130
+{"nr":100130,"klients":"K0379","rindas":4,"preces":13,"dargaka_rinda":1184.22}
+
+       135
+{"nr":100135,"klients":"K0091","rindas":4,"preces":13,"dargaka_rinda":1060.6}
+
+       154
+{"nr":100154,"klients":"K0011","rindas":5,"preces":14,"dargaka_rinda":1373.16}
+
+       158
+{"nr":100158,"klients":"K0275","rindas":5,"preces":14,"dargaka_rinda":1190.52}
+
+       211
+{"nr":100211,"klients":"K0363","rindas":4,"preces":14,"dargaka_rinda":1207.6}
+
+       223
+{"nr":100223,"klients":"K0747","rindas":1,"preces":1,"dargaka_rinda":218.51}
+
+       245
+{"nr":100245,"klients":"K0011","rindas":2,"preces":7,"dargaka_rinda":1190.8}
+
+       261
+{"nr":100261,"klients":"K0267","rindas":1,"preces":4,"dargaka_rinda":553.08}
+
+       272
+{"nr":100272,"klients":"K0179","rindas":3,"preces":8,"dargaka_rinda":886.64}
+
+       306
+{"nr":100306,"klients":"K0675","rindas":1,"preces":4,"dargaka_rinda":464.88}
+
+       354
+{"nr":100354,"klients":"K0755","rindas":3,"preces":8,"dargaka_rinda":174.09}
+
+       371
+{"nr":100371,"klients":"K0203","rindas":2,"preces":5,"dargaka_rinda":1153}
+
+       387
+{"nr":100387,"klients":"K0427","rindas":3,"preces":10,"dargaka_rinda":1394.16}
+
+       389
+{"nr":100389,"klients":"K0139","rindas":3,"preces":10,"dargaka_rinda":1423.56}
+
+       396
+{"nr":100396,"klients":"K0067","rindas":2,"preces":5,"dargaka_rinda":735.44}
+
+       401
+{"nr":100401,"klients":"K0707","rindas":3,"preces":7,"dargaka_rinda":932.84}
+
+       454
+{"nr":100454,"klients":"K0755","rindas":3,"preces":9,"dargaka_rinda":1111}
+
+       472
+{"nr":100472,"klients":"K0667","rindas":2,"preces":4,"dargaka_rinda":603.8}
+
+       570
+{"nr":100570,"klients":"K0203","rindas":3,"preces":7,"dargaka_rinda":793.68}
+
+       571
+{"nr":100571,"klients":"K0467","rindas":5,"preces":15,"dargaka_rinda":1515.96}
+
+       622
+{"nr":100622,"klients":"K0691","rindas":4,"preces":12,"dargaka_rinda":1360.56}
+
+       623
+{"nr":100623,"klients":"K0611","rindas":1,"preces":3,"dargaka_rinda":1077.12}
+
+       647
+{"nr":100647,"klients":"K0435","rindas":4,"preces":13,"dargaka_rinda":1253.8}
+
+       679
+{"nr":100679,"klients":"K0275","rindas":1,"preces":4,"dargaka_rinda":290.92}
+
+       713
+{"nr":100713,"klients":"K0347","rindas":1,"preces":2,"dargaka_rinda":209.34}
+
+       716
+{"nr":100716,"klients":"K0011","rindas":4,"preces":10,"dargaka_rinda":1146.42}
+
+       722
+{"nr":100722,"klients":"K0323","rindas":2,"preces":6,"dargaka_rinda":1423.56}
+
+       731
+{"nr":100731,"klients":"K0299","rindas":3,"preces":7,"dargaka_rinda":722.84}
+
+       739
+{"nr":100739,"klients":"K0643","rindas":4,"preces":5,"dargaka_rinda":360.09}
+
+       742
+{"nr":100742,"klients":"K0035","rindas":5,"preces":12,"dargaka_rinda":490.08}
+
+       794
+{"nr":100794,"klients":"K0131","rindas":3,"preces":7,"dargaka_rinda":227.64}
+
+       826
+{"nr":100826,"klients":"K0739","rindas":4,"preces":11,"dargaka_rinda":943.5}
+
+       832
+{"nr":100832,"klients":"K0795","rindas":5,"preces":16,"dargaka_rinda":886.8}
+
+       894
+{"nr":100894,"klients":"K0731","rindas":4,"preces":10,"dargaka_rinda":853.04}
+
+       916
+{"nr":100916,"klients":"K0555","rindas":2,"preces":6,"dargaka_rinda":690.18}
+
+       921
+{"nr":100921,"klients":"K0139","rindas":3,"preces":9,"dargaka_rinda":1152.72}
+
+       938
+{"nr":100938,"klients":"K0595","rindas":2,"preces":7,"dargaka_rinda":1520.16}
+
+       982
+{"nr":100982,"klients":"K0691","rindas":2,"preces":8,"dargaka_rinda":844.64}
+
+       994
+{"nr":100994,"klients":"K0187","rindas":5,"preces":18,"dargaka_rinda":1578.96}
+
+      1000
+{"nr":101000,"klients":"K0083","rindas":3,"preces":4,"dargaka_rinda":230.34}
+
+      1066
+{"nr":101066,"klients":"K0731","rindas":4,"preces":9,"dargaka_rinda":707.58}
+
+      1122
+{"nr":101122,"klients":"K0051","rindas":2,"preces":3,"dargaka_rinda":755.88}
+
+      1133
+{"nr":101133,"klients":"K0451","rindas":1,"preces":2,"dargaka_rinda":578.6}
+
+      1157
+{"nr":101157,"klients":"K0603","rindas":5,"preces":11,"dargaka_rinda":1410.96}
+
+      1160
+{"nr":101160,"klients":"K0259","rindas":3,"preces":10,"dargaka_rinda":1092.87}
+
+      1252
+{"nr":101252,"klients":"K0331","rindas":5,"preces":16,"dargaka_rinda":832.04}
+
+      1285
+{"nr":101285,"klients":"K0267","rindas":2,"preces":2,"dargaka_rinda":294.55}
+
+      1289
+{"nr":101289,"klients":"K0563","rindas":1,"preces":4,"dargaka_rinda":790.04}
+
+      1290
+{"nr":101290,"klients":"K0499","rindas":5,"preces":10,"dargaka_rinda":1262.2}
+
+      1301
+{"nr":101301,"klients":"K0411","rindas":3,"preces":10,"dargaka_rinda":1077.4}
+
+      1305
+{"nr":101305,"klients":"K0459","rindas":3,"preces":6,"dargaka_rinda":757.98}
+
+      1307
+{"nr":101307,"klients":"K0587","rindas":4,"preces":13,"dargaka_rinda":1364.76}
+
+      1344
+{"nr":101344,"klients":"K0307","rindas":4,"preces":14,"dargaka_rinda":1587.36}
+
+      1357
+{"nr":101357,"klients":"K0787","rindas":1,"preces":4,"dargaka_rinda":641.28}
+
+      1371
+{"nr":101371,"klients":"K0443","rindas":2,"preces":3,"dargaka_rinda":282.84}
+
+      1407
+{"nr":101407,"klients":"K0139","rindas":2,"preces":4,"dargaka_rinda":687.03}
+
+      1432
+{"nr":101432,"klients":"K0651","rindas":5,"preces":13,"dargaka_rinda":1033.02}
+
+      1436
+{"nr":101436,"klients":"K0387","rindas":5,"preces":12,"dargaka_rinda":1174.77}
+
+      1476
+{"nr":101476,"klients":"K0427","rindas":4,"preces":14,"dargaka_rinda":1115.2}
+
+      1483
+{"nr":101483,"klients":"K0195","rindas":1,"preces":4,"dargaka_rinda":1237}
+
+      1484
+{"nr":101484,"klients":"K0699","rindas":3,"preces":8,"dargaka_rinda":1157.2}
+
+
+        ID
+----------
+KOPSAVILKUMS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1491
+{"nr":101491,"klients":"K0067","rindas":1,"preces":3,"dargaka_rinda":348.66}
+
+      1509
+{"nr":101509,"klients":"K0419","rindas":5,"preces":16,"dargaka_rinda":616.08}
+
+      1515
+{"nr":101515,"klients":"K0707","rindas":4,"preces":9,"dargaka_rinda":839.55}
+
+      1521
+{"nr":101521,"klients":"K0515","rindas":3,"preces":7,"dargaka_rinda":1574.76}
+
+      1559
+{"nr":101559,"klients":"K0339","rindas":4,"preces":7,"dargaka_rinda":941.24}
+
+      1573
+{"nr":101573,"klients":"K0795","rindas":5,"preces":15,"dargaka_rinda":1144.6}
+
+      1769
+{"nr":101769,"klients":"K0595","rindas":4,"preces":11,"dargaka_rinda":1127.52}
+
+      1780
+{"nr":101780,"klients":"K0307","rindas":1,"preces":2,"dargaka_rinda":228.24}
+
+      1786
+{"nr":101786,"klients":"K0339","rindas":4,"preces":11,"dargaka_rinda":1031.2}
+
+      1847
+{"nr":101847,"klients":"K0243","rindas":3,"preces":8,"dargaka_rinda":474.82}
+
+      1848
+{"nr":101848,"klients":"K0139","rindas":2,"preces":5,"dargaka_rinda":1216}
+
+      1851
+{"nr":101851,"klients":"K0667","rindas":1,"preces":4,"dargaka_rinda":1174}
+
+      1901
+{"nr":101901,"klients":"K0547","rindas":5,"preces":12,"dargaka_rinda":726.48}
+
+      1972
+{"nr":101972,"klients":"K0227","rindas":5,"preces":11,"dargaka_rinda":394.74}
+
+      2066
+{"nr":102066,"klients":"K0387","rindas":3,"preces":6,"dargaka_rinda":639.5}
+
+      2122
+{"nr":102122,"klients":"K0603","rindas":4,"preces":12,"dargaka_rinda":1195}
+
+      2128
+{"nr":102128,"klients":"K0771","rindas":1,"preces":3,"dargaka_rinda":430.56}
+
+      2193
+{"nr":102193,"klients":"K0571","rindas":3,"preces":9,"dargaka_rinda":801.75}
+
+      2213
+{"nr":102213,"klients":"K0395","rindas":5,"preces":15,"dargaka_rinda":1152.72}
+
+      2219
+{"nr":102219,"klients":"K0219","rindas":5,"preces":10,"dargaka_rinda":1031.2}
+
+      2224
+{"nr":102224,"klients":"K0155","rindas":5,"preces":15,"dargaka_rinda":1187.37}
+
+      2248
+{"nr":102248,"klients":"K0083","rindas":2,"preces":4,"dargaka_rinda":395.91}
+
+      2282
+{"nr":102282,"klients":"K0363","rindas":5,"preces":17,"dargaka_rinda":1368.96}
+
+      2338
+{"nr":102338,"klients":"K0483","rindas":1,"preces":4,"dargaka_rinda":265.72}
+
+      2391
+{"nr":102391,"klients":"K0651","rindas":5,"preces":9,"dargaka_rinda":1127.52}
+
+      2421
+{"nr":102421,"klients":"K0579","rindas":4,"preces":10,"dargaka_rinda":1541.16}
+
+      2432
+{"nr":102432,"klients":"K0219","rindas":3,"preces":6,"dargaka_rinda":1133.82}
+
+      2503
+{"nr":102503,"klients":"K0123","rindas":2,"preces":3,"dargaka_rinda":121.47}
+
+      2544
+{"nr":102544,"klients":"K0683","rindas":3,"preces":8,"dargaka_rinda":815.24}
+
+      2547
+{"nr":102547,"klients":"K0003","rindas":1,"preces":1,"dargaka_rinda":349.59}
+
+      2567
+{"nr":102567,"klients":"K0139","rindas":4,"preces":9,"dargaka_rinda":1157.2}
+
+      2593
+{"nr":102593,"klients":"K0035","rindas":5,"preces":16,"dargaka_rinda":1058.22}
+
+      2595
+{"nr":102595,"klients":"K0059","rindas":3,"preces":8,"dargaka_rinda":918.3}
+
+      2616
+{"nr":102616,"klients":"K0163","rindas":1,"preces":2,"dargaka_rinda":707.58}
+
+      2654
+{"nr":102654,"klients":"K0459","rindas":4,"preces":14,"dargaka_rinda":1394.16}
+
+      2659
+{"nr":102659,"klients":"K0691","rindas":2,"preces":8,"dargaka_rinda":590.88}
+
+      2673
+{"nr":102673,"klients":"K0083","rindas":3,"preces":8,"dargaka_rinda":559.7}
+
+      2709
+{"nr":102709,"klients":"K0667","rindas":3,"preces":7,"dargaka_rinda":1061.37}
+
+      2726
+{"nr":102726,"klients":"K0507","rindas":4,"preces":12,"dargaka_rinda":798.6}
+
+      2738
+{"nr":102738,"klients":"K0451","rindas":4,"preces":11,"dargaka_rinda":1566.36}
+
+      2747
+{"nr":102747,"klients":"K0739","rindas":1,"preces":4,"dargaka_rinda":502.68}
+
+      2839
+{"nr":102839,"klients":"K0323","rindas":2,"preces":5,"dargaka_rinda":1507.56}
+
+      2894
+{"nr":102894,"klients":"K0531","rindas":3,"preces":9,"dargaka_rinda":1364.76}
+
+      2895
+{"nr":102895,"klients":"K0331","rindas":3,"preces":6,"dargaka_rinda":312.24}
+
+      2908
+{"nr":102908,"klients":"K0347","rindas":5,"preces":10,"dargaka_rinda":772.68}
+
+      2934
+{"nr":102934,"klients":"K0163","rindas":4,"preces":6,"dargaka_rinda":734.88}
+
+      2936
+{"nr":102936,"klients":"K0403","rindas":5,"preces":12,"dargaka_rinda":1511.76}
+
+      2974
+{"nr":102974,"klients":"K0131","rindas":2,"preces":6,"dargaka_rinda":1077.12}
+
+      3031
+{"nr":103031,"klients":"K0467","rindas":3,"preces":9,"dargaka_rinda":1270.6}
+
+      3069
+{"nr":103069,"klients":"K0435","rindas":3,"preces":7,"dargaka_rinda":702.78}
+
+      3152
+{"nr":103152,"klients":"K0115","rindas":3,"preces":11,"dargaka_rinda":1111}
+
+      3204
+{"nr":103204,"klients":"K0579","rindas":3,"preces":9,"dargaka_rinda":339.21}
+
+      3235
+{"nr":103235,"klients":"K0723","rindas":5,"preces":11,"dargaka_rinda":1549.56}
+
+      3294
+{"nr":103294,"klients":"K0283","rindas":5,"preces":15,"dargaka_rinda":1190.8}
+
+      3317
+{"nr":103317,"klients":"K0267","rindas":5,"preces":14,"dargaka_rinda":1444.56}
+
+      3331
+{"nr":103331,"klients":"K0739","rindas":4,"preces":8,"dargaka_rinda":1385.76}
+
+      3493
+{"nr":103493,"klients":"K0699","rindas":2,"preces":6,"dargaka_rinda":1143.27}
+
+      3498
+{"nr":103498,"klients":"K0091","rindas":4,"preces":10,"dargaka_rinda":243.39}
+
+      3574
+{"nr":103574,"klients":"K0347","rindas":4,"preces":10,"dargaka_rinda":405.52}
+
+      3586
+{"nr":103586,"klients":"K0547","rindas":3,"preces":9,"dargaka_rinda":1036.17}
+
+      3617
+{"nr":103617,"klients":"K0283","rindas":2,"preces":3,"dargaka_rinda":336.99}
+
+      3664
+{"nr":103664,"klients":"K0235","rindas":4,"preces":9,"dargaka_rinda":1096.02}
+
+      3671
+{"nr":103671,"klients":"K0411","rindas":4,"preces":11,"dargaka_rinda":1070.82}
+
+      3719
+{"nr":103719,"klients":"K0307","rindas":5,"preces":11,"dargaka_rinda":1427.76}
+
+      3723
+{"nr":103723,"klients":"K0155","rindas":1,"preces":3,"dargaka_rinda":1152.72}
+
+
+        ID
+----------
+KOPSAVILKUMS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      3724
+{"nr":103724,"klients":"K0435","rindas":2,"preces":5,"dargaka_rinda":1127.52}
+
+      3745
+{"nr":103745,"klients":"K0523","rindas":3,"preces":4,"dargaka_rinda":688.68}
+
+      3810
+{"nr":103810,"klients":"K0355","rindas":1,"preces":4,"dargaka_rinda":464.88}
+
+      3812
+{"nr":103812,"klients":"K0259","rindas":1,"preces":3,"dargaka_rinda":177.24}
+
+      3837
+{"nr":103837,"klients":"K0619","rindas":2,"preces":3,"dargaka_rinda":263.94}
+
+      3854
+{"nr":103854,"klients":"K0587","rindas":5,"preces":10,"dargaka_rinda":1058.22}
+
+      3910
+{"nr":103910,"klients":"K0299","rindas":3,"preces":10,"dargaka_rinda":1406.76}
+
+      3912
+{"nr":103912,"klients":"K0395","rindas":5,"preces":13,"dargaka_rinda":1373.16}
+
+      3987
+{"nr":103987,"klients":"K0139","rindas":4,"preces":9,"dargaka_rinda":905.7}
+
+      4016
+{"nr":104016,"klients":"K0171","rindas":3,"preces":6,"dargaka_rinda":536.28}
+
+      4018
+{"nr":104018,"klients":"K0051","rindas":5,"preces":10,"dargaka_rinda":949.8}
+
+      4040
+{"nr":104040,"klients":"K0067","rindas":2,"preces":7,"dargaka_rinda":1199.2}
+
+      4056
+{"nr":104056,"klients":"K0739","rindas":4,"preces":8,"dargaka_rinda":712.23}
+
+      4063
+{"nr":104063,"klients":"K0203","rindas":4,"preces":10,"dargaka_rinda":668.13}
+
+      4099
+{"nr":104099,"klients":"K0595","rindas":1,"preces":1,"dargaka_rinda":315.55}
+
+      4137
+{"nr":104137,"klients":"K0371","rindas":1,"preces":3,"dargaka_rinda":332.91}
+
+      4138
+{"nr":104138,"klients":"K0315","rindas":4,"preces":9,"dargaka_rinda":781.64}
+
+      4139
+{"nr":104139,"klients":"K0595","rindas":4,"preces":10,"dargaka_rinda":1102.32}
+
+      4158
+{"nr":104158,"klients":"K0731","rindas":1,"preces":4,"dargaka_rinda":464.88}
+
+      4160
+{"nr":104160,"klients":"K0547","rindas":2,"preces":3,"dargaka_rinda":301.74}
+
+      4176
+{"nr":104176,"klients":"K0611","rindas":2,"preces":7,"dargaka_rinda":718.53}
+
+      4229
+{"nr":104229,"klients":"K0275","rindas":2,"preces":5,"dargaka_rinda":1461.36}
+
+      4234
+{"nr":104234,"klients":"K0171","rindas":2,"preces":4,"dargaka_rinda":617.73}
+
+      4260
+{"nr":104260,"klients":"K0755","rindas":5,"preces":11,"dargaka_rinda":441.22}
+
+      4271
+{"nr":104271,"klients":"K0595","rindas":4,"preces":15,"dargaka_rinda":1431.96}
+
+      4347
+{"nr":104347,"klients":"K0243","rindas":1,"preces":4,"dargaka_rinda":452.28}
+
+      4474
+{"nr":104474,"klients":"K0467","rindas":4,"preces":9,"dargaka_rinda":941.24}
+
+      4519
+{"nr":104519,"klients":"K0155","rindas":3,"preces":9,"dargaka_rinda":696.48}
+
+      4611
+{"nr":104611,"klients":"K0291","rindas":4,"preces":10,"dargaka_rinda":605.13}
+
+      4648
+{"nr":104648,"klients":"K0155","rindas":2,"preces":5,"dargaka_rinda":474.82}
+
+      4672
+{"nr":104672,"klients":"K0323","rindas":3,"preces":6,"dargaka_rinda":845.85}
+
+      4720
+{"nr":104720,"klients":"K0467","rindas":2,"preces":4,"dargaka_rinda":620.88}
+
+      4736
+{"nr":104736,"klients":"K0635","rindas":5,"preces":14,"dargaka_rinda":1360.56}
+
+      4797
+{"nr":104797,"klients":"K0131","rindas":2,"preces":5,"dargaka_rinda":351.81}
+
+      4818
+{"nr":104818,"klients":"K0075","rindas":5,"preces":12,"dargaka_rinda":1052.2}
+
+      4845
+{"nr":104845,"klients":"K0387","rindas":2,"preces":8,"dargaka_rinda":1452.96}
+
+      4900
+{"nr":104900,"klients":"K0003","rindas":5,"preces":8,"dargaka_rinda":540.48}
+
+      4944
+{"nr":104944,"klients":"K0211","rindas":5,"preces":13,"dargaka_rinda":1064.8}
+
+      4968
+{"nr":104968,"klients":"K0387","rindas":5,"preces":12,"dargaka_rinda":1266.4}
+
+      4983
+{"nr":104983,"klients":"K0483","rindas":4,"preces":10,"dargaka_rinda":1136.2}
+
+      4987
+{"nr":104987,"klients":"K0443","rindas":2,"preces":4,"dargaka_rinda":530.3}
+
+      4993
+{"nr":104993,"klients":"K0163","rindas":1,"preces":1,"dargaka_rinda":30.73}
+
+
+172 rows selected.
+
+SQL> 
+SQL> -- [JQ2] (atbilst Q2) JSON_QUERY ar filtru atgriež tikai atbilstošos masīva elementus, JSON_EXISTS atlasa dokumentus.
+SQL> select pj.ID,
+  2         JSON_QUERY(pj.DOK, '$.rindas[*]?(@.daudzums == 4)' RETURNING varchar2(4000) WITH ARRAY WRAPPER) rindas
+  3  from PASUTIJUMI_JSON pj
+  4  where JSON_EXISTS(pj.DOK, '$?(@.statuss == "piegādāts" && exists(@.rindas[*]?(@.daudzums == 4)))')
+  5  order by pj.ID;
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1
+[{"produkts":"P0040","daudzums":4,"cena":391.59}]
+
+         3
+[{"produkts":"P0013","daudzums":4,"cena":238.46},{"produkts":"P0281","daudzums":4,"cena":23.38}]
+
+         6
+[{"produkts":"P0183","daudzums":4,"cena":202.76}]
+
+         9
+[{"produkts":"P0145","daudzums":4,"cena":369.54}]
+
+        14
+[{"produkts":"P0027","daudzums":4,"cena":156.12}]
+
+        17
+[{"produkts":"P0181","daudzums":4,"cena":44.38},{"produkts":"P0170","daudzums":4,"cena":364.29}]
+
+        19
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+        21
+[{"produkts":"P0243","daudzums":4,"cena":190.16}]
+
+        30
+[{"produkts":"P0163","daudzums":4,"cena":206.96},{"produkts":"P0093","daudzums":4,"cena":221.66},{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+        32
+[{"produkts":"P0106","daudzums":4,"cena":60.13},{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+        36
+[{"produkts":"P0187","daudzums":4,"cena":122.52},{"produkts":"P0290","daudzums":4,"cena":339.09}]
+
+        37
+[{"produkts":"P0112","daudzums":4,"cena":138.27},{"produkts":"P0035","daudzums":4,"cena":392.64}]
+
+        45
+[{"produkts":"P0052","daudzums":4,"cena":150.87},{"produkts":"P0183","daudzums":4,"cena":202.76}]
+
+        59
+[{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+        67
+[{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+        69
+[{"produkts":"P0293","daudzums":4,"cena":179.66}]
+
+        71
+[{"produkts":"P0069","daudzums":4,"cena":306.1}]
+
+        74
+[{"produkts":"P0134","daudzums":4,"cena":292.45}]
+
+        80
+[{"produkts":"P0053","daudzums":4,"cena":230.06}]
+
+        85
+[{"produkts":"P0218","daudzums":4,"cena":195.41}]
+
+        86
+[{"produkts":"P0099","daudzums":4,"cena":299.8},{"produkts":"P0017","daudzums":4,"cena":158.22}]
+
+        89
+[{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+        91
+[{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+       100
+[{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+       103
+[{"produkts":"P0175","daudzums":4,"cena":363.24}]
+
+       110
+[{"produkts":"P0257","daudzums":4,"cena":107.82}]
+
+       113
+[{"produkts":"P0096","daudzums":4,"cena":62.23}]
+
+       116
+[{"produkts":"P0014","daudzums":4,"cena":317.65}]
+
+       118
+[{"produkts":"P0134","daudzums":4,"cena":292.45},{"produkts":"P0106","daudzums":4,"cena":60.13}]
+
+       119
+[{"produkts":"P0149","daudzums":4,"cena":289.3},{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+       124
+[{"produkts":"P0091","daudzums":4,"cena":63.28}]
+
+       135
+[{"produkts":"P0264","daudzums":4,"cena":265.15},{"produkts":"P0066","daudzums":4,"cena":68.53}]
+
+       145
+[{"produkts":"P0212","daudzums":4,"cena":117.27}]
+
+       147
+[{"produkts":"P0253","daudzums":4,"cena":188.06}]
+
+       149
+[{"produkts":"P0159","daudzums":4,"cena":287.2},{"produkts":"P0155","daudzums":4,"cena":367.44}]
+
+       152
+[{"produkts":"P0251","daudzums":4,"cena":29.68}]
+
+       159
+[{"produkts":"P0235","daudzums":4,"cena":350.64}]
+
+       161
+[{"produkts":"P0061","daudzums":4,"cena":69.58}]
+
+       164
+[{"produkts":"P0175","daudzums":4,"cena":363.24}]
+
+       168
+[{"produkts":"P0289","daudzums":4,"cena":259.9}]
+
+       170
+[{"produkts":"P0220","daudzums":4,"cena":353.79}]
+
+       173
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+       184
+[{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+       189
+[{"produkts":"P0151","daudzums":4,"cena":50.68}]
+
+       198
+[{"produkts":"P0097","daudzums":4,"cena":141.42},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+       204
+[{"produkts":"P0173","daudzums":4,"cena":204.86},{"produkts":"P0117","daudzums":4,"cena":137.22}]
+
+       206
+[{"produkts":"P0106","daudzums":4,"cena":60.13}]
+
+       211
+[{"produkts":"P0077","daudzums":4,"cena":145.62},{"produkts":"P0063","daudzums":4,"cena":227.96},{"produkts":"P0089","daudzums":4,"cena":301.9}]
+
+       218
+[{"produkts":"P0098","daudzums":4,"cena":220.61},{"produkts":"P0237","daudzums":4,"cena":112.02}]
+
+       220
+[{"produkts":"P0139","daudzums":4,"cena":291.4}]
+
+       224
+[{"produkts":"P0218","daudzums":4,"cena":195.41}]
+
+       225
+[{"produkts":"P0030","daudzums":4,"cena":393.69},{"produkts":"P0075","daudzums":4,"cena":384.24},{"produkts":"P0113","daudzums":4,"cena":217.46}]
+
+       228
+[{"produkts":"P0213","daudzums":4,"cena":196.46}]
+
+       230
+[{"produkts":"P0226","daudzums":4,"cena":34.93},{"produkts":"P0299","daudzums":4,"cena":257.8}]
+
+       232
+[{"produkts":"P0126","daudzums":4,"cena":55.93}]
+
+       241
+[{"produkts":"P0044","daudzums":4,"cena":311.35}]
+
+       245
+[{"produkts":"P0109","daudzums":4,"cena":297.7}]
+
+       247
+[{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+       255
+[{"produkts":"P0100","daudzums":4,"cena":378.99}]
+
+       257
+[{"produkts":"P0046","daudzums":4,"cena":72.73}]
+
+       258
+[{"produkts":"P0022","daudzums":4,"cena":157.17}]
+
+       267
+[{"produkts":"P0121","daudzums":4,"cena":56.98}]
+
+       275
+[{"produkts":"P0083","daudzums":4,"cena":223.76},{"produkts":"P0085","daudzums":4,"cena":382.14}]
+
+       276
+[{"produkts":"P0127","daudzums":4,"cena":135.12},{"produkts":"P0079","daudzums":4,"cena":304}]
+
+       278
+[{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       280
+[{"produkts":"P0266","daudzums":4,"cena":26.53},{"produkts":"P0282","daudzums":4,"cena":102.57}]
+
+       281
+[{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+       285
+[{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+       286
+[{"produkts":"P0193","daudzums":4,"cena":200.66}]
+
+       293
+[{"produkts":"P0129","daudzums":4,"cena":293.5}]
+
+       295
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+       301
+[{"produkts":"P0031","daudzums":4,"cena":75.88}]
+
+       304
+[{"produkts":"P0111","daudzums":4,"cena":59.08}]
+
+       305
+[{"produkts":"P0038","daudzums":4,"cena":233.21}]
+
+       310
+[{"produkts":"P0292","daudzums":4,"cena":100.47},{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+       318
+[{"produkts":"P0038","daudzums":4,"cena":233.21}]
+
+       320
+[{"produkts":"P0247","daudzums":4,"cena":109.92}]
+
+       327
+[{"produkts":"P0062","daudzums":4,"cena":148.77},{"produkts":"P0297","daudzums":4,"cena":99.42}]
+
+       328
+[{"produkts":"P0139","daudzums":4,"cena":291.4}]
+
+       334
+[{"produkts":"P0016","daudzums":4,"cena":79.03}]
+
+       337
+[{"produkts":"P0021","daudzums":4,"cena":77.98},{"produkts":"P0006","daudzums":4,"cena":81.13},{"produkts":"P0076","daudzums":4,"cena":66.43}]
+
+       351
+[{"produkts":"P0001","daudzums":4,"cena":82.18}]
+
+       354
+[{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+       360
+[{"produkts":"P0223","daudzums":4,"cena":194.36}]
+
+       361
+[{"produkts":"P0114","daudzums":4,"cena":296.65}]
+
+       362
+[{"produkts":"P0239","daudzums":4,"cena":270.4}]
+
+       370
+[{"produkts":"P0052","daudzums":4,"cena":150.87}]
+
+       372
+[{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+       375
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+       381
+[{"produkts":"P0205","daudzums":4,"cena":356.94}]
+
+       386
+[{"produkts":"P0012","daudzums":4,"cena":159.27},{"produkts":"P0249","daudzums":4,"cena":268.3}]
+
+       387
+[{"produkts":"P0245","daudzums":4,"cena":348.54}]
+
+       395
+[{"produkts":"P0166","daudzums":4,"cena":47.53},{"produkts":"P0026","daudzums":4,"cena":76.93}]
+
+       396
+[{"produkts":"P0273","daudzums":4,"cena":183.86}]
+
+       397
+[{"produkts":"P0075","daudzums":4,"cena":384.24}]
+
+       410
+[{"produkts":"P0027","daudzums":4,"cena":156.12}]
+
+       411
+[{"produkts":"P0202","daudzums":4,"cena":119.37}]
+
+       423
+[{"produkts":"P0140","daudzums":4,"cena":370.59}]
+
+       430
+[{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+       433
+[{"produkts":"P0126","daudzums":4,"cena":55.93},{"produkts":"P0044","daudzums":4,"cena":311.35}]
+
+       434
+[{"produkts":"P0130","daudzums":4,"cena":372.69}]
+
+       437
+[{"produkts":"P0220","daudzums":4,"cena":353.79},{"produkts":"P0156","daudzums":4,"cena":49.63},{"produkts":"P0202","daudzums":4,"cena":119.37}]
+
+       438
+[{"produkts":"P0157","daudzums":4,"cena":128.82},{"produkts":"P0170","daudzums":4,"cena":364.29}]
+
+       444
+[{"produkts":"P0094","daudzums":4,"cena":300.85}]
+
+       449
+[{"produkts":"P0077","daudzums":4,"cena":145.62}]
+
+       454
+[{"produkts":"P0102","daudzums":4,"cena":140.37},{"produkts":"P0204","daudzums":4,"cena":277.75}]
+
+       459
+[{"produkts":"P0129","daudzums":4,"cena":293.5},{"produkts":"P0118","daudzums":4,"cena":216.41},{"produkts":"P0265","daudzums":4,"cena":344.34},{"produkts":"P0237","daudzums":4,"cena":112.02}]
+
+       478
+[{"produkts":"P0095","daudzums":4,"cena":380.04},{"produkts":"P0146","daudzums":4,"cena":51.73},{"produkts":"P0251","daudzums":4,"cena":29.68}]
+
+       492
+[{"produkts":"P0141","daudzums":4,"cena":52.78}]
+
+       494
+[{"produkts":"P0197","daudzums":4,"cena":120.42}]
+
+       499
+[{"produkts":"P0092","daudzums":4,"cena":142.47}]
+
+       500
+[{"produkts":"P0300","daudzums":4,"cena":336.99}]
+
+       503
+[{"produkts":"P0235","daudzums":4,"cena":350.64}]
+
+       510
+[{"produkts":"P0168","daudzums":4,"cena":205.91}]
+
+       513
+[{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+       515
+[{"produkts":"P0179","daudzums":4,"cena":283}]
+
+       519
+[{"produkts":"P0234","daudzums":4,"cena":271.45}]
+
+       522
+[{"produkts":"P0047","daudzums":4,"cena":151.92},{"produkts":"P0063","daudzums":4,"cena":227.96}]
+
+       529
+[{"produkts":"P0299","daudzums":4,"cena":257.8}]
+
+       531
+[{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+       549
+[{"produkts":"P0124","daudzums":4,"cena":294.55}]
+
+       552
+[{"produkts":"P0255","daudzums":4,"cena":346.44},{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+       557
+[{"produkts":"P0114","daudzums":4,"cena":296.65}]
+
+       558
+[{"produkts":"P0284","daudzums":4,"cena":260.95}]
+
+       559
+[{"produkts":"P0276","daudzums":4,"cena":24.43}]
+
+       570
+[{"produkts":"P0102","daudzums":4,"cena":140.37}]
+
+       573
+[{"produkts":"P0300","daudzums":4,"cena":336.99},{"produkts":"P0155","daudzums":4,"cena":367.44},{"produkts":"P0176","daudzums":4,"cena":45.43}]
+
+       575
+[{"produkts":"P0182","daudzums":4,"cena":123.57}]
+
+       578
+[{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+       579
+[{"produkts":"P0243","daudzums":4,"cena":190.16},{"produkts":"P0152","daudzums":4,"cena":129.87}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       580
+[{"produkts":"P0063","daudzums":4,"cena":227.96}]
+
+       591
+[{"produkts":"P0131","daudzums":4,"cena":54.88},{"produkts":"P0179","daudzums":4,"cena":283}]
+
+       592
+[{"produkts":"P0029","daudzums":4,"cena":314.5}]
+
+       593
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+       599
+[{"produkts":"P0281","daudzums":4,"cena":23.38}]
+
+       607
+[{"produkts":"P0268","daudzums":4,"cena":184.91},{"produkts":"P0211","daudzums":4,"cena":38.08},{"produkts":"P0225","daudzums":4,"cena":352.74}]
+
+       613
+[{"produkts":"P0280","daudzums":4,"cena":341.19}]
+
+       614
+[{"produkts":"P0187","daudzums":4,"cena":122.52},{"produkts":"P0014","daudzums":4,"cena":317.65}]
+
+       615
+[{"produkts":"P0014","daudzums":4,"cena":317.65},{"produkts":"P0280","daudzums":4,"cena":341.19}]
+
+       617
+[{"produkts":"P0234","daudzums":4,"cena":271.45}]
+
+       621
+[{"produkts":"P0008","daudzums":4,"cena":239.51},{"produkts":"P0196","daudzums":4,"cena":41.23}]
+
+       625
+[{"produkts":"P0103","daudzums":4,"cena":219.56},{"produkts":"P0233","daudzums":4,"cena":192.26},{"produkts":"P0274","daudzums":4,"cena":263.05}]
+
+       629
+[{"produkts":"P0008","daudzums":4,"cena":239.51},{"produkts":"P0049","daudzums":4,"cena":310.3}]
+
+       633
+[{"produkts":"P0280","daudzums":4,"cena":341.19}]
+
+       635
+[{"produkts":"P0087","daudzums":4,"cena":143.52},{"produkts":"P0038","daudzums":4,"cena":233.21}]
+
+       639
+[{"produkts":"P0260","daudzums":4,"cena":345.39},{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+       649
+[{"produkts":"P0092","daudzums":4,"cena":142.47}]
+
+       651
+[{"produkts":"P0180","daudzums":4,"cena":362.19},{"produkts":"P0075","daudzums":4,"cena":384.24}]
+
+       653
+[{"produkts":"P0026","daudzums":4,"cena":76.93}]
+
+       655
+[{"produkts":"P0250","daudzums":4,"cena":347.49},{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+       658
+[{"produkts":"P0126","daudzums":4,"cena":55.93},{"produkts":"P0210","daudzums":4,"cena":355.89}]
+
+       661
+[{"produkts":"P0161","daudzums":4,"cena":48.58}]
+
+       667
+[{"produkts":"P0293","daudzums":4,"cena":179.66}]
+
+       668
+[{"produkts":"P0001","daudzums":4,"cena":82.18}]
+
+       669
+[{"produkts":"P0016","daudzums":4,"cena":79.03},{"produkts":"P0265","daudzums":4,"cena":344.34}]
+
+       673
+[{"produkts":"P0208","daudzums":4,"cena":197.51}]
+
+       674
+[{"produkts":"P0010","daudzums":4,"cena":397.89}]
+
+       680
+[{"produkts":"P0230","daudzums":4,"cena":351.69}]
+
+       682
+[{"produkts":"P0274","daudzums":4,"cena":263.05}]
+
+       686
+[{"produkts":"P0243","daudzums":4,"cena":190.16}]
+
+       688
+[{"produkts":"P0001","daudzums":4,"cena":82.18}]
+
+       693
+[{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+       704
+[{"produkts":"P0097","daudzums":4,"cena":141.42},{"produkts":"P0057","daudzums":4,"cena":149.82},{"produkts":"P0031","daudzums":4,"cena":75.88}]
+
+       706
+[{"produkts":"P0209","daudzums":4,"cena":276.7},{"produkts":"P0214","daudzums":4,"cena":275.65}]
+
+       711
+[{"produkts":"P0251","daudzums":4,"cena":29.68},{"produkts":"P0257","daudzums":4,"cena":107.82}]
+
+       712
+[{"produkts":"P0199","daudzums":4,"cena":278.8}]
+
+       717
+[{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+       721
+[{"produkts":"P0071","daudzums":4,"cena":67.48}]
+
+       722
+[{"produkts":"P0210","daudzums":4,"cena":355.89}]
+
+       727
+[{"produkts":"P0052","daudzums":4,"cena":150.87}]
+
+       734
+[{"produkts":"P0145","daudzums":4,"cena":369.54},{"produkts":"P0291","daudzums":4,"cena":21.28}]
+
+       741
+[{"produkts":"P0284","daudzums":4,"cena":260.95},{"produkts":"P0121","daudzums":4,"cena":56.98}]
+
+       742
+[{"produkts":"P0187","daudzums":4,"cena":122.52}]
+
+       748
+[{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+       750
+[{"produkts":"P0016","daudzums":4,"cena":79.03}]
+
+       760
+[{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+       762
+[{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0112","daudzums":4,"cena":138.27},{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+       765
+[{"produkts":"P0015","daudzums":4,"cena":396.84}]
+
+       770
+[{"produkts":"P0052","daudzums":4,"cena":150.87}]
+
+       771
+[{"produkts":"P0097","daudzums":4,"cena":141.42}]
+
+       775
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+       782
+[{"produkts":"P0108","daudzums":4,"cena":218.51}]
+
+       784
+[{"produkts":"P0245","daudzums":4,"cena":348.54},{"produkts":"P0003","daudzums":4,"cena":240.56}]
+
+       790
+[{"produkts":"P0129","daudzums":4,"cena":293.5}]
+
+       795
+[{"produkts":"P0130","daudzums":4,"cena":372.69}]
+
+       799
+[{"produkts":"P0294","daudzums":4,"cena":258.85}]
+
+       801
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+       804
+[{"produkts":"P0057","daudzums":4,"cena":149.82}]
+
+       808
+[{"produkts":"P0039","daudzums":4,"cena":312.4}]
+
+       809
+[{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+       811
+[{"produkts":"P0145","daudzums":4,"cena":369.54}]
+
+       815
+[{"produkts":"P0096","daudzums":4,"cena":62.23},{"produkts":"P0267","daudzums":4,"cena":105.72}]
+
+       818
+[{"produkts":"P0032","daudzums":4,"cena":155.07}]
+
+       819
+[{"produkts":"P0255","daudzums":4,"cena":346.44}]
+
+       820
+[{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       825
+[{"produkts":"P0156","daudzums":4,"cena":49.63}]
+
+       826
+[{"produkts":"P0228","daudzums":4,"cena":193.31}]
+
+       830
+[{"produkts":"P0133","daudzums":4,"cena":213.26},{"produkts":"P0243","daudzums":4,"cena":190.16}]
+
+       835
+[{"produkts":"P0275","daudzums":4,"cena":342.24}]
+
+       839
+[{"produkts":"P0072","daudzums":4,"cena":146.67},{"produkts":"P0194","daudzums":4,"cena":279.85}]
+
+       841
+[{"produkts":"P0188","daudzums":4,"cena":201.71}]
+
+       843
+[{"produkts":"P0124","daudzums":4,"cena":294.55}]
+
+       846
+[{"produkts":"P0035","daudzums":4,"cena":392.64}]
+
+       849
+[{"produkts":"P0257","daudzums":4,"cena":107.82}]
+
+       851
+[{"produkts":"P0287","daudzums":4,"cena":101.52}]
+
+       852
+[{"produkts":"P0079","daudzums":4,"cena":304}]
+
+       857
+[{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+       858
+[{"produkts":"P0189","daudzums":4,"cena":280.9}]
+
+       859
+[{"produkts":"P0092","daudzums":4,"cena":142.47},{"produkts":"P0207","daudzums":4,"cena":118.32},{"produkts":"P0154","daudzums":4,"cena":288.25},{"produkts":"P0111","daudzums":4,"cena":59.08}]
+
+       860
+[{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+       861
+[{"produkts":"P0114","daudzums":4,"cena":296.65}]
+
+       863
+[{"produkts":"P0228","daudzums":4,"cena":193.31},{"produkts":"P0293","daudzums":4,"cena":179.66}]
+
+       873
+[{"produkts":"P0287","daudzums":4,"cena":101.52}]
+
+       879
+[{"produkts":"P0038","daudzums":4,"cena":233.21},{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+       899
+[{"produkts":"P0049","daudzums":4,"cena":310.3},{"produkts":"P0195","daudzums":4,"cena":359.04}]
+
+       900
+[{"produkts":"P0186","daudzums":4,"cena":43.33},{"produkts":"P0055","daudzums":4,"cena":388.44},{"produkts":"P0055","daudzums":4,"cena":388.44}]
+
+       903
+[{"produkts":"P0212","daudzums":4,"cena":117.27}]
+
+       909
+[{"produkts":"P0110","daudzums":4,"cena":376.89}]
+
+       917
+[{"produkts":"P0245","daudzums":4,"cena":348.54}]
+
+       930
+[{"produkts":"P0276","daudzums":4,"cena":24.43}]
+
+       931
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+       933
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+       935
+[{"produkts":"P0084","daudzums":4,"cena":302.95},{"produkts":"P0256","daudzums":4,"cena":28.63}]
+
+       940
+[{"produkts":"P0059","daudzums":4,"cena":308.2}]
+
+       942
+[{"produkts":"P0025","daudzums":4,"cena":394.74},{"produkts":"P0141","daudzums":4,"cena":52.78}]
+
+       943
+[{"produkts":"P0066","daudzums":4,"cena":68.53}]
+
+       965
+[{"produkts":"P0161","daudzums":4,"cena":48.58}]
+
+       969
+[{"produkts":"P0205","daudzums":4,"cena":356.94}]
+
+       971
+[{"produkts":"P0015","daudzums":4,"cena":396.84},{"produkts":"P0141","daudzums":4,"cena":52.78}]
+
+       973
+[{"produkts":"P0122","daudzums":4,"cena":136.17}]
+
+       974
+[{"produkts":"P0134","daudzums":4,"cena":292.45}]
+
+       976
+[{"produkts":"P0237","daudzums":4,"cena":112.02},{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+       979
+[{"produkts":"P0295","daudzums":4,"cena":338.04}]
+
+       981
+[{"produkts":"P0130","daudzums":4,"cena":372.69}]
+
+       988
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+       995
+[{"produkts":"P0040","daudzums":4,"cena":391.59},{"produkts":"P0076","daudzums":4,"cena":66.43}]
+
+      1001
+[{"produkts":"P0275","daudzums":4,"cena":342.24},{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+      1002
+[{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      1003
+[{"produkts":"P0081","daudzums":4,"cena":65.38},{"produkts":"P0293","daudzums":4,"cena":179.66},{"produkts":"P0131","daudzums":4,"cena":54.88}]
+
+      1007
+[{"produkts":"P0177","daudzums":4,"cena":124.62}]
+
+      1009
+[{"produkts":"P0003","daudzums":4,"cena":240.56}]
+
+      1012
+[{"produkts":"P0147","daudzums":4,"cena":130.92}]
+
+      1016
+[{"produkts":"P0143","daudzums":4,"cena":211.16},{"produkts":"P0032","daudzums":4,"cena":155.07},{"produkts":"P0032","daudzums":4,"cena":155.07}]
+
+      1023
+[{"produkts":"P0149","daudzums":4,"cena":289.3}]
+
+      1029
+[{"produkts":"P0267","daudzums":4,"cena":105.72},{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+      1033
+[{"produkts":"P0017","daudzums":4,"cena":158.22},{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      1035
+[{"produkts":"P0054","daudzums":4,"cena":309.25}]
+
+      1036
+[{"produkts":"P0032","daudzums":4,"cena":155.07}]
+
+      1041
+[{"produkts":"P0216","daudzums":4,"cena":37.03}]
+
+      1042
+[{"produkts":"P0246","daudzums":4,"cena":30.73},{"produkts":"P0299","daudzums":4,"cena":257.8}]
+
+      1043
+[{"produkts":"P0227","daudzums":4,"cena":114.12}]
+
+      1064
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      1067
+[{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+      1068
+[{"produkts":"P0094","daudzums":4,"cena":300.85}]
+
+      1075
+[{"produkts":"P0014","daudzums":4,"cena":317.65},{"produkts":"P0100","daudzums":4,"cena":378.99}]
+
+      1082
+[{"produkts":"P0041","daudzums":4,"cena":73.78},{"produkts":"P0055","daudzums":4,"cena":388.44}]
+
+      1094
+[{"produkts":"P0163","daudzums":4,"cena":206.96}]
+
+      1096
+[{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+      1100
+[{"produkts":"P0114","daudzums":4,"cena":296.65},{"produkts":"P0089","daudzums":4,"cena":301.9}]
+
+      1105
+[{"produkts":"P0189","daudzums":4,"cena":280.9},{"produkts":"P0138","daudzums":4,"cena":212.21}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1115
+[{"produkts":"P0226","daudzums":4,"cena":34.93},{"produkts":"P0114","daudzums":4,"cena":296.65}]
+
+      1119
+[{"produkts":"P0211","daudzums":4,"cena":38.08}]
+
+      1124
+[{"produkts":"P0200","daudzums":4,"cena":357.99}]
+
+      1126
+[{"produkts":"P0062","daudzums":4,"cena":148.77}]
+
+      1130
+[{"produkts":"P0264","daudzums":4,"cena":265.15}]
+
+      1139
+[{"produkts":"P0277","daudzums":4,"cena":103.62}]
+
+      1141
+[{"produkts":"P0230","daudzums":4,"cena":351.69}]
+
+      1145
+[{"produkts":"P0047","daudzums":4,"cena":151.92}]
+
+      1149
+[{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+      1150
+[{"produkts":"P0191","daudzums":4,"cena":42.28},{"produkts":"P0066","daudzums":4,"cena":68.53},{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+      1153
+[{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+      1156
+[{"produkts":"P0256","daudzums":4,"cena":28.63}]
+
+      1160
+[{"produkts":"P0267","daudzums":4,"cena":105.72}]
+
+      1161
+[{"produkts":"P0003","daudzums":4,"cena":240.56}]
+
+      1186
+[{"produkts":"P0198","daudzums":4,"cena":199.61}]
+
+      1191
+[{"produkts":"P0127","daudzums":4,"cena":135.12}]
+
+      1194
+[{"produkts":"P0101","daudzums":4,"cena":61.18}]
+
+      1197
+[{"produkts":"P0069","daudzums":4,"cena":306.1},{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+      1202
+[{"produkts":"P0157","daudzums":4,"cena":128.82},{"produkts":"P0107","daudzums":4,"cena":139.32}]
+
+      1216
+[{"produkts":"P0265","daudzums":4,"cena":344.34},{"produkts":"P0209","daudzums":4,"cena":276.7}]
+
+      1218
+[{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      1222
+[{"produkts":"P0166","daudzums":4,"cena":47.53},{"produkts":"P0166","daudzums":4,"cena":47.53}]
+
+      1223
+[{"produkts":"P0300","daudzums":4,"cena":336.99},{"produkts":"P0253","daudzums":4,"cena":188.06}]
+
+      1226
+[{"produkts":"P0028","daudzums":4,"cena":235.31},{"produkts":"P0047","daudzums":4,"cena":151.92}]
+
+      1233
+[{"produkts":"P0297","daudzums":4,"cena":99.42}]
+
+      1234
+[{"produkts":"P0272","daudzums":4,"cena":104.67}]
+
+      1235
+[{"produkts":"P0192","daudzums":4,"cena":121.47},{"produkts":"P0017","daudzums":4,"cena":158.22},{"produkts":"P0245","daudzums":4,"cena":348.54}]
+
+      1236
+[{"produkts":"P0203","daudzums":4,"cena":198.56},{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      1241
+[{"produkts":"P0041","daudzums":4,"cena":73.78}]
+
+      1243
+[{"produkts":"P0079","daudzums":4,"cena":304}]
+
+      1244
+[{"produkts":"P0011","daudzums":4,"cena":80.08}]
+
+      1245
+[{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+      1250
+[{"produkts":"P0150","daudzums":4,"cena":368.49}]
+
+      1252
+[{"produkts":"P0297","daudzums":4,"cena":99.42},{"produkts":"P0247","daudzums":4,"cena":109.92},{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      1254
+[{"produkts":"P0182","daudzums":4,"cena":123.57}]
+
+      1264
+[{"produkts":"P0132","daudzums":4,"cena":134.07},{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      1267
+[{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      1269
+[{"produkts":"P0036","daudzums":4,"cena":74.83}]
+
+      1272
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      1277
+[{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+      1281
+[{"produkts":"P0157","daudzums":4,"cena":128.82}]
+
+      1287
+[{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+      1289
+[{"produkts":"P0208","daudzums":4,"cena":197.51}]
+
+      1292
+[{"produkts":"P0143","daudzums":4,"cena":211.16}]
+
+      1297
+[{"produkts":"P0226","daudzums":4,"cena":34.93},{"produkts":"P0154","daudzums":4,"cena":288.25}]
+
+      1298
+[{"produkts":"P0173","daudzums":4,"cena":204.86},{"produkts":"P0120","daudzums":4,"cena":374.79}]
+
+      1300
+[{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+      1303
+[{"produkts":"P0227","daudzums":4,"cena":114.12}]
+
+      1306
+[{"produkts":"P0061","daudzums":4,"cena":69.58}]
+
+      1313
+[{"produkts":"P0154","daudzums":4,"cena":288.25},{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+      1317
+[{"produkts":"P0236","daudzums":4,"cena":32.83},{"produkts":"P0054","daudzums":4,"cena":309.25}]
+
+      1319
+[{"produkts":"P0283","daudzums":4,"cena":181.76}]
+
+      1322
+[{"produkts":"P0011","daudzums":4,"cena":80.08},{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      1324
+[{"produkts":"P0018","daudzums":4,"cena":237.41}]
+
+      1331
+[{"produkts":"P0264","daudzums":4,"cena":265.15}]
+
+      1332
+[{"produkts":"P0186","daudzums":4,"cena":43.33}]
+
+      1333
+[{"produkts":"P0074","daudzums":4,"cena":305.05}]
+
+      1334
+[{"produkts":"P0159","daudzums":4,"cena":287.2},{"produkts":"P0181","daudzums":4,"cena":44.38},{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+      1339
+[{"produkts":"P0041","daudzums":4,"cena":73.78},{"produkts":"P0046","daudzums":4,"cena":72.73}]
+
+      1341
+[{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      1344
+[{"produkts":"P0025","daudzums":4,"cena":394.74},{"produkts":"P0015","daudzums":4,"cena":396.84}]
+
+      1349
+[{"produkts":"P0015","daudzums":4,"cena":396.84},{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      1351
+[{"produkts":"P0081","daudzums":4,"cena":65.38},{"produkts":"P0170","daudzums":4,"cena":364.29}]
+
+      1352
+[{"produkts":"P0012","daudzums":4,"cena":159.27}]
+
+      1355
+[{"produkts":"P0288","daudzums":4,"cena":180.71}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1356
+[{"produkts":"P0096","daudzums":4,"cena":62.23},{"produkts":"P0276","daudzums":4,"cena":24.43}]
+
+      1360
+[{"produkts":"P0280","daudzums":4,"cena":341.19}]
+
+      1361
+[{"produkts":"P0280","daudzums":4,"cena":341.19},{"produkts":"P0135","daudzums":4,"cena":371.64},{"produkts":"P0202","daudzums":4,"cena":119.37}]
+
+      1369
+[{"produkts":"P0275","daudzums":4,"cena":342.24},{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0289","daudzums":4,"cena":259.9}]
+
+      1372
+[{"produkts":"P0006","daudzums":4,"cena":81.13},{"produkts":"P0279","daudzums":4,"cena":262}]
+
+      1373
+[{"produkts":"P0208","daudzums":4,"cena":197.51}]
+
+      1379
+[{"produkts":"P0229","daudzums":4,"cena":272.5}]
+
+      1381
+[{"produkts":"P0270","daudzums":4,"cena":343.29},{"produkts":"P0068","daudzums":4,"cena":226.91}]
+
+      1392
+[{"produkts":"P0244","daudzums":4,"cena":269.35},{"produkts":"P0018","daudzums":4,"cena":237.41}]
+
+      1397
+[{"produkts":"P0120","daudzums":4,"cena":374.79}]
+
+      1403
+[{"produkts":"P0157","daudzums":4,"cena":128.82},{"produkts":"P0171","daudzums":4,"cena":46.48}]
+
+      1404
+[{"produkts":"P0298","daudzums":4,"cena":178.61},{"produkts":"P0278","daudzums":4,"cena":182.81},{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+      1406
+[{"produkts":"P0265","daudzums":4,"cena":344.34}]
+
+      1413
+[{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      1419
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      1422
+[{"produkts":"P0080","daudzums":4,"cena":383.19}]
+
+      1423
+[{"produkts":"P0261","daudzums":4,"cena":27.58}]
+
+      1428
+[{"produkts":"P0126","daudzums":4,"cena":55.93}]
+
+      1432
+[{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+      1435
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+      1441
+[{"produkts":"P0228","daudzums":4,"cena":193.31}]
+
+      1442
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      1444
+[{"produkts":"P0296","daudzums":4,"cena":20.23},{"produkts":"P0006","daudzums":4,"cena":81.13},{"produkts":"P0075","daudzums":4,"cena":384.24},{"produkts":"P0294","daudzums":4,"cena":258.85}]
+
+      1446
+[{"produkts":"P0178","daudzums":4,"cena":203.81}]
+
+      1450
+[{"produkts":"P0146","daudzums":4,"cena":51.73},{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0159","daudzums":4,"cena":287.2}]
+
+      1458
+[{"produkts":"P0274","daudzums":4,"cena":263.05},{"produkts":"P0115","daudzums":4,"cena":375.84}]
+
+      1459
+[{"produkts":"P0171","daudzums":4,"cena":46.48}]
+
+      1460
+[{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      1465
+[{"produkts":"P0195","daudzums":4,"cena":359.04},{"produkts":"P0036","daudzums":4,"cena":74.83}]
+
+      1472
+[{"produkts":"P0026","daudzums":4,"cena":76.93}]
+
+      1476
+[{"produkts":"P0199","daudzums":4,"cena":278.8},{"produkts":"P0281","daudzums":4,"cena":23.38},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      1479
+[{"produkts":"P0122","daudzums":4,"cena":136.17}]
+
+      1493
+[{"produkts":"P0088","daudzums":4,"cena":222.71}]
+
+      1498
+[{"produkts":"P0107","daudzums":4,"cena":139.32}]
+
+      1499
+[{"produkts":"P0051","daudzums":4,"cena":71.68}]
+
+      1504
+[{"produkts":"P0101","daudzums":4,"cena":61.18}]
+
+      1511
+[{"produkts":"P0178","daudzums":4,"cena":203.81},{"produkts":"P0163","daudzums":4,"cena":206.96}]
+
+      1517
+[{"produkts":"P0202","daudzums":4,"cena":119.37}]
+
+      1518
+[{"produkts":"P0200","daudzums":4,"cena":357.99}]
+
+      1519
+[{"produkts":"P0281","daudzums":4,"cena":23.38}]
+
+      1524
+[{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      1525
+[{"produkts":"P0248","daudzums":4,"cena":189.11}]
+
+      1531
+[{"produkts":"P0272","daudzums":4,"cena":104.67}]
+
+      1533
+[{"produkts":"P0288","daudzums":4,"cena":180.71},{"produkts":"P0111","daudzums":4,"cena":59.08}]
+
+      1534
+[{"produkts":"P0038","daudzums":4,"cena":233.21}]
+
+      1541
+[{"produkts":"P0105","daudzums":4,"cena":377.94},{"produkts":"P0119","daudzums":4,"cena":295.6}]
+
+      1544
+[{"produkts":"P0082","daudzums":4,"cena":144.57}]
+
+      1546
+[{"produkts":"P0175","daudzums":4,"cena":363.24},{"produkts":"P0171","daudzums":4,"cena":46.48},{"produkts":"P0248","daudzums":4,"cena":189.11}]
+
+      1549
+[{"produkts":"P0260","daudzums":4,"cena":345.39}]
+
+      1551
+[{"produkts":"P0121","daudzums":4,"cena":56.98}]
+
+      1552
+[{"produkts":"P0034","daudzums":4,"cena":313.45}]
+
+      1553
+[{"produkts":"P0167","daudzums":4,"cena":126.72},{"produkts":"P0147","daudzums":4,"cena":130.92}]
+
+      1555
+[{"produkts":"P0017","daudzums":4,"cena":158.22}]
+
+      1559
+[{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+      1567
+[{"produkts":"P0045","daudzums":4,"cena":390.54}]
+
+      1568
+[{"produkts":"P0116","daudzums":4,"cena":58.03}]
+
+      1588
+[{"produkts":"P0054","daudzums":4,"cena":309.25}]
+
+      1593
+[{"produkts":"P0098","daudzums":4,"cena":220.61},{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      1595
+[{"produkts":"P0293","daudzums":4,"cena":179.66}]
+
+      1596
+[{"produkts":"P0086","daudzums":4,"cena":64.33},{"produkts":"P0089","daudzums":4,"cena":301.9}]
+
+      1605
+[{"produkts":"P0066","daudzums":4,"cena":68.53}]
+
+      1607
+[{"produkts":"P0286","daudzums":4,"cena":22.33}]
+
+      1608
+[{"produkts":"P0122","daudzums":4,"cena":136.17}]
+
+      1609
+[{"produkts":"P0006","daudzums":4,"cena":81.13}]
+
+      1612
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1613
+[{"produkts":"P0113","daudzums":4,"cena":217.46}]
+
+      1615
+[{"produkts":"P0093","daudzums":4,"cena":221.66}]
+
+      1621
+[{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+      1625
+[{"produkts":"P0256","daudzums":4,"cena":28.63},{"produkts":"P0060","daudzums":4,"cena":387.39}]
+
+      1633
+[{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      1636
+[{"produkts":"P0108","daudzums":4,"cena":218.51}]
+
+      1643
+[{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+      1647
+[{"produkts":"P0224","daudzums":4,"cena":273.55},{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      1651
+[{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+      1653
+[{"produkts":"P0221","daudzums":4,"cena":35.98}]
+
+      1654
+[{"produkts":"P0219","daudzums":4,"cena":274.6}]
+
+      1655
+[{"produkts":"P0249","daudzums":4,"cena":268.3},{"produkts":"P0082","daudzums":4,"cena":144.57},{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      1656
+[{"produkts":"P0226","daudzums":4,"cena":34.93}]
+
+      1657
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      1658
+[{"produkts":"P0186","daudzums":4,"cena":43.33}]
+
+      1659
+[{"produkts":"P0113","daudzums":4,"cena":217.46}]
+
+      1666
+[{"produkts":"P0073","daudzums":4,"cena":225.86}]
+
+      1670
+[{"produkts":"P0234","daudzums":4,"cena":271.45}]
+
+      1671
+[{"produkts":"P0300","daudzums":4,"cena":336.99}]
+
+      1672
+[{"produkts":"P0259","daudzums":4,"cena":266.2}]
+
+      1683
+[{"produkts":"P0212","daudzums":4,"cena":117.27}]
+
+      1686
+[{"produkts":"P0089","daudzums":4,"cena":301.9},{"produkts":"P0066","daudzums":4,"cena":68.53}]
+
+      1694
+[{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+      1696
+[{"produkts":"P0041","daudzums":4,"cena":73.78}]
+
+      1703
+[{"produkts":"P0263","daudzums":4,"cena":185.96},{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      1706
+[{"produkts":"P0237","daudzums":4,"cena":112.02},{"produkts":"P0121","daudzums":4,"cena":56.98}]
+
+      1715
+[{"produkts":"P0208","daudzums":4,"cena":197.51}]
+
+      1720
+[{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      1729
+[{"produkts":"P0249","daudzums":4,"cena":268.3}]
+
+      1739
+[{"produkts":"P0022","daudzums":4,"cena":157.17},{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      1742
+[{"produkts":"P0064","daudzums":4,"cena":307.15},{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      1756
+[{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      1757
+[{"produkts":"P0238","daudzums":4,"cena":191.21}]
+
+      1759
+[{"produkts":"P0052","daudzums":4,"cena":150.87}]
+
+      1761
+[{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+      1765
+[{"produkts":"P0033","daudzums":4,"cena":234.26}]
+
+      1769
+[{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+      1774
+[{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+      1776
+[{"produkts":"P0097","daudzums":4,"cena":141.42}]
+
+      1781
+[{"produkts":"P0106","daudzums":4,"cena":60.13}]
+
+      1787
+[{"produkts":"P0194","daudzums":4,"cena":279.85}]
+
+      1792
+[{"produkts":"P0117","daudzums":4,"cena":137.22}]
+
+      1793
+[{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+      1797
+[{"produkts":"P0121","daudzums":4,"cena":56.98}]
+
+      1800
+[{"produkts":"P0041","daudzums":4,"cena":73.78},{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      1811
+[{"produkts":"P0045","daudzums":4,"cena":390.54}]
+
+      1813
+[{"produkts":"P0154","daudzums":4,"cena":288.25},{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      1819
+[{"produkts":"P0223","daudzums":4,"cena":194.36},{"produkts":"P0044","daudzums":4,"cena":311.35}]
+
+      1820
+[{"produkts":"P0250","daudzums":4,"cena":347.49}]
+
+      1824
+[{"produkts":"P0030","daudzums":4,"cena":393.69}]
+
+      1825
+[{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      1827
+[{"produkts":"P0186","daudzums":4,"cena":43.33}]
+
+      1837
+[{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+      1839
+[{"produkts":"P0116","daudzums":4,"cena":58.03},{"produkts":"P0209","daudzums":4,"cena":276.7}]
+
+      1841
+[{"produkts":"P0129","daudzums":4,"cena":293.5},{"produkts":"P0294","daudzums":4,"cena":258.85}]
+
+      1844
+[{"produkts":"P0296","daudzums":4,"cena":20.23}]
+
+      1846
+[{"produkts":"P0176","daudzums":4,"cena":45.43}]
+
+      1847
+[{"produkts":"P0282","daudzums":4,"cena":102.57}]
+
+      1849
+[{"produkts":"P0247","daudzums":4,"cena":109.92}]
+
+      1851
+[{"produkts":"P0129","daudzums":4,"cena":293.5}]
+
+      1853
+[{"produkts":"P0034","daudzums":4,"cena":313.45}]
+
+      1862
+[{"produkts":"P0215","daudzums":4,"cena":354.84}]
+
+      1868
+[{"produkts":"P0285","daudzums":4,"cena":340.14},{"produkts":"P0274","daudzums":4,"cena":263.05}]
+
+      1869
+[{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      1873
+[{"produkts":"P0190","daudzums":4,"cena":360.09},{"produkts":"P0088","daudzums":4,"cena":222.71}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      1874
+[{"produkts":"P0232","daudzums":4,"cena":113.07}]
+
+      1881
+[{"produkts":"P0283","daudzums":4,"cena":181.76},{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+      1886
+[{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+      1890
+[{"produkts":"P0004","daudzums":4,"cena":319.75}]
+
+      1895
+[{"produkts":"P0069","daudzums":4,"cena":306.1}]
+
+      1896
+[{"produkts":"P0234","daudzums":4,"cena":271.45},{"produkts":"P0148","daudzums":4,"cena":210.11},{"produkts":"P0006","daudzums":4,"cena":81.13}]
+
+      1898
+[{"produkts":"P0021","daudzums":4,"cena":77.98},{"produkts":"P0110","daudzums":4,"cena":376.89}]
+
+      1902
+[{"produkts":"P0222","daudzums":4,"cena":115.17}]
+
+      1910
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+      1920
+[{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+      1921
+[{"produkts":"P0108","daudzums":4,"cena":218.51}]
+
+      1922
+[{"produkts":"P0039","daudzums":4,"cena":312.4}]
+
+      1924
+[{"produkts":"P0157","daudzums":4,"cena":128.82},{"produkts":"P0034","daudzums":4,"cena":313.45}]
+
+      1925
+[{"produkts":"P0069","daudzums":4,"cena":306.1}]
+
+      1933
+[{"produkts":"P0145","daudzums":4,"cena":369.54}]
+
+      1934
+[{"produkts":"P0203","daudzums":4,"cena":198.56}]
+
+      1948
+[{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+      1949
+[{"produkts":"P0029","daudzums":4,"cena":314.5},{"produkts":"P0133","daudzums":4,"cena":213.26},{"produkts":"P0035","daudzums":4,"cena":392.64}]
+
+      1954
+[{"produkts":"P0107","daudzums":4,"cena":139.32},{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      1955
+[{"produkts":"P0290","daudzums":4,"cena":339.09},{"produkts":"P0127","daudzums":4,"cena":135.12}]
+
+      1956
+[{"produkts":"P0205","daudzums":4,"cena":356.94}]
+
+      1958
+[{"produkts":"P0038","daudzums":4,"cena":233.21},{"produkts":"P0199","daudzums":4,"cena":278.8}]
+
+      1967
+[{"produkts":"P0232","daudzums":4,"cena":113.07}]
+
+      1969
+[{"produkts":"P0105","daudzums":4,"cena":377.94}]
+
+      1976
+[{"produkts":"P0137","daudzums":4,"cena":133.02}]
+
+      1980
+[{"produkts":"P0072","daudzums":4,"cena":146.67},{"produkts":"P0244","daudzums":4,"cena":269.35},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      1982
+[{"produkts":"P0288","daudzums":4,"cena":180.71}]
+
+      1988
+[{"produkts":"P0161","daudzums":4,"cena":48.58}]
+
+      1991
+[{"produkts":"P0122","daudzums":4,"cena":136.17}]
+
+      1996
+[{"produkts":"P0026","daudzums":4,"cena":76.93},{"produkts":"P0167","daudzums":4,"cena":126.72}]
+
+      1997
+[{"produkts":"P0236","daudzums":4,"cena":32.83},{"produkts":"P0042","daudzums":4,"cena":152.97}]
+
+      2006
+[{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+      2007
+[{"produkts":"P0051","daudzums":4,"cena":71.68}]
+
+      2011
+[{"produkts":"P0179","daudzums":4,"cena":283}]
+
+      2014
+[{"produkts":"P0006","daudzums":4,"cena":81.13}]
+
+      2019
+[{"produkts":"P0029","daudzums":4,"cena":314.5},{"produkts":"P0198","daudzums":4,"cena":199.61},{"produkts":"P0294","daudzums":4,"cena":258.85}]
+
+      2028
+[{"produkts":"P0040","daudzums":4,"cena":391.59},{"produkts":"P0208","daudzums":4,"cena":197.51}]
+
+      2029
+[{"produkts":"P0119","daudzums":4,"cena":295.6},{"produkts":"P0210","daudzums":4,"cena":355.89}]
+
+      2044
+[{"produkts":"P0109","daudzums":4,"cena":297.7}]
+
+      2054
+[{"produkts":"P0139","daudzums":4,"cena":291.4},{"produkts":"P0186","daudzums":4,"cena":43.33}]
+
+      2064
+[{"produkts":"P0214","daudzums":4,"cena":275.65}]
+
+      2065
+[{"produkts":"P0248","daudzums":4,"cena":189.11}]
+
+      2069
+[{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+      2071
+[{"produkts":"P0059","daudzums":4,"cena":308.2}]
+
+      2072
+[{"produkts":"P0245","daudzums":4,"cena":348.54}]
+
+      2076
+[{"produkts":"P0157","daudzums":4,"cena":128.82},{"produkts":"P0002","daudzums":4,"cena":161.37}]
+
+      2091
+[{"produkts":"P0300","daudzums":4,"cena":336.99},{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      2092
+[{"produkts":"P0226","daudzums":4,"cena":34.93}]
+
+      2094
+[{"produkts":"P0184","daudzums":4,"cena":281.95},{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+      2100
+[{"produkts":"P0237","daudzums":4,"cena":112.02},{"produkts":"P0201","daudzums":4,"cena":40.18}]
+
+      2117
+[{"produkts":"P0006","daudzums":4,"cena":81.13},{"produkts":"P0212","daudzums":4,"cena":117.27},{"produkts":"P0069","daudzums":4,"cena":306.1},{"produkts":"P0272","daudzums":4,"cena":104.67}]
+
+      2125
+[{"produkts":"P0017","daudzums":4,"cena":158.22},{"produkts":"P0120","daudzums":4,"cena":374.79}]
+
+      2127
+[{"produkts":"P0129","daudzums":4,"cena":293.5}]
+
+      2134
+[{"produkts":"P0030","daudzums":4,"cena":393.69},{"produkts":"P0261","daudzums":4,"cena":27.58}]
+
+      2141
+[{"produkts":"P0053","daudzums":4,"cena":230.06},{"produkts":"P0056","daudzums":4,"cena":70.63}]
+
+      2149
+[{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+      2153
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      2155
+[{"produkts":"P0187","daudzums":4,"cena":122.52}]
+
+      2156
+[{"produkts":"P0098","daudzums":4,"cena":220.61}]
+
+      2160
+[{"produkts":"P0212","daudzums":4,"cena":117.27},{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+      2162
+[{"produkts":"P0184","daudzums":4,"cena":281.95}]
+
+      2175
+[{"produkts":"P0236","daudzums":4,"cena":32.83},{"produkts":"P0217","daudzums":4,"cena":116.22}]
+
+      2188
+[{"produkts":"P0251","daudzums":4,"cena":29.68},{"produkts":"P0020","daudzums":4,"cena":395.79}]
+
+      2191
+[{"produkts":"P0216","daudzums":4,"cena":37.03}]
+
+      2193
+[{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      2194
+[{"produkts":"P0082","daudzums":4,"cena":144.57}]
+
+      2196
+[{"produkts":"P0284","daudzums":4,"cena":260.95}]
+
+      2200
+[{"produkts":"P0165","daudzums":4,"cena":365.34}]
+
+      2201
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      2209
+[{"produkts":"P0005","daudzums":4,"cena":398.94},{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+      2210
+[{"produkts":"P0098","daudzums":4,"cena":220.61},{"produkts":"P0176","daudzums":4,"cena":45.43}]
+
+      2220
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      2228
+[{"produkts":"P0214","daudzums":4,"cena":275.65},{"produkts":"P0073","daudzums":4,"cena":225.86}]
+
+      2229
+[{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      2230
+[{"produkts":"P0145","daudzums":4,"cena":369.54},{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      2232
+[{"produkts":"P0037","daudzums":4,"cena":154.02}]
+
+      2235
+[{"produkts":"P0140","daudzums":4,"cena":370.59},{"produkts":"P0036","daudzums":4,"cena":74.83}]
+
+      2236
+[{"produkts":"P0118","daudzums":4,"cena":216.41}]
+
+      2249
+[{"produkts":"P0141","daudzums":4,"cena":52.78},{"produkts":"P0213","daudzums":4,"cena":196.46},{"produkts":"P0066","daudzums":4,"cena":68.53}]
+
+      2250
+[{"produkts":"P0006","daudzums":4,"cena":81.13}]
+
+      2255
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      2256
+[{"produkts":"P0009","daudzums":4,"cena":318.7},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      2259
+[{"produkts":"P0031","daudzums":4,"cena":75.88},{"produkts":"P0006","daudzums":4,"cena":81.13},{"produkts":"P0022","daudzums":4,"cena":157.17}]
+
+      2265
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      2269
+[{"produkts":"P0244","daudzums":4,"cena":269.35}]
+
+      2270
+[{"produkts":"P0033","daudzums":4,"cena":234.26}]
+
+      2284
+[{"produkts":"P0015","daudzums":4,"cena":396.84}]
+
+      2289
+[{"produkts":"P0069","daudzums":4,"cena":306.1}]
+
+      2291
+[{"produkts":"P0168","daudzums":4,"cena":205.91}]
+
+      2292
+[{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+      2301
+[{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      2307
+[{"produkts":"P0033","daudzums":4,"cena":234.26}]
+
+      2314
+[{"produkts":"P0051","daudzums":4,"cena":71.68}]
+
+      2317
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      2319
+[{"produkts":"P0088","daudzums":4,"cena":222.71}]
+
+      2322
+[{"produkts":"P0004","daudzums":4,"cena":319.75},{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+      2327
+[{"produkts":"P0055","daudzums":4,"cena":388.44},{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0083","daudzums":4,"cena":223.76}]
+
+      2337
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      2342
+[{"produkts":"P0058","daudzums":4,"cena":229.01},{"produkts":"P0234","daudzums":4,"cena":271.45}]
+
+      2344
+[{"produkts":"P0113","daudzums":4,"cena":217.46},{"produkts":"P0115","daudzums":4,"cena":375.84}]
+
+      2346
+[{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+      2347
+[{"produkts":"P0061","daudzums":4,"cena":69.58},{"produkts":"P0032","daudzums":4,"cena":155.07}]
+
+      2349
+[{"produkts":"P0280","daudzums":4,"cena":341.19},{"produkts":"P0037","daudzums":4,"cena":154.02}]
+
+      2351
+[{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      2354
+[{"produkts":"P0025","daudzums":4,"cena":394.74},{"produkts":"P0115","daudzums":4,"cena":375.84}]
+
+      2360
+[{"produkts":"P0153","daudzums":4,"cena":209.06}]
+
+      2363
+[{"produkts":"P0120","daudzums":4,"cena":374.79}]
+
+      2365
+[{"produkts":"P0271","daudzums":4,"cena":25.48}]
+
+      2367
+[{"produkts":"P0160","daudzums":4,"cena":366.39}]
+
+      2382
+[{"produkts":"P0154","daudzums":4,"cena":288.25}]
+
+      2394
+[{"produkts":"P0062","daudzums":4,"cena":148.77}]
+
+      2408
+[{"produkts":"P0073","daudzums":4,"cena":225.86}]
+
+      2411
+[{"produkts":"P0151","daudzums":4,"cena":50.68}]
+
+      2413
+[{"produkts":"P0079","daudzums":4,"cena":304}]
+
+      2422
+[{"produkts":"P0239","daudzums":4,"cena":270.4}]
+
+      2425
+[{"produkts":"P0126","daudzums":4,"cena":55.93}]
+
+      2430
+[{"produkts":"P0273","daudzums":4,"cena":183.86}]
+
+      2436
+[{"produkts":"P0259","daudzums":4,"cena":266.2}]
+
+      2449
+[{"produkts":"P0175","daudzums":4,"cena":363.24}]
+
+      2455
+[{"produkts":"P0086","daudzums":4,"cena":64.33},{"produkts":"P0066","daudzums":4,"cena":68.53},{"produkts":"P0182","daudzums":4,"cena":123.57}]
+
+      2472
+[{"produkts":"P0297","daudzums":4,"cena":99.42},{"produkts":"P0115","daudzums":4,"cena":375.84}]
+
+      2478
+[{"produkts":"P0215","daudzums":4,"cena":354.84}]
+
+      2480
+[{"produkts":"P0005","daudzums":4,"cena":398.94},{"produkts":"P0228","daudzums":4,"cena":193.31}]
+
+      2483
+[{"produkts":"P0035","daudzums":4,"cena":392.64},{"produkts":"P0177","daudzums":4,"cena":124.62}]
+
+      2492
+[{"produkts":"P0091","daudzums":4,"cena":63.28},{"produkts":"P0039","daudzums":4,"cena":312.4}]
+
+      2496
+[{"produkts":"P0117","daudzums":4,"cena":137.22}]
+
+      2497
+[{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+      2499
+[{"produkts":"P0091","daudzums":4,"cena":63.28},{"produkts":"P0046","daudzums":4,"cena":72.73},{"produkts":"P0262","daudzums":4,"cena":106.77}]
+
+      2501
+[{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+      2513
+[{"produkts":"P0198","daudzums":4,"cena":199.61}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      2523
+[{"produkts":"P0132","daudzums":4,"cena":134.07},{"produkts":"P0124","daudzums":4,"cena":294.55}]
+
+      2528
+[{"produkts":"P0174","daudzums":4,"cena":284.05},{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      2537
+[{"produkts":"P0203","daudzums":4,"cena":198.56}]
+
+      2542
+[{"produkts":"P0260","daudzums":4,"cena":345.39}]
+
+      2553
+[{"produkts":"P0270","daudzums":4,"cena":343.29},{"produkts":"P0183","daudzums":4,"cena":202.76},{"produkts":"P0128","daudzums":4,"cena":214.31}]
+
+      2556
+[{"produkts":"P0279","daudzums":4,"cena":262}]
+
+      2558
+[{"produkts":"P0101","daudzums":4,"cena":61.18}]
+
+      2564
+[{"produkts":"P0276","daudzums":4,"cena":24.43},{"produkts":"P0287","daudzums":4,"cena":101.52}]
+
+      2568
+[{"produkts":"P0072","daudzums":4,"cena":146.67}]
+
+      2573
+[{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+      2576
+[{"produkts":"P0112","daudzums":4,"cena":138.27},{"produkts":"P0156","daudzums":4,"cena":49.63}]
+
+      2579
+[{"produkts":"P0288","daudzums":4,"cena":180.71}]
+
+      2580
+[{"produkts":"P0120","daudzums":4,"cena":374.79},{"produkts":"P0227","daudzums":4,"cena":114.12}]
+
+      2581
+[{"produkts":"P0261","daudzums":4,"cena":27.58},{"produkts":"P0095","daudzums":4,"cena":380.04}]
+
+      2584
+[{"produkts":"P0044","daudzums":4,"cena":311.35}]
+
+      2589
+[{"produkts":"P0108","daudzums":4,"cena":218.51},{"produkts":"P0185","daudzums":4,"cena":361.14}]
+
+      2591
+[{"produkts":"P0261","daudzums":4,"cena":27.58}]
+
+      2592
+[{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0061","daudzums":4,"cena":69.58}]
+
+      2595
+[{"produkts":"P0286","daudzums":4,"cena":22.33}]
+
+      2597
+[{"produkts":"P0094","daudzums":4,"cena":300.85},{"produkts":"P0294","daudzums":4,"cena":258.85}]
+
+      2598
+[{"produkts":"P0115","daudzums":4,"cena":375.84}]
+
+      2605
+[{"produkts":"P0073","daudzums":4,"cena":225.86}]
+
+      2613
+[{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      2619
+[{"produkts":"P0192","daudzums":4,"cena":121.47}]
+
+      2621
+[{"produkts":"P0133","daudzums":4,"cena":213.26}]
+
+      2626
+[{"produkts":"P0025","daudzums":4,"cena":394.74},{"produkts":"P0094","daudzums":4,"cena":300.85}]
+
+      2634
+[{"produkts":"P0051","daudzums":4,"cena":71.68}]
+
+      2638
+[{"produkts":"P0182","daudzums":4,"cena":123.57}]
+
+      2642
+[{"produkts":"P0004","daudzums":4,"cena":319.75}]
+
+      2648
+[{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+      2659
+[{"produkts":"P0067","daudzums":4,"cena":147.72},{"produkts":"P0046","daudzums":4,"cena":72.73}]
+
+      2660
+[{"produkts":"P0019","daudzums":4,"cena":316.6},{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+      2663
+[{"produkts":"P0041","daudzums":4,"cena":73.78}]
+
+      2667
+[{"produkts":"P0262","daudzums":4,"cena":106.77}]
+
+      2668
+[{"produkts":"P0037","daudzums":4,"cena":154.02},{"produkts":"P0188","daudzums":4,"cena":201.71}]
+
+      2670
+[{"produkts":"P0060","daudzums":4,"cena":387.39},{"produkts":"P0012","daudzums":4,"cena":159.27},{"produkts":"P0042","daudzums":4,"cena":152.97},{"produkts":"P0153","daudzums":4,"cena":209.06}]
+
+      2679
+[{"produkts":"P0006","daudzums":4,"cena":81.13}]
+
+      2681
+[{"produkts":"P0231","daudzums":4,"cena":33.88},{"produkts":"P0216","daudzums":4,"cena":37.03},{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      2687
+[{"produkts":"P0035","daudzums":4,"cena":392.64},{"produkts":"P0270","daudzums":4,"cena":343.29}]
+
+      2690
+[{"produkts":"P0053","daudzums":4,"cena":230.06}]
+
+      2700
+[{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+      2708
+[{"produkts":"P0088","daudzums":4,"cena":222.71}]
+
+      2711
+[{"produkts":"P0179","daudzums":4,"cena":283}]
+
+      2714
+[{"produkts":"P0041","daudzums":4,"cena":73.78}]
+
+      2716
+[{"produkts":"P0169","daudzums":4,"cena":285.1},{"produkts":"P0050","daudzums":4,"cena":389.49}]
+
+      2723
+[{"produkts":"P0234","daudzums":4,"cena":271.45},{"produkts":"P0214","daudzums":4,"cena":275.65}]
+
+      2728
+[{"produkts":"P0051","daudzums":4,"cena":71.68},{"produkts":"P0268","daudzums":4,"cena":184.91}]
+
+      2729
+[{"produkts":"P0217","daudzums":4,"cena":116.22},{"produkts":"P0182","daudzums":4,"cena":123.57}]
+
+      2730
+[{"produkts":"P0288","daudzums":4,"cena":180.71}]
+
+      2740
+[{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+      2756
+[{"produkts":"P0214","daudzums":4,"cena":275.65}]
+
+      2759
+[{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+      2761
+[{"produkts":"P0158","daudzums":4,"cena":208.01},{"produkts":"P0274","daudzums":4,"cena":263.05},{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      2762
+[{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      2764
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+      2767
+[{"produkts":"P0100","daudzums":4,"cena":378.99}]
+
+      2772
+[{"produkts":"P0150","daudzums":4,"cena":368.49},{"produkts":"P0155","daudzums":4,"cena":367.44}]
+
+      2775
+[{"produkts":"P0201","daudzums":4,"cena":40.18},{"produkts":"P0197","daudzums":4,"cena":120.42}]
+
+      2783
+[{"produkts":"P0171","daudzums":4,"cena":46.48}]
+
+      2790
+[{"produkts":"P0218","daudzums":4,"cena":195.41}]
+
+      2791
+[{"produkts":"P0057","daudzums":4,"cena":149.82}]
+
+      2793
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      2797
+[{"produkts":"P0009","daudzums":4,"cena":318.7},{"produkts":"P0016","daudzums":4,"cena":79.03},{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      2806
+[{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      2810
+[{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      2814
+[{"produkts":"P0003","daudzums":4,"cena":240.56}]
+
+      2815
+[{"produkts":"P0159","daudzums":4,"cena":287.2}]
+
+      2821
+[{"produkts":"P0251","daudzums":4,"cena":29.68},{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      2822
+[{"produkts":"P0057","daudzums":4,"cena":149.82}]
+
+      2829
+[{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+      2844
+[{"produkts":"P0007","daudzums":4,"cena":160.32}]
+
+      2852
+[{"produkts":"P0179","daudzums":4,"cena":283}]
+
+      2859
+[{"produkts":"P0220","daudzums":4,"cena":353.79}]
+
+      2864
+[{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      2866
+[{"produkts":"P0017","daudzums":4,"cena":158.22}]
+
+      2870
+[{"produkts":"P0072","daudzums":4,"cena":146.67}]
+
+      2873
+[{"produkts":"P0231","daudzums":4,"cena":33.88},{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      2878
+[{"produkts":"P0120","daudzums":4,"cena":374.79}]
+
+      2882
+[{"produkts":"P0002","daudzums":4,"cena":161.37},{"produkts":"P0140","daudzums":4,"cena":370.59}]
+
+      2885
+[{"produkts":"P0255","daudzums":4,"cena":346.44}]
+
+      2886
+[{"produkts":"P0151","daudzums":4,"cena":50.68}]
+
+      2887
+[{"produkts":"P0104","daudzums":4,"cena":298.75}]
+
+      2888
+[{"produkts":"P0240","daudzums":4,"cena":349.59}]
+
+      2889
+[{"produkts":"P0116","daudzums":4,"cena":58.03}]
+
+      2890
+[{"produkts":"P0018","daudzums":4,"cena":237.41}]
+
+      2893
+[{"produkts":"P0100","daudzums":4,"cena":378.99}]
+
+      2894
+[{"produkts":"P0023","daudzums":4,"cena":236.36},{"produkts":"P0280","daudzums":4,"cena":341.19}]
+
+      2897
+[{"produkts":"P0210","daudzums":4,"cena":355.89}]
+
+      2906
+[{"produkts":"P0219","daudzums":4,"cena":274.6}]
+
+      2907
+[{"produkts":"P0242","daudzums":4,"cena":110.97}]
+
+      2908
+[{"produkts":"P0291","daudzums":4,"cena":21.28}]
+
+      2917
+[{"produkts":"P0292","daudzums":4,"cena":100.47}]
+
+      2922
+[{"produkts":"P0262","daudzums":4,"cena":106.77}]
+
+      2925
+[{"produkts":"P0149","daudzums":4,"cena":289.3}]
+
+      2936
+[{"produkts":"P0260","daudzums":4,"cena":345.39},{"produkts":"P0105","daudzums":4,"cena":377.94}]
+
+      2940
+[{"produkts":"P0110","daudzums":4,"cena":376.89},{"produkts":"P0012","daudzums":4,"cena":159.27}]
+
+      2942
+[{"produkts":"P0237","daudzums":4,"cena":112.02}]
+
+      2946
+[{"produkts":"P0205","daudzums":4,"cena":356.94}]
+
+      2962
+[{"produkts":"P0102","daudzums":4,"cena":140.37},{"produkts":"P0109","daudzums":4,"cena":297.7}]
+
+      2964
+[{"produkts":"P0029","daudzums":4,"cena":314.5},{"produkts":"P0060","daudzums":4,"cena":387.39}]
+
+      2972
+[{"produkts":"P0087","daudzums":4,"cena":143.52},{"produkts":"P0215","daudzums":4,"cena":354.84}]
+
+      2975
+[{"produkts":"P0095","daudzums":4,"cena":380.04},{"produkts":"P0074","daudzums":4,"cena":305.05}]
+
+      2978
+[{"produkts":"P0073","daudzums":4,"cena":225.86}]
+
+      2991
+[{"produkts":"P0155","daudzums":4,"cena":367.44},{"produkts":"P0140","daudzums":4,"cena":370.59}]
+
+      2992
+[{"produkts":"P0238","daudzums":4,"cena":191.21}]
+
+      3011
+[{"produkts":"P0136","daudzums":4,"cena":53.83},{"produkts":"P0036","daudzums":4,"cena":74.83}]
+
+      3012
+[{"produkts":"P0054","daudzums":4,"cena":309.25}]
+
+      3016
+[{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      3018
+[{"produkts":"P0091","daudzums":4,"cena":63.28}]
+
+      3019
+[{"produkts":"P0040","daudzums":4,"cena":391.59}]
+
+      3021
+[{"produkts":"P0003","daudzums":4,"cena":240.56},{"produkts":"P0169","daudzums":4,"cena":285.1},{"produkts":"P0071","daudzums":4,"cena":67.48}]
+
+      3030
+[{"produkts":"P0296","daudzums":4,"cena":20.23}]
+
+      3032
+[{"produkts":"P0141","daudzums":4,"cena":52.78}]
+
+      3034
+[{"produkts":"P0219","daudzums":4,"cena":274.6},{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      3041
+[{"produkts":"P0038","daudzums":4,"cena":233.21}]
+
+      3056
+[{"produkts":"P0167","daudzums":4,"cena":126.72}]
+
+      3061
+[{"produkts":"P0035","daudzums":4,"cena":392.64},{"produkts":"P0216","daudzums":4,"cena":37.03},{"produkts":"P0267","daudzums":4,"cena":105.72}]
+
+      3062
+[{"produkts":"P0174","daudzums":4,"cena":284.05}]
+
+      3063
+[{"produkts":"P0112","daudzums":4,"cena":138.27}]
+
+      3076
+[{"produkts":"P0188","daudzums":4,"cena":201.71}]
+
+      3082
+[{"produkts":"P0212","daudzums":4,"cena":117.27}]
+
+      3083
+[{"produkts":"P0080","daudzums":4,"cena":383.19}]
+
+      3084
+[{"produkts":"P0087","daudzums":4,"cena":143.52}]
+
+      3085
+[{"produkts":"P0298","daudzums":4,"cena":178.61},{"produkts":"P0042","daudzums":4,"cena":152.97},{"produkts":"P0104","daudzums":4,"cena":298.75},{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+      3087
+[{"produkts":"P0071","daudzums":4,"cena":67.48}]
+
+      3095
+[{"produkts":"P0058","daudzums":4,"cena":229.01},{"produkts":"P0165","daudzums":4,"cena":365.34}]
+
+      3096
+[{"produkts":"P0276","daudzums":4,"cena":24.43}]
+
+      3097
+[{"produkts":"P0159","daudzums":4,"cena":287.2},{"produkts":"P0215","daudzums":4,"cena":354.84},{"produkts":"P0161","daudzums":4,"cena":48.58}]
+
+      3101
+[{"produkts":"P0016","daudzums":4,"cena":79.03}]
+
+      3104
+[{"produkts":"P0229","daudzums":4,"cena":272.5},{"produkts":"P0046","daudzums":4,"cena":72.73},{"produkts":"P0223","daudzums":4,"cena":194.36}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      3105
+[{"produkts":"P0055","daudzums":4,"cena":388.44},{"produkts":"P0282","daudzums":4,"cena":102.57}]
+
+      3107
+[{"produkts":"P0283","daudzums":4,"cena":181.76}]
+
+      3114
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      3132
+[{"produkts":"P0193","daudzums":4,"cena":200.66}]
+
+      3136
+[{"produkts":"P0279","daudzums":4,"cena":262}]
+
+      3137
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      3138
+[{"produkts":"P0184","daudzums":4,"cena":281.95},{"produkts":"P0152","daudzums":4,"cena":129.87}]
+
+      3139
+[{"produkts":"P0177","daudzums":4,"cena":124.62}]
+
+      3142
+[{"produkts":"P0152","daudzums":4,"cena":129.87}]
+
+      3143
+[{"produkts":"P0295","daudzums":4,"cena":338.04}]
+
+      3145
+[{"produkts":"P0200","daudzums":4,"cena":357.99}]
+
+      3146
+[{"produkts":"P0175","daudzums":4,"cena":363.24}]
+
+      3148
+[{"produkts":"P0255","daudzums":4,"cena":346.44}]
+
+      3154
+[{"produkts":"P0020","daudzums":4,"cena":395.79}]
+
+      3156
+[{"produkts":"P0176","daudzums":4,"cena":45.43},{"produkts":"P0015","daudzums":4,"cena":396.84}]
+
+      3158
+[{"produkts":"P0010","daudzums":4,"cena":397.89},{"produkts":"P0154","daudzums":4,"cena":288.25}]
+
+      3162
+[{"produkts":"P0218","daudzums":4,"cena":195.41}]
+
+      3163
+[{"produkts":"P0168","daudzums":4,"cena":205.91},{"produkts":"P0300","daudzums":4,"cena":336.99}]
+
+      3164
+[{"produkts":"P0168","daudzums":4,"cena":205.91}]
+
+      3165
+[{"produkts":"P0011","daudzums":4,"cena":80.08}]
+
+      3168
+[{"produkts":"P0042","daudzums":4,"cena":152.97}]
+
+      3179
+[{"produkts":"P0195","daudzums":4,"cena":359.04},{"produkts":"P0066","daudzums":4,"cena":68.53}]
+
+      3184
+[{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+      3186
+[{"produkts":"P0152","daudzums":4,"cena":129.87},{"produkts":"P0074","daudzums":4,"cena":305.05}]
+
+      3190
+[{"produkts":"P0067","daudzums":4,"cena":147.72}]
+
+      3199
+[{"produkts":"P0246","daudzums":4,"cena":30.73}]
+
+      3200
+[{"produkts":"P0203","daudzums":4,"cena":198.56},{"produkts":"P0166","daudzums":4,"cena":47.53}]
+
+      3203
+[{"produkts":"P0152","daudzums":4,"cena":129.87}]
+
+      3210
+[{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      3211
+[{"produkts":"P0034","daudzums":4,"cena":313.45}]
+
+      3212
+[{"produkts":"P0128","daudzums":4,"cena":214.31}]
+
+      3213
+[{"produkts":"P0084","daudzums":4,"cena":302.95},{"produkts":"P0270","daudzums":4,"cena":343.29},{"produkts":"P0245","daudzums":4,"cena":348.54}]
+
+      3215
+[{"produkts":"P0063","daudzums":4,"cena":227.96}]
+
+      3218
+[{"produkts":"P0033","daudzums":4,"cena":234.26}]
+
+      3220
+[{"produkts":"P0201","daudzums":4,"cena":40.18},{"produkts":"P0053","daudzums":4,"cena":230.06},{"produkts":"P0217","daudzums":4,"cena":116.22}]
+
+      3225
+[{"produkts":"P0070","daudzums":4,"cena":385.29}]
+
+      3230
+[{"produkts":"P0066","daudzums":4,"cena":68.53},{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+      3235
+[{"produkts":"P0060","daudzums":4,"cena":387.39}]
+
+      3237
+[{"produkts":"P0139","daudzums":4,"cena":291.4}]
+
+      3242
+[{"produkts":"P0290","daudzums":4,"cena":339.09}]
+
+      3246
+[{"produkts":"P0107","daudzums":4,"cena":139.32},{"produkts":"P0088","daudzums":4,"cena":222.71}]
+
+      3251
+[{"produkts":"P0101","daudzums":4,"cena":61.18}]
+
+      3255
+[{"produkts":"P0247","daudzums":4,"cena":109.92}]
+
+      3258
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+      3263
+[{"produkts":"P0082","daudzums":4,"cena":144.57}]
+
+      3268
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      3272
+[{"produkts":"P0036","daudzums":4,"cena":74.83},{"produkts":"P0275","daudzums":4,"cena":342.24}]
+
+      3281
+[{"produkts":"P0225","daudzums":4,"cena":352.74}]
+
+      3284
+[{"produkts":"P0220","daudzums":4,"cena":353.79}]
+
+      3286
+[{"produkts":"P0273","daudzums":4,"cena":183.86}]
+
+      3287
+[{"produkts":"P0012","daudzums":4,"cena":159.27},{"produkts":"P0213","daudzums":4,"cena":196.46}]
+
+      3296
+[{"produkts":"P0229","daudzums":4,"cena":272.5}]
+
+      3304
+[{"produkts":"P0034","daudzums":4,"cena":313.45},{"produkts":"P0213","daudzums":4,"cena":196.46}]
+
+      3307
+[{"produkts":"P0247","daudzums":4,"cena":109.92}]
+
+      3309
+[{"produkts":"P0116","daudzums":4,"cena":58.03},{"produkts":"P0234","daudzums":4,"cena":271.45},{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+      3312
+[{"produkts":"P0230","daudzums":4,"cena":351.69}]
+
+      3314
+[{"produkts":"P0033","daudzums":4,"cena":234.26}]
+
+      3315
+[{"produkts":"P0155","daudzums":4,"cena":367.44}]
+
+      3317
+[{"produkts":"P0141","daudzums":4,"cena":52.78},{"produkts":"P0185","daudzums":4,"cena":361.14}]
+
+      3322
+[{"produkts":"P0124","daudzums":4,"cena":294.55}]
+
+      3325
+[{"produkts":"P0047","daudzums":4,"cena":151.92},{"produkts":"P0268","daudzums":4,"cena":184.91}]
+
+      3326
+[{"produkts":"P0037","daudzums":4,"cena":154.02}]
+
+      3328
+[{"produkts":"P0004","daudzums":4,"cena":319.75}]
+
+      3330
+[{"produkts":"P0166","daudzums":4,"cena":47.53}]
+
+      3334
+[{"produkts":"P0163","daudzums":4,"cena":206.96},{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      3344
+[{"produkts":"P0017","daudzums":4,"cena":158.22}]
+
+      3356
+[{"produkts":"P0017","daudzums":4,"cena":158.22}]
+
+      3358
+[{"produkts":"P0142","daudzums":4,"cena":131.97},{"produkts":"P0177","daudzums":4,"cena":124.62}]
+
+      3364
+[{"produkts":"P0240","daudzums":4,"cena":349.59},{"produkts":"P0230","daudzums":4,"cena":351.69}]
+
+      3366
+[{"produkts":"P0173","daudzums":4,"cena":204.86}]
+
+      3371
+[{"produkts":"P0268","daudzums":4,"cena":184.91}]
+
+      3377
+[{"produkts":"P0083","daudzums":4,"cena":223.76}]
+
+      3380
+[{"produkts":"P0041","daudzums":4,"cena":73.78},{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      3392
+[{"produkts":"P0117","daudzums":4,"cena":137.22}]
+
+      3405
+[{"produkts":"P0089","daudzums":4,"cena":301.9}]
+
+      3407
+[{"produkts":"P0166","daudzums":4,"cena":47.53}]
+
+      3411
+[{"produkts":"P0109","daudzums":4,"cena":297.7}]
+
+      3417
+[{"produkts":"P0261","daudzums":4,"cena":27.58},{"produkts":"P0051","daudzums":4,"cena":71.68}]
+
+      3419
+[{"produkts":"P0222","daudzums":4,"cena":115.17}]
+
+      3422
+[{"produkts":"P0150","daudzums":4,"cena":368.49}]
+
+      3428
+[{"produkts":"P0020","daudzums":4,"cena":395.79}]
+
+      3433
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+      3435
+[{"produkts":"P0241","daudzums":4,"cena":31.78},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      3436
+[{"produkts":"P0255","daudzums":4,"cena":346.44},{"produkts":"P0126","daudzums":4,"cena":55.93}]
+
+      3437
+[{"produkts":"P0058","daudzums":4,"cena":229.01},{"produkts":"P0285","daudzums":4,"cena":340.14},{"produkts":"P0048","daudzums":4,"cena":231.11}]
+
+      3439
+[{"produkts":"P0284","daudzums":4,"cena":260.95},{"produkts":"P0061","daudzums":4,"cena":69.58}]
+
+      3445
+[{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      3446
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      3448
+[{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      3451
+[{"produkts":"P0130","daudzums":4,"cena":372.69}]
+
+      3457
+[{"produkts":"P0015","daudzums":4,"cena":396.84}]
+
+      3461
+[{"produkts":"P0056","daudzums":4,"cena":70.63}]
+
+      3463
+[{"produkts":"P0040","daudzums":4,"cena":391.59}]
+
+      3464
+[{"produkts":"P0066","daudzums":4,"cena":68.53},{"produkts":"P0208","daudzums":4,"cena":197.51},{"produkts":"P0230","daudzums":4,"cena":351.69}]
+
+      3469
+[{"produkts":"P0028","daudzums":4,"cena":235.31},{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      3473
+[{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+      3474
+[{"produkts":"P0074","daudzums":4,"cena":305.05}]
+
+      3484
+[{"produkts":"P0097","daudzums":4,"cena":141.42}]
+
+      3485
+[{"produkts":"P0186","daudzums":4,"cena":43.33},{"produkts":"P0106","daudzums":4,"cena":60.13},{"produkts":"P0025","daudzums":4,"cena":394.74}]
+
+      3491
+[{"produkts":"P0145","daudzums":4,"cena":369.54}]
+
+      3495
+[{"produkts":"P0297","daudzums":4,"cena":99.42}]
+
+      3504
+[{"produkts":"P0174","daudzums":4,"cena":284.05},{"produkts":"P0014","daudzums":4,"cena":317.65}]
+
+      3506
+[{"produkts":"P0125","daudzums":4,"cena":373.74},{"produkts":"P0204","daudzums":4,"cena":277.75}]
+
+      3515
+[{"produkts":"P0103","daudzums":4,"cena":219.56},{"produkts":"P0151","daudzums":4,"cena":50.68}]
+
+      3522
+[{"produkts":"P0027","daudzums":4,"cena":156.12}]
+
+      3526
+[{"produkts":"P0160","daudzums":4,"cena":366.39}]
+
+      3527
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      3540
+[{"produkts":"P0159","daudzums":4,"cena":287.2}]
+
+      3542
+[{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      3544
+[{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      3549
+[{"produkts":"P0186","daudzums":4,"cena":43.33}]
+
+      3551
+[{"produkts":"P0143","daudzums":4,"cena":211.16}]
+
+      3558
+[{"produkts":"P0256","daudzums":4,"cena":28.63},{"produkts":"P0002","daudzums":4,"cena":161.37},{"produkts":"P0185","daudzums":4,"cena":361.14}]
+
+      3560
+[{"produkts":"P0165","daudzums":4,"cena":365.34}]
+
+      3561
+[{"produkts":"P0125","daudzums":4,"cena":373.74}]
+
+      3562
+[{"produkts":"P0259","daudzums":4,"cena":266.2}]
+
+      3563
+[{"produkts":"P0190","daudzums":4,"cena":360.09}]
+
+      3567
+[{"produkts":"P0214","daudzums":4,"cena":275.65},{"produkts":"P0148","daudzums":4,"cena":210.11}]
+
+      3570
+[{"produkts":"P0258","daudzums":4,"cena":187.01}]
+
+      3571
+[{"produkts":"P0177","daudzums":4,"cena":124.62}]
+
+      3578
+[{"produkts":"P0022","daudzums":4,"cena":157.17},{"produkts":"P0166","daudzums":4,"cena":47.53}]
+
+      3580
+[{"produkts":"P0105","daudzums":4,"cena":377.94}]
+
+      3593
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      3596
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      3602
+[{"produkts":"P0283","daudzums":4,"cena":181.76}]
+
+      3603
+[{"produkts":"P0196","daudzums":4,"cena":41.23},{"produkts":"P0200","daudzums":4,"cena":357.99}]
+
+      3607
+[{"produkts":"P0245","daudzums":4,"cena":348.54}]
+
+      3609
+[{"produkts":"P0092","daudzums":4,"cena":142.47}]
+
+      3612
+[{"produkts":"P0016","daudzums":4,"cena":79.03},{"produkts":"P0035","daudzums":4,"cena":392.64},{"produkts":"P0016","daudzums":4,"cena":79.03}]
+
+      3614
+[{"produkts":"P0233","daudzums":4,"cena":192.26},{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      3615
+[{"produkts":"P0201","daudzums":4,"cena":40.18}]
+
+      3618
+[{"produkts":"P0176","daudzums":4,"cena":45.43},{"produkts":"P0167","daudzums":4,"cena":126.72}]
+
+      3620
+[{"produkts":"P0060","daudzums":4,"cena":387.39},{"produkts":"P0055","daudzums":4,"cena":388.44}]
+
+      3631
+[{"produkts":"P0006","daudzums":4,"cena":81.13},{"produkts":"P0123","daudzums":4,"cena":215.36}]
+
+      3633
+[{"produkts":"P0140","daudzums":4,"cena":370.59}]
+
+      3634
+[{"produkts":"P0263","daudzums":4,"cena":185.96},{"produkts":"P0169","daudzums":4,"cena":285.1}]
+
+      3642
+[{"produkts":"P0071","daudzums":4,"cena":67.48},{"produkts":"P0192","daudzums":4,"cena":121.47},{"produkts":"P0299","daudzums":4,"cena":257.8}]
+
+      3652
+[{"produkts":"P0122","daudzums":4,"cena":136.17}]
+
+      3661
+[{"produkts":"P0164","daudzums":4,"cena":286.15},{"produkts":"P0198","daudzums":4,"cena":199.61}]
+
+      3662
+[{"produkts":"P0242","daudzums":4,"cena":110.97}]
+
+      3677
+[{"produkts":"P0101","daudzums":4,"cena":61.18},{"produkts":"P0134","daudzums":4,"cena":292.45}]
+
+      3680
+[{"produkts":"P0253","daudzums":4,"cena":188.06},{"produkts":"P0093","daudzums":4,"cena":221.66}]
+
+      3686
+[{"produkts":"P0159","daudzums":4,"cena":287.2}]
+
+      3690
+[{"produkts":"P0050","daudzums":4,"cena":389.49}]
+
+      3694
+[{"produkts":"P0126","daudzums":4,"cena":55.93}]
+
+      3696
+[{"produkts":"P0234","daudzums":4,"cena":271.45}]
+
+      3697
+[{"produkts":"P0058","daudzums":4,"cena":229.01},{"produkts":"P0284","daudzums":4,"cena":260.95}]
+
+      3699
+[{"produkts":"P0176","daudzums":4,"cena":45.43},{"produkts":"P0119","daudzums":4,"cena":295.6}]
+
+      3700
+[{"produkts":"P0030","daudzums":4,"cena":393.69}]
+
+      3702
+[{"produkts":"P0284","daudzums":4,"cena":260.95},{"produkts":"P0125","daudzums":4,"cena":373.74}]
+
+      3709
+[{"produkts":"P0297","daudzums":4,"cena":99.42}]
+
+      3711
+[{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+      3713
+[{"produkts":"P0002","daudzums":4,"cena":161.37}]
+
+      3715
+[{"produkts":"P0054","daudzums":4,"cena":309.25}]
+
+      3716
+[{"produkts":"P0098","daudzums":4,"cena":220.61}]
+
+      3718
+[{"produkts":"P0001","daudzums":4,"cena":82.18},{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+      3720
+[{"produkts":"P0103","daudzums":4,"cena":219.56}]
+
+      3722
+[{"produkts":"P0050","daudzums":4,"cena":389.49}]
+
+      3727
+[{"produkts":"P0257","daudzums":4,"cena":107.82}]
+
+      3729
+[{"produkts":"P0124","daudzums":4,"cena":294.55}]
+
+      3735
+[{"produkts":"P0262","daudzums":4,"cena":106.77},{"produkts":"P0286","daudzums":4,"cena":22.33}]
+
+      3736
+[{"produkts":"P0131","daudzums":4,"cena":54.88}]
+
+      3742
+[{"produkts":"P0135","daudzums":4,"cena":371.64}]
+
+      3749
+[{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+      3753
+[{"produkts":"P0192","daudzums":4,"cena":121.47}]
+
+      3756
+[{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      3757
+[{"produkts":"P0030","daudzums":4,"cena":393.69}]
+
+      3771
+[{"produkts":"P0129","daudzums":4,"cena":293.5}]
+
+      3778
+[{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      3781
+[{"produkts":"P0119","daudzums":4,"cena":295.6}]
+
+      3790
+[{"produkts":"P0195","daudzums":4,"cena":359.04},{"produkts":"P0227","daudzums":4,"cena":114.12}]
+
+      3791
+[{"produkts":"P0278","daudzums":4,"cena":182.81},{"produkts":"P0008","daudzums":4,"cena":239.51}]
+
+      3792
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      3793
+[{"produkts":"P0018","daudzums":4,"cena":237.41},{"produkts":"P0121","daudzums":4,"cena":56.98},{"produkts":"P0004","daudzums":4,"cena":319.75},{"produkts":"P0183","daudzums":4,"cena":202.76}]
+
+      3795
+[{"produkts":"P0166","daudzums":4,"cena":47.53}]
+
+      3796
+[{"produkts":"P0171","daudzums":4,"cena":46.48}]
+
+      3809
+[{"produkts":"P0071","daudzums":4,"cena":67.48}]
+
+      3813
+[{"produkts":"P0227","daudzums":4,"cena":114.12}]
+
+      3817
+[{"produkts":"P0293","daudzums":4,"cena":179.66}]
+
+      3821
+[{"produkts":"P0272","daudzums":4,"cena":104.67}]
+
+      3822
+[{"produkts":"P0160","daudzums":4,"cena":366.39}]
+
+      3825
+[{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      3827
+[{"produkts":"P0263","daudzums":4,"cena":185.96}]
+
+      3831
+[{"produkts":"P0106","daudzums":4,"cena":60.13},{"produkts":"P0139","daudzums":4,"cena":291.4}]
+
+      3832
+[{"produkts":"P0147","daudzums":4,"cena":130.92}]
+
+      3833
+[{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+      3838
+[{"produkts":"P0100","daudzums":4,"cena":378.99}]
+
+      3845
+[{"produkts":"P0270","daudzums":4,"cena":343.29},{"produkts":"P0095","daudzums":4,"cena":380.04},{"produkts":"P0174","daudzums":4,"cena":284.05}]
+
+      3849
+[{"produkts":"P0088","daudzums":4,"cena":222.71}]
+
+      3852
+[{"produkts":"P0230","daudzums":4,"cena":351.69},{"produkts":"P0032","daudzums":4,"cena":155.07}]
+
+      3855
+[{"produkts":"P0204","daudzums":4,"cena":277.75}]
+
+      3856
+[{"produkts":"P0298","daudzums":4,"cena":178.61},{"produkts":"P0068","daudzums":4,"cena":226.91}]
+
+      3858
+[{"produkts":"P0246","daudzums":4,"cena":30.73}]
+
+      3864
+[{"produkts":"P0204","daudzums":4,"cena":277.75}]
+
+      3865
+[{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      3868
+[{"produkts":"P0075","daudzums":4,"cena":384.24}]
+
+      3877
+[{"produkts":"P0209","daudzums":4,"cena":276.7}]
+
+      3880
+[{"produkts":"P0198","daudzums":4,"cena":199.61}]
+
+      3884
+[{"produkts":"P0258","daudzums":4,"cena":187.01}]
+
+      3885
+[{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+      3900
+[{"produkts":"P0253","daudzums":4,"cena":188.06}]
+
+      3903
+[{"produkts":"P0159","daudzums":4,"cena":287.2},{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      3907
+[{"produkts":"P0047","daudzums":4,"cena":151.92},{"produkts":"P0275","daudzums":4,"cena":342.24},{"produkts":"P0063","daudzums":4,"cena":227.96}]
+
+      3910
+[{"produkts":"P0230","daudzums":4,"cena":351.69},{"produkts":"P0193","daudzums":4,"cena":200.66}]
+
+      3914
+[{"produkts":"P0114","daudzums":4,"cena":296.65},{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      3917
+[{"produkts":"P0209","daudzums":4,"cena":276.7}]
+
+      3918
+[{"produkts":"P0106","daudzums":4,"cena":60.13},{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+      3923
+[{"produkts":"P0133","daudzums":4,"cena":213.26},{"produkts":"P0236","daudzums":4,"cena":32.83}]
+
+      3925
+[{"produkts":"P0157","daudzums":4,"cena":128.82}]
+
+      3926
+[{"produkts":"P0126","daudzums":4,"cena":55.93}]
+
+      3931
+[{"produkts":"P0094","daudzums":4,"cena":300.85}]
+
+      3934
+[{"produkts":"P0296","daudzums":4,"cena":20.23},{"produkts":"P0085","daudzums":4,"cena":382.14}]
+
+      3938
+[{"produkts":"P0008","daudzums":4,"cena":239.51}]
+
+      3939
+[{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      3941
+[{"produkts":"P0102","daudzums":4,"cena":140.37}]
+
+      3946
+[{"produkts":"P0128","daudzums":4,"cena":214.31},{"produkts":"P0207","daudzums":4,"cena":118.32},{"produkts":"P0095","daudzums":4,"cena":380.04}]
+
+      3951
+[{"produkts":"P0266","daudzums":4,"cena":26.53}]
+
+      3959
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+      3972
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+      3973
+[{"produkts":"P0275","daudzums":4,"cena":342.24}]
+
+      3974
+[{"produkts":"P0288","daudzums":4,"cena":180.71},{"produkts":"P0071","daudzums":4,"cena":67.48},{"produkts":"P0202","daudzums":4,"cena":119.37}]
+
+      3980
+[{"produkts":"P0191","daudzums":4,"cena":42.28}]
+
+      3984
+[{"produkts":"P0260","daudzums":4,"cena":345.39}]
+
+      3990
+[{"produkts":"P0270","daudzums":4,"cena":343.29},{"produkts":"P0251","daudzums":4,"cena":29.68},{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      3996
+[{"produkts":"P0187","daudzums":4,"cena":122.52}]
+
+      4000
+[{"produkts":"P0225","daudzums":4,"cena":352.74}]
+
+      4003
+[{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      4007
+[{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      4008
+[{"produkts":"P0201","daudzums":4,"cena":40.18},{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+      4011
+[{"produkts":"P0297","daudzums":4,"cena":99.42}]
+
+      4013
+[{"produkts":"P0245","daudzums":4,"cena":348.54},{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+      4014
+[{"produkts":"P0078","daudzums":4,"cena":224.81}]
+
+      4015
+[{"produkts":"P0097","daudzums":4,"cena":141.42}]
+
+      4016
+[{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+      4023
+[{"produkts":"P0082","daudzums":4,"cena":144.57}]
+
+      4026
+[{"produkts":"P0158","daudzums":4,"cena":208.01}]
+
+      4029
+[{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+      4033
+[{"produkts":"P0275","daudzums":4,"cena":342.24}]
+
+      4034
+[{"produkts":"P0107","daudzums":4,"cena":139.32},{"produkts":"P0149","daudzums":4,"cena":289.3},{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      4044
+[{"produkts":"P0099","daudzums":4,"cena":299.8},{"produkts":"P0244","daudzums":4,"cena":269.35}]
+
+      4049
+[{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      4057
+[{"produkts":"P0130","daudzums":4,"cena":372.69},{"produkts":"P0086","daudzums":4,"cena":64.33},{"produkts":"P0252","daudzums":4,"cena":108.87},{"produkts":"P0278","daudzums":4,"cena":182.81}]
+
+      4061
+[{"produkts":"P0242","daudzums":4,"cena":110.97}]
+
+      4066
+[{"produkts":"P0016","daudzums":4,"cena":79.03},{"produkts":"P0235","daudzums":4,"cena":350.64}]
+
+      4070
+[{"produkts":"P0028","daudzums":4,"cena":235.31}]
+
+      4075
+[{"produkts":"P0057","daudzums":4,"cena":149.82}]
+
+      4077
+[{"produkts":"P0024","daudzums":4,"cena":315.55},{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+      4084
+[{"produkts":"P0280","daudzums":4,"cena":341.19}]
+
+      4089
+[{"produkts":"P0194","daudzums":4,"cena":279.85}]
+
+      4090
+[{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+      4103
+[{"produkts":"P0183","daudzums":4,"cena":202.76}]
+
+      4107
+[{"produkts":"P0091","daudzums":4,"cena":63.28}]
+
+      4112
+[{"produkts":"P0023","daudzums":4,"cena":236.36},{"produkts":"P0123","daudzums":4,"cena":215.36}]
+
+      4115
+[{"produkts":"P0102","daudzums":4,"cena":140.37}]
+
+      4116
+[{"produkts":"P0162","daudzums":4,"cena":127.77},{"produkts":"P0180","daudzums":4,"cena":362.19}]
+
+      4117
+[{"produkts":"P0233","daudzums":4,"cena":192.26},{"produkts":"P0280","daudzums":4,"cena":341.19},{"produkts":"P0105","daudzums":4,"cena":377.94},{"produkts":"P0050","daudzums":4,"cena":389.49}]
+
+      4121
+[{"produkts":"P0231","daudzums":4,"cena":33.88},{"produkts":"P0285","daudzums":4,"cena":340.14},{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+      4123
+[{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+      4124
+[{"produkts":"P0127","daudzums":4,"cena":135.12}]
+
+      4125
+[{"produkts":"P0079","daudzums":4,"cena":304}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      4129
+[{"produkts":"P0215","daudzums":4,"cena":354.84},{"produkts":"P0283","daudzums":4,"cena":181.76}]
+
+      4131
+[{"produkts":"P0012","daudzums":4,"cena":159.27}]
+
+      4135
+[{"produkts":"P0131","daudzums":4,"cena":54.88}]
+
+      4138
+[{"produkts":"P0218","daudzums":4,"cena":195.41}]
+
+      4140
+[{"produkts":"P0123","daudzums":4,"cena":215.36}]
+
+      4147
+[{"produkts":"P0104","daudzums":4,"cena":298.75}]
+
+      4150
+[{"produkts":"P0102","daudzums":4,"cena":140.37}]
+
+      4151
+[{"produkts":"P0214","daudzums":4,"cena":275.65}]
+
+      4162
+[{"produkts":"P0077","daudzums":4,"cena":145.62}]
+
+      4163
+[{"produkts":"P0256","daudzums":4,"cena":28.63}]
+
+      4171
+[{"produkts":"P0154","daudzums":4,"cena":288.25}]
+
+      4172
+[{"produkts":"P0134","daudzums":4,"cena":292.45}]
+
+      4174
+[{"produkts":"P0014","daudzums":4,"cena":317.65}]
+
+      4179
+[{"produkts":"P0230","daudzums":4,"cena":351.69},{"produkts":"P0056","daudzums":4,"cena":70.63}]
+
+      4183
+[{"produkts":"P0163","daudzums":4,"cena":206.96}]
+
+      4184
+[{"produkts":"P0062","daudzums":4,"cena":148.77}]
+
+      4187
+[{"produkts":"P0130","daudzums":4,"cena":372.69}]
+
+      4189
+[{"produkts":"P0264","daudzums":4,"cena":265.15},{"produkts":"P0021","daudzums":4,"cena":77.98},{"produkts":"P0205","daudzums":4,"cena":356.94}]
+
+      4190
+[{"produkts":"P0284","daudzums":4,"cena":260.95},{"produkts":"P0261","daudzums":4,"cena":27.58},{"produkts":"P0147","daudzums":4,"cena":130.92},{"produkts":"P0044","daudzums":4,"cena":311.35}]
+
+      4196
+[{"produkts":"P0037","daudzums":4,"cena":154.02},{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      4203
+[{"produkts":"P0258","daudzums":4,"cena":187.01}]
+
+      4211
+[{"produkts":"P0184","daudzums":4,"cena":281.95}]
+
+      4217
+[{"produkts":"P0113","daudzums":4,"cena":217.46}]
+
+      4218
+[{"produkts":"P0272","daudzums":4,"cena":104.67},{"produkts":"P0290","daudzums":4,"cena":339.09}]
+
+      4219
+[{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+      4220
+[{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+      4222
+[{"produkts":"P0032","daudzums":4,"cena":155.07}]
+
+      4229
+[{"produkts":"P0165","daudzums":4,"cena":365.34}]
+
+      4230
+[{"produkts":"P0002","daudzums":4,"cena":161.37},{"produkts":"P0020","daudzums":4,"cena":395.79}]
+
+      4235
+[{"produkts":"P0243","daudzums":4,"cena":190.16}]
+
+      4240
+[{"produkts":"P0292","daudzums":4,"cena":100.47},{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      4243
+[{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+      4245
+[{"produkts":"P0075","daudzums":4,"cena":384.24}]
+
+      4250
+[{"produkts":"P0005","daudzums":4,"cena":398.94}]
+
+      4255
+[{"produkts":"P0230","daudzums":4,"cena":351.69},{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+      4256
+[{"produkts":"P0109","daudzums":4,"cena":297.7},{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      4261
+[{"produkts":"P0067","daudzums":4,"cena":147.72}]
+
+      4274
+[{"produkts":"P0011","daudzums":4,"cena":80.08}]
+
+      4283
+[{"produkts":"P0273","daudzums":4,"cena":183.86},{"produkts":"P0221","daudzums":4,"cena":35.98}]
+
+      4293
+[{"produkts":"P0047","daudzums":4,"cena":151.92}]
+
+      4294
+[{"produkts":"P0076","daudzums":4,"cena":66.43}]
+
+      4298
+[{"produkts":"P0081","daudzums":4,"cena":65.38}]
+
+      4301
+[{"produkts":"P0240","daudzums":4,"cena":349.59},{"produkts":"P0084","daudzums":4,"cena":302.95}]
+
+      4312
+[{"produkts":"P0097","daudzums":4,"cena":141.42}]
+
+      4314
+[{"produkts":"P0168","daudzums":4,"cena":205.91}]
+
+      4315
+[{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+      4320
+[{"produkts":"P0051","daudzums":4,"cena":71.68}]
+
+      4324
+[{"produkts":"P0060","daudzums":4,"cena":387.39},{"produkts":"P0044","daudzums":4,"cena":311.35}]
+
+      4326
+[{"produkts":"P0137","daudzums":4,"cena":133.02},{"produkts":"P0129","daudzums":4,"cena":293.5}]
+
+      4329
+[{"produkts":"P0065","daudzums":4,"cena":386.34},{"produkts":"P0176","daudzums":4,"cena":45.43}]
+
+      4332
+[{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+      4334
+[{"produkts":"P0115","daudzums":4,"cena":375.84},{"produkts":"P0046","daudzums":4,"cena":72.73},{"produkts":"P0015","daudzums":4,"cena":396.84}]
+
+      4337
+[{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+      4343
+[{"produkts":"P0092","daudzums":4,"cena":142.47},{"produkts":"P0058","daudzums":4,"cena":229.01},{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      4347
+[{"produkts":"P0232","daudzums":4,"cena":113.07}]
+
+      4348
+[{"produkts":"P0016","daudzums":4,"cena":79.03},{"produkts":"P0254","daudzums":4,"cena":267.25},{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+      4350
+[{"produkts":"P0089","daudzums":4,"cena":301.9}]
+
+      4354
+[{"produkts":"P0085","daudzums":4,"cena":382.14}]
+
+      4361
+[{"produkts":"P0117","daudzums":4,"cena":137.22}]
+
+      4362
+[{"produkts":"P0043","daudzums":4,"cena":232.16}]
+
+      4363
+[{"produkts":"P0097","daudzums":4,"cena":141.42}]
+
+      4366
+[{"produkts":"P0090","daudzums":4,"cena":381.09}]
+
+      4370
+[{"produkts":"P0127","daudzums":4,"cena":135.12}]
+
+      4380
+[{"produkts":"P0138","daudzums":4,"cena":212.21}]
+
+      4382
+[{"produkts":"P0053","daudzums":4,"cena":230.06}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      4399
+[{"produkts":"P0225","daudzums":4,"cena":352.74},{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      4400
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      4402
+[{"produkts":"P0277","daudzums":4,"cena":103.62}]
+
+      4405
+[{"produkts":"P0258","daudzums":4,"cena":187.01},{"produkts":"P0099","daudzums":4,"cena":299.8},{"produkts":"P0033","daudzums":4,"cena":234.26}]
+
+      4407
+[{"produkts":"P0145","daudzums":4,"cena":369.54}]
+
+      4422
+[{"produkts":"P0070","daudzums":4,"cena":385.29}]
+
+      4423
+[{"produkts":"P0164","daudzums":4,"cena":286.15},{"produkts":"P0220","daudzums":4,"cena":353.79}]
+
+      4429
+[{"produkts":"P0101","daudzums":4,"cena":61.18},{"produkts":"P0135","daudzums":4,"cena":371.64}]
+
+      4431
+[{"produkts":"P0273","daudzums":4,"cena":183.86}]
+
+      4439
+[{"produkts":"P0258","daudzums":4,"cena":187.01}]
+
+      4444
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+      4451
+[{"produkts":"P0234","daudzums":4,"cena":271.45}]
+
+      4454
+[{"produkts":"P0194","daudzums":4,"cena":279.85}]
+
+      4457
+[{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+      4465
+[{"produkts":"P0232","daudzums":4,"cena":113.07}]
+
+      4468
+[{"produkts":"P0206","daudzums":4,"cena":39.13},{"produkts":"P0282","daudzums":4,"cena":102.57}]
+
+      4472
+[{"produkts":"P0198","daudzums":4,"cena":199.61}]
+
+      4473
+[{"produkts":"P0154","daudzums":4,"cena":288.25}]
+
+      4477
+[{"produkts":"P0247","daudzums":4,"cena":109.92}]
+
+      4478
+[{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      4480
+[{"produkts":"P0259","daudzums":4,"cena":266.2}]
+
+      4484
+[{"produkts":"P0064","daudzums":4,"cena":307.15}]
+
+      4491
+[{"produkts":"P0209","daudzums":4,"cena":276.7},{"produkts":"P0201","daudzums":4,"cena":40.18}]
+
+      4495
+[{"produkts":"P0054","daudzums":4,"cena":309.25}]
+
+      4497
+[{"produkts":"P0012","daudzums":4,"cena":159.27}]
+
+      4506
+[{"produkts":"P0102","daudzums":4,"cena":140.37},{"produkts":"P0035","daudzums":4,"cena":392.64}]
+
+      4508
+[{"produkts":"P0261","daudzums":4,"cena":27.58},{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      4509
+[{"produkts":"P0213","daudzums":4,"cena":196.46}]
+
+      4510
+[{"produkts":"P0125","daudzums":4,"cena":373.74}]
+
+      4512
+[{"produkts":"P0064","daudzums":4,"cena":307.15},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      4514
+[{"produkts":"P0065","daudzums":4,"cena":386.34},{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      4521
+[{"produkts":"P0288","daudzums":4,"cena":180.71}]
+
+      4530
+[{"produkts":"P0016","daudzums":4,"cena":79.03}]
+
+      4532
+[{"produkts":"P0139","daudzums":4,"cena":291.4}]
+
+      4536
+[{"produkts":"P0074","daudzums":4,"cena":305.05},{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+      4538
+[{"produkts":"P0291","daudzums":4,"cena":21.28}]
+
+      4540
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      4547
+[{"produkts":"P0264","daudzums":4,"cena":265.15},{"produkts":"P0284","daudzums":4,"cena":260.95}]
+
+      4550
+[{"produkts":"P0262","daudzums":4,"cena":106.77},{"produkts":"P0067","daudzums":4,"cena":147.72},{"produkts":"P0199","daudzums":4,"cena":278.8}]
+
+      4579
+[{"produkts":"P0015","daudzums":4,"cena":396.84},{"produkts":"P0228","daudzums":4,"cena":193.31},{"produkts":"P0133","daudzums":4,"cena":213.26}]
+
+      4589
+[{"produkts":"P0263","daudzums":4,"cena":185.96}]
+
+      4597
+[{"produkts":"P0201","daudzums":4,"cena":40.18}]
+
+      4602
+[{"produkts":"P0238","daudzums":4,"cena":191.21}]
+
+      4604
+[{"produkts":"P0196","daudzums":4,"cena":41.23}]
+
+      4607
+[{"produkts":"P0268","daudzums":4,"cena":184.91}]
+
+      4609
+[{"produkts":"P0081","daudzums":4,"cena":65.38}]
+
+      4610
+[{"produkts":"P0229","daudzums":4,"cena":272.5},{"produkts":"P0173","daudzums":4,"cena":204.86},{"produkts":"P0243","daudzums":4,"cena":190.16}]
+
+      4612
+[{"produkts":"P0163","daudzums":4,"cena":206.96}]
+
+      4617
+[{"produkts":"P0029","daudzums":4,"cena":314.5},{"produkts":"P0093","daudzums":4,"cena":221.66}]
+
+      4619
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      4620
+[{"produkts":"P0075","daudzums":4,"cena":384.24}]
+
+      4623
+[{"produkts":"P0062","daudzums":4,"cena":148.77}]
+
+      4631
+[{"produkts":"P0073","daudzums":4,"cena":225.86},{"produkts":"P0059","daudzums":4,"cena":308.2}]
+
+      4633
+[{"produkts":"P0081","daudzums":4,"cena":65.38}]
+
+      4637
+[{"produkts":"P0070","daudzums":4,"cena":385.29}]
+
+      4640
+[{"produkts":"P0270","daudzums":4,"cena":343.29}]
+
+      4653
+[{"produkts":"P0003","daudzums":4,"cena":240.56},{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+      4659
+[{"produkts":"P0194","daudzums":4,"cena":279.85}]
+
+      4660
+[{"produkts":"P0154","daudzums":4,"cena":288.25}]
+
+      4663
+[{"produkts":"P0074","daudzums":4,"cena":305.05}]
+
+      4670
+[{"produkts":"P0104","daudzums":4,"cena":298.75}]
+
+      4679
+[{"produkts":"P0146","daudzums":4,"cena":51.73}]
+
+      4680
+[{"produkts":"P0076","daudzums":4,"cena":66.43}]
+
+      4681
+[{"produkts":"P0026","daudzums":4,"cena":76.93}]
+
+      4684
+[{"produkts":"P0299","daudzums":4,"cena":257.8}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      4685
+[{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      4689
+[{"produkts":"P0014","daudzums":4,"cena":317.65}]
+
+      4691
+[{"produkts":"P0203","daudzums":4,"cena":198.56}]
+
+      4701
+[{"produkts":"P0164","daudzums":4,"cena":286.15}]
+
+      4713
+[{"produkts":"P0134","daudzums":4,"cena":292.45}]
+
+      4716
+[{"produkts":"P0022","daudzums":4,"cena":157.17}]
+
+      4718
+[{"produkts":"P0153","daudzums":4,"cena":209.06},{"produkts":"P0147","daudzums":4,"cena":130.92},{"produkts":"P0092","daudzums":4,"cena":142.47}]
+
+      4727
+[{"produkts":"P0181","daudzums":4,"cena":44.38},{"produkts":"P0171","daudzums":4,"cena":46.48}]
+
+      4728
+[{"produkts":"P0062","daudzums":4,"cena":148.77}]
+
+      4731
+[{"produkts":"P0047","daudzums":4,"cena":151.92},{"produkts":"P0152","daudzums":4,"cena":129.87}]
+
+      4736
+[{"produkts":"P0285","daudzums":4,"cena":340.14},{"produkts":"P0132","daudzums":4,"cena":134.07},{"produkts":"P0053","daudzums":4,"cena":230.06}]
+
+      4740
+[{"produkts":"P0214","daudzums":4,"cena":275.65}]
+
+      4741
+[{"produkts":"P0258","daudzums":4,"cena":187.01}]
+
+      4745
+[{"produkts":"P0275","daudzums":4,"cena":342.24}]
+
+      4754
+[{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+      4756
+[{"produkts":"P0215","daudzums":4,"cena":354.84},{"produkts":"P0153","daudzums":4,"cena":209.06}]
+
+      4759
+[{"produkts":"P0087","daudzums":4,"cena":143.52},{"produkts":"P0023","daudzums":4,"cena":236.36}]
+
+      4760
+[{"produkts":"P0021","daudzums":4,"cena":77.98}]
+
+      4761
+[{"produkts":"P0097","daudzums":4,"cena":141.42},{"produkts":"P0074","daudzums":4,"cena":305.05}]
+
+      4765
+[{"produkts":"P0113","daudzums":4,"cena":217.46}]
+
+      4767
+[{"produkts":"P0101","daudzums":4,"cena":61.18}]
+
+      4769
+[{"produkts":"P0257","daudzums":4,"cena":107.82},{"produkts":"P0065","daudzums":4,"cena":386.34}]
+
+      4775
+[{"produkts":"P0235","daudzums":4,"cena":350.64}]
+
+      4780
+[{"produkts":"P0006","daudzums":4,"cena":81.13}]
+
+      4786
+[{"produkts":"P0024","daudzums":4,"cena":315.55}]
+
+      4789
+[{"produkts":"P0035","daudzums":4,"cena":392.64}]
+
+      4792
+[{"produkts":"P0001","daudzums":4,"cena":82.18}]
+
+      4793
+[{"produkts":"P0206","daudzums":4,"cena":39.13}]
+
+      4794
+[{"produkts":"P0196","daudzums":4,"cena":41.23}]
+
+      4798
+[{"produkts":"P0079","daudzums":4,"cena":304}]
+
+      4802
+[{"produkts":"P0215","daudzums":4,"cena":354.84}]
+
+      4806
+[{"produkts":"P0175","daudzums":4,"cena":363.24},{"produkts":"P0063","daudzums":4,"cena":227.96}]
+
+      4813
+[{"produkts":"P0092","daudzums":4,"cena":142.47}]
+
+      4814
+[{"produkts":"P0269","daudzums":4,"cena":264.1}]
+
+      4822
+[{"produkts":"P0190","daudzums":4,"cena":360.09}]
+
+      4824
+[{"produkts":"P0092","daudzums":4,"cena":142.47}]
+
+      4825
+[{"produkts":"P0010","daudzums":4,"cena":397.89}]
+
+      4828
+[{"produkts":"P0041","daudzums":4,"cena":73.78}]
+
+      4830
+[{"produkts":"P0184","daudzums":4,"cena":281.95}]
+
+      4832
+[{"produkts":"P0178","daudzums":4,"cena":203.81},{"produkts":"P0231","daudzums":4,"cena":33.88}]
+
+      4836
+[{"produkts":"P0149","daudzums":4,"cena":289.3}]
+
+      4837
+[{"produkts":"P0274","daudzums":4,"cena":263.05}]
+
+      4841
+[{"produkts":"P0084","daudzums":4,"cena":302.95},{"produkts":"P0036","daudzums":4,"cena":74.83},{"produkts":"P0160","daudzums":4,"cena":366.39},{"produkts":"P0004","daudzums":4,"cena":319.75}]
+
+      4845
+[{"produkts":"P0175","daudzums":4,"cena":363.24},{"produkts":"P0172","daudzums":4,"cena":125.67}]
+
+      4849
+[{"produkts":"P0134","daudzums":4,"cena":292.45}]
+
+      4854
+[{"produkts":"P0207","daudzums":4,"cena":118.32}]
+
+      4857
+[{"produkts":"P0001","daudzums":4,"cena":82.18},{"produkts":"P0183","daudzums":4,"cena":202.76}]
+
+      4858
+[{"produkts":"P0069","daudzums":4,"cena":306.1},{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+      4863
+[{"produkts":"P0252","daudzums":4,"cena":108.87}]
+
+      4866
+[{"produkts":"P0173","daudzums":4,"cena":204.86}]
+
+      4872
+[{"produkts":"P0088","daudzums":4,"cena":222.71},{"produkts":"P0017","daudzums":4,"cena":158.22}]
+
+      4874
+[{"produkts":"P0233","daudzums":4,"cena":192.26}]
+
+      4879
+[{"produkts":"P0281","daudzums":4,"cena":23.38},{"produkts":"P0270","daudzums":4,"cena":343.29}]
+
+      4885
+[{"produkts":"P0230","daudzums":4,"cena":351.69}]
+
+      4889
+[{"produkts":"P0003","daudzums":4,"cena":240.56}]
+
+      4890
+[{"produkts":"P0203","daudzums":4,"cena":198.56}]
+
+      4893
+[{"produkts":"P0285","daudzums":4,"cena":340.14}]
+
+      4896
+[{"produkts":"P0101","daudzums":4,"cena":61.18}]
+
+      4898
+[{"produkts":"P0068","daudzums":4,"cena":226.91}]
+
+      4899
+[{"produkts":"P0283","daudzums":4,"cena":181.76}]
+
+      4900
+[{"produkts":"P0127","daudzums":4,"cena":135.12}]
+
+      4901
+[{"produkts":"P0119","daudzums":4,"cena":295.6},{"produkts":"P0102","daudzums":4,"cena":140.37}]
+
+      4905
+[{"produkts":"P0029","daudzums":4,"cena":314.5}]
+
+      4906
+[{"produkts":"P0298","daudzums":4,"cena":178.61}]
+
+      4908
+[{"produkts":"P0085","daudzums":4,"cena":382.14},{"produkts":"P0087","daudzums":4,"cena":143.52}]
+
+
+        ID
+----------
+RINDAS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      4909
+[{"produkts":"P0142","daudzums":4,"cena":131.97}]
+
+      4914
+[{"produkts":"P0279","daudzums":4,"cena":262}]
+
+      4915
+[{"produkts":"P0182","daudzums":4,"cena":123.57}]
+
+      4920
+[{"produkts":"P0195","daudzums":4,"cena":359.04},{"produkts":"P0290","daudzums":4,"cena":339.09}]
+
+      4928
+[{"produkts":"P0121","daudzums":4,"cena":56.98},{"produkts":"P0093","daudzums":4,"cena":221.66}]
+
+      4930
+[{"produkts":"P0004","daudzums":4,"cena":319.75}]
+
+      4932
+[{"produkts":"P0270","daudzums":4,"cena":343.29},{"produkts":"P0035","daudzums":4,"cena":392.64}]
+
+      4948
+[{"produkts":"P0070","daudzums":4,"cena":385.29}]
+
+      4950
+[{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      4955
+[{"produkts":"P0192","daudzums":4,"cena":121.47},{"produkts":"P0009","daudzums":4,"cena":318.7}]
+
+      4957
+[{"produkts":"P0162","daudzums":4,"cena":127.77}]
+
+      4962
+[{"produkts":"P0141","daudzums":4,"cena":52.78}]
+
+      4965
+[{"produkts":"P0132","daudzums":4,"cena":134.07}]
+
+      4966
+[{"produkts":"P0013","daudzums":4,"cena":238.46}]
+
+      4968
+[{"produkts":"P0019","daudzums":4,"cena":316.6}]
+
+      4970
+[{"produkts":"P0274","daudzums":4,"cena":263.05}]
+
+      4974
+[{"produkts":"P0288","daudzums":4,"cena":180.71}]
+
+      4982
+[{"produkts":"P0102","daudzums":4,"cena":140.37}]
+
+      4983
+[{"produkts":"P0174","daudzums":4,"cena":284.05}]
+
+      4994
+[{"produkts":"P0224","daudzums":4,"cena":273.55}]
+
+      5000
+[{"produkts":"P0300","daudzums":4,"cena":336.99},{"produkts":"P0079","daudzums":4,"cena":304},{"produkts":"P0258","daudzums":4,"cena":187.01}]
+
+
+1191 rows selected.
+
+SQL> 
+SQL> -- [JC1] (atbilst C1) JSON_VALUE - skalāras vērtības ar norādītu SQL datu tipu
+SQL> select JSON_VALUE(pj.DOK, '$.nr'              RETURNING number(6))     nr,
+  2         JSON_VALUE(pj.DOK, '$.datums'          RETURNING date)          datums,
+  3         JSON_VALUE(pj.DOK, '$.klients.uzvards' RETURNING varchar2(30))  uzvards,
+  4         JSON_VALUE(pj.DOK, '$.summa'           RETURNING number(10,2))  summa
+  5  from PASUTIJUMI_JSON pj
+  6  where JSON_VALUE(pj.DOK, '$.statuss' RETURNING varchar2(12)) = 'atcelts'
+  7    and JSON_VALUE(pj.DOK, '$.summa'   RETURNING number(10,2)) > 1000
+  8  order by nr;
+
+        NR DATUMS             UZVARDS                             SUMMA
+---------- ------------------ ------------------------------ ----------
+    100004 30-NOV-25          Kalniņš                           3082.11
+    100018 02-FEB-25          Vītols                            2988.53
+    100026 06-NOV-25          Kalniņš                            2699.7
+    100028 12-JUL-25          Jansons                           1167.38
+    100041 30-MAY-25          Zariņa                            1398.81
+    100044 28-MAR-25          Vītols                            1867.73
+    100046 19-JAN-25          Bērziņš                           1933.87
+    100049 16-JUL-25          Liepa                             1988.49
+    100054 11-OCT-26          Bērziņš                            1661.7
+    100070 07-OCT-25          Krūmiņš                           1670.89
+    100075 04-JAN-26          Egle                              2332.04
+    100098 23-NOV-25          Zariņa                            2071.04
+    100123 12-MAR-25          Zariņa                            2695.44
+    100128 24-JUN-26          Priede                            1146.18
+    100129 24-JAN-26          Krūmiņš                           2927.49
+    100136 02-NOV-25          Zariņa                            1190.64
+    100138 01-NOV-26          Zariņa                            1499.73
+    100140 23-MAY-26          Kalniņš                           2409.18
+    100150 17-SEP-25          Vītols                            1795.49
+    100153 30-OCT-26          Zariņa                            1441.69
+    100163 07-MAR-26          Priede                            1570.36
+    100172 05-JUN-26          Krūmiņš                           1260.83
+    100179 12-JAN-26          Bērziņš                           1842.37
+    100210 22-SEP-25          Liepa                             1632.86
+    100229 11-MAR-25          Egle                              1494.44
+    100248 22-MAR-25          Kalniņš                           2639.22
+    100250 06-APR-26          Krūmiņš                           1406.93
+    100271 15-JUN-25          Vītols                            2772.09
+    100274 25-SEP-25          Liepa                             1161.96
+    100300 10-MAR-25          Vītols                            1393.84
+    100325 11-MAR-25          Ozola                             1510.67
+    100357 22-JUN-26          Egle                              4285.39
+    100363 10-MAY-25          Bērziņš                           1515.32
+    100366 02-DEC-25          Vītols                            2975.35
+    100373 24-MAY-25          Bērziņš                           1333.51
+    100377 10-APR-26          Jansons                           2388.26
+    100384 20-AUG-25          Priede                            1208.16
+    100389 23-FEB-25          Liepa                             2800.51
+    100401 27-FEB-26          Priede                            1744.83
+    100408 22-MAR-25          Vītols                            3074.34
+    100427 11-APR-26          Priede                            4865.73
+    100428 28-JAN-26          Egle                              2350.99
+    100435 17-MAR-25          Zariņa                            3287.54
+    100439 19-DEC-25          Kalniņš                           2441.31
+    100446 11-MAR-25          Bērziņš                           1531.55
+    100453 25-JUL-25          Vītols                            2251.36
+    100465 11-APR-26          Bērziņš                           2529.41
+    100476 11-APR-25          Zariņa                             1169.8
+    100480 26-JUN-25          Priede                            2057.49
+    100498 05-OCT-26          Kalniņš                           2410.69
+    100512 23-DEC-25          Bērziņš                           1045.36
+    100518 22-MAR-25          Zariņa                            1537.81
+    100523 27-APR-26          Kalniņš                           3246.91
+    100528 08-JUL-26          Vītols                            1422.15
+    100532 08-DEC-25          Egle                              3888.74
+    100542 04-FEB-25          Ozola                             2315.96
+    100543 07-NOV-26          Kalniņš                           3916.59
+    100555 13-NOV-26          Ozola                             3395.19
+    100577 15-AUG-26          Bērziņš                           1099.52
+    100608 24-AUG-25          Ozola                             1432.75
+    100623 14-APR-25          Egle                              1082.11
+    100628 03-JAN-25          Egle                               3043.1
+    100659 27-NOV-25          Ozola                             1619.33
+    100660 29-NOV-25          Bērziņš                           1887.44
+    100666 20-JUN-25          Jansons                           1143.11
+    100675 01-NOV-25          Egle                              1772.69
+    100676 27-AUG-26          Bērziņš                           1256.62
+    100684 02-MAY-26          Egle                              1582.03
+    100690 07-DEC-25          Ozola                              3057.1
+    100701 17-FEB-26          Jansons                           2493.53
+    100724 13-FEB-26          Liepa                             1585.06
+    100740 06-MAY-25          Krūmiņš                           1816.11
+    100747 11-NOV-25          Bērziņš                           2112.88
+    100768 04-JUN-26          Priede                            1112.02
+    100773 08-JAN-26          Ozola                             1591.82
+    100780 29-MAY-25          Zariņa                            2166.16
+    100781 31-JAN-26          Priede                            4603.93
+    100786 28-APR-25          Ozola                             3071.96
+    100791 08-SEP-25          Krūmiņš                           1482.48
+    100816 02-FEB-25          Liepa                             1521.53
+    100832 17-MAY-26          Zariņa                            3111.33
+    100840 30-NOV-25          Liepa                             1897.95
+    100854 30-AUG-26          Krūmiņš                           2192.06
+    100865 13-OCT-26          Zariņa                            1226.46
+    100888 25-JUN-26          Zariņa                            1464.48
+    100894 06-OCT-25          Egle                              1275.34
+    100911 10-APR-26          Krūmiņš                           2341.65
+    100936 26-MAY-26          Zariņa                            1367.76
+    100966 05-NOV-26          Bērziņš                           2791.79
+    100972 22-JUN-25          Bērziņš                           2801.07
+    100996 19-APR-25          Egle                              3631.04
+    101019 20-JAN-26          Zariņa                            2526.61
+    101053 30-OCT-25          Kalniņš                           1297.57
+    101056 26-NOV-25          Zariņa                            2010.56
+    101066 09-JAN-25          Egle                              2042.37
+    101076 05-JUN-25          Jansons                           2538.89
+    101095 06-DEC-25          Egle                              2060.55
+    101107 01-JUN-26          Egle                               3313.5
+    101112 07-AUG-25          Ozola                             2861.51
+    101144 21-JUN-25          Vītols                            1715.25
+    101157 27-APR-26          Ozola                              2330.9
+    101167 13-APR-25          Bērziņš                           2752.38
+    101178 22-NOV-25          Liepa                             1861.21
+    101180 22-AUG-26          Liepa                              2417.6
+    101182 17-SEP-25          Kalniņš                           1135.45
+    101184 21-JAN-26          Bērziņš                           2609.25
+    101193 21-DEC-25          Bērziņš                           2258.17
+    101199 29-APR-26          Ozola                             2277.21
+    101207 21-AUG-25          Ozola                              1141.8
+    101210 18-AUG-25          Krūmiņš                           2687.21
+    101211 26-SEP-25          Jansons                           2224.39
+    101220 15-NOV-26          Kalniņš                           2641.68
+    101225 06-DEC-25          Bērziņš                           2223.02
+    101255 26-JUN-25          Bērziņš                           1363.51
+    101256 01-AUG-25          Kalniņš                           1234.93
+    101257 31-DEC-25          Vītols                            1378.82
+    101266 23-OCT-26          Kalniņš                            1182.4
+    101273 25-AUG-26          Jansons                           1528.31
+    101280 03-JUL-26          Vītols                             1197.5
+    101312 02-SEP-26          Zariņa                            3193.77
+    101315 19-NOV-26          Ozola                                2719
+    101323 21-OCT-25          Kalniņš                           3132.47
+    101336 07-JUN-25          Priede                            1168.83
+    101337 23-MAY-26          Krūmiņš                           2333.45
+    101358 04-DEC-25          Bērziņš                           3353.84
+    101363 17-JUL-25          Krūmiņš                           2292.47
+    101378 02-APR-25          Krūmiņš                           1518.63
+    101393 17-FEB-25          Egle                              3987.43
+    101399 06-FEB-26          Egle                               1172.3
+    101411 01-JAN-25          Liepa                             4370.18
+    101412 28-MAR-26          Bērziņš                           2744.75
+    101436 20-MAR-26          Priede                             3107.5
+    101448 15-MAR-26          Kalniņš                           3170.32
+    101456 13-FEB-25          Bērziņš                           2580.88
+    101468 01-JAN-26          Krūmiņš                           1273.59
+    101483 01-AUG-25          Zariņa                            1241.99
+    101532 05-FEB-26          Liepa                             1160.86
+    101548 28-DEC-25          Krūmiņš                           2855.61
+    101550 10-APR-26          Egle                              2913.44
+    101554 17-MAR-25          Ozola                              2826.7
+    101571 12-FEB-25          Jansons                           1720.45
+    101577 29-MAR-25          Egle                              1858.49
+    101583 26-MAR-25          Vītols                            4457.99
+    101587 14-JUN-25          Jansons                           2835.67
+    101610 18-OCT-26          Priede                            4360.34
+    101632 24-AUG-25          Ozola                             1686.47
+    101638 14-APR-25          Bērziņš                           1593.47
+    101648 19-AUG-25          Vītols                            1287.31
+    101664 13-JUL-25          Jansons                           1568.99
+    101667 31-OCT-25          Jansons                           1987.42
+    101690 09-OCT-25          Ozola                             1752.11
+    101722 01-JAN-25          Priede                            2158.45
+    101737 16-SEP-25          Vītols                             4311.6
+    101743 16-APR-26          Bērziņš                           3659.62
+    101744 06-APR-26          Vītols                            1989.96
+    101749 07-JUN-26          Liepa                             2485.39
+    101760 20-MAR-25          Jansons                           2576.15
+    101768 04-OCT-26          Ozola                             3076.54
+    101771 17-NOV-25          Krūmiņš                           1280.77
+    101772 05-OCT-26          Jansons                           1517.49
+    101783 09-JUL-25          Liepa                             2523.18
+    101786 30-NOV-26          Liepa                             2323.55
+    101801 17-JUN-25          Krūmiņš                           1831.99
+    101803 11-FEB-26          Bērziņš                           2352.12
+    101804 14-AUG-26          Bērziņš                           1468.15
+    101816 04-OCT-25          Vītols                             1870.4
+    101848 29-NOV-26          Liepa                              1416.4
+    101859 16-AUG-25          Krūmiņš                           2939.87
+    101861 06-AUG-25          Zariņa                            1037.41
+    101877 19-APR-26          Bērziņš                           3013.35
+    101913 02-AUG-26          Zariņa                            1983.12
+    101939 29-JUN-26          Zariņa                             2030.2
+    101943 22-JUN-26          Vītols                            1639.77
+    101946 13-SEP-26          Egle                              2594.95
+    101974 21-AUG-26          Kalniņš                           1320.91
+    102001 13-MAY-26          Vītols                            1247.41
+    102009 02-AUG-25          Krūmiņš                           1879.77
+    102012 25-JUN-25          Bērziņš                           3411.98
+    102015 10-NOV-25          Zariņa                            2341.93
+    102020 05-NOV-25          Krūmiņš                           2071.38
+    102023 27-MAR-25          Priede                            1121.63
+    102030 22-DEC-25          Kalniņš                           2648.92
+    102040 15-MAY-25          Zariņa                            1643.85
+    102049 11-MAY-26          Kalniņš                           1527.35
+    102061 17-MAY-26          Vītols                            3075.37
+    102067 08-MAR-26          Ozola                             2812.84
+    102070 20-AUG-26          Egle                              1756.29
+    102073 17-DEC-25          Liepa                             1334.95
+    102077 19-APR-25          Liepa                             2129.45
+    102083 29-MAR-25          Vītols                            1535.82
+    102086 18-JUL-26          Priede                            2616.48
+    102087 17-MAY-26          Egle                              1856.81
+    102097 02-APR-25          Ozola                             2362.01
+    102106 18-OCT-26          Liepa                              3190.1
+    102109 20-NOV-26          Krūmiņš                           1501.95
+    102113 24-MAY-26          Ozola                             1518.46
+    102114 06-JUL-25          Kalniņš                           3173.02
+
+        NR DATUMS             UZVARDS                             SUMMA
+---------- ------------------ ------------------------------ ----------
+    102115 27-FEB-26          Bērziņš                           1983.35
+    102126 31-MAR-25          Jansons                           1660.61
+    102129 16-AUG-26          Krūmiņš                           1050.46
+    102130 11-SEP-26          Kalniņš                           3585.16
+    102147 28-NOV-26          Liepa                             1353.95
+    102189 20-FEB-26          Liepa                             1493.99
+    102202 23-OCT-25          Liepa                              1528.7
+    102211 14-JAN-26          Vītols                            1516.38
+    102216 05-SEP-25          Zariņa                            1775.82
+    102233 31-OCT-25          Zariņa                            2055.48
+    102240 27-MAY-25          Ozola                             4345.55
+    102246 10-SEP-26          Ozola                             1080.11
+    102267 14-MAR-25          Egle                              1177.31
+    102286 31-MAR-25          Priede                             2274.4
+    102302 07-AUG-25          Jansons                           1977.62
+    102318 15-JUL-26          Ozola                             1387.77
+    102334 05-OCT-26          Zariņa                            1445.41
+    102352 17-SEP-26          Ozola                             1077.99
+    102353 08-JAN-25          Krūmiņš                            4241.9
+    102370 27-MAY-26          Priede                            1973.89
+    102371 15-JUN-25          Krūmiņš                           1409.22
+    102387 23-AUG-26          Vītols                            2202.74
+    102389 20-SEP-25          Vītols                             3808.6
+    102398 22-MAR-25          Vītols                            2349.13
+    102401 09-FEB-26          Bērziņš                           2138.85
+    102403 14-JAN-26          Jansons                           2815.77
+    102409 01-FEB-26          Bērziņš                           1010.61
+    102415 22-MAY-26          Jansons                           3255.71
+    102416 05-MAY-25          Vītols                            1496.27
+    102421 20-APR-26          Liepa                             2839.19
+    102437 13-MAY-25          Bērziņš                           1728.67
+    102441 25-JAN-25          Priede                            3213.62
+    102448 30-SEP-25          Priede                            2523.91
+    102451 20-JAN-25          Vītols                            2287.22
+    102462 16-MAY-25          Bērziņš                            1834.9
+    102473 26-OCT-25          Ozola                             3574.95
+    102481 18-MAR-25          Bērziņš                           1059.13
+    102493 11-JAN-25          Liepa                             1091.56
+    102498 02-MAY-25          Priede                             2235.9
+    102502 15-JUN-25          Egle                              3285.77
+    102509 02-FEB-25          Kalniņš                           1032.42
+    102511 14-JUN-26          Jansons                           1581.59
+    102541 17-JAN-25          Bērziņš                           1090.53
+    102551 11-JUL-26          Egle                              2044.28
+    102566 17-AUG-26          Vītols                            1158.37
+    102567 07-MAR-26          Liepa                             2453.02
+    102570 03-FEB-25          Kalniņš                           1412.01
+    102571 07-FEB-26          Liepa                              1682.9
+    102574 26-JAN-26          Liepa                             1431.66
+    102587 06-JAN-25          Kalniņš                           2275.07
+    102607 16-FEB-25          Priede                            2154.76
+    102609 12-SEP-25          Bērziņš                           1244.35
+    102622 13-OCT-25          Vītols                            2708.77
+    102630 28-JUL-25          Priede                            1739.68
+    102633 18-JAN-26          Liepa                             1885.78
+    102656 05-JUL-25          Priede                            1611.47
+    102662 04-OCT-26          Priede                             1243.3
+    102664 20-APR-25          Liepa                             1030.56
+    102672 01-JUN-26          Liepa                             2049.53
+    102674 17-JUL-25          Jansons                            1920.5
+    102691 26-SEP-25          Egle                              2638.91
+    102692 08-JUL-25          Liepa                             3002.32
+    102699 25-SEP-26          Ozola                             2552.87
+    102703 16-JAN-26          Priede                             2662.9
+    102707 02-FEB-25          Kalniņš                            2565.2
+    102709 18-NOV-26          Priede                            1784.73
+    102721 20-AUG-25          Bērziņš                           1160.75
+    102745 18-MAR-26          Vītols                            2721.35
+    102748 13-AUG-26          Bērziņš                           1051.92
+    102753 02-FEB-25          Jansons                            2826.7
+    102755 04-FEB-26          Jansons                           1790.36
+    102763 04-JAN-26          Ozola                             1067.19
+    102766 26-APR-25          Jansons                           1547.33
+    102781 23-DEC-25          Priede                            1557.87
+    102798 23-JUN-25          Liepa                             3149.94
+    102802 06-SEP-25          Kalniņš                           1817.79
+    102805 05-OCT-25          Jansons                           1308.31
+    102812 10-FEB-25          Kalniņš                           1055.19
+    102817 23-JAN-26          Vītols                            1519.25
+    102823 18-DEC-25          Egle                              1717.79
+    102838 05-SEP-25          Krūmiņš                           2433.52
+    102842 15-NOV-26          Priede                            1658.85
+    102846 10-FEB-25          Jansons                           1715.69
+    102868 27-MAR-25          Priede                            4231.64
+    102874 07-JUL-26          Liepa                             1841.65
+    102898 10-MAR-25          Ozola                             3378.44
+    102899 18-JUN-26          Egle                              3471.28
+    102915 30-DEC-25          Ozola                             2269.98
+    102926 07-OCT-25          Krūmiņš                           3755.61
+    102929 09-MAR-26          Zariņa                            1088.15
+    102941 17-APR-26          Egle                              1191.53
+    102969 12-SEP-25          Bērziņš                           2862.16
+    102984 22-MAY-26          Egle                               1769.2
+    103008 14-APR-26          Bērziņš                           1618.21
+    103017 01-AUG-25          Zariņa                            2293.37
+    103022 11-JUN-25          Ozola                             1396.92
+    103029 14-FEB-26          Jansons                           1703.66
+    103035 15-AUG-26          Krūmiņš                           1547.72
+    103038 30-SEP-25          Egle                              1783.95
+    103039 31-AUG-26          Bērziņš                            1162.9
+    103054 28-APR-25          Jansons                            3500.9
+    103055 12-NOV-25          Bērziņš                           2390.58
+    103066 30-AUG-26          Vītols                            1054.91
+    103067 25-JAN-26          Krūmiņš                           1001.23
+    103069 24-MAY-26          Zariņa                            1190.94
+    103086 30-APR-25          Krūmiņš                           3045.48
+    103093 01-JUL-25          Krūmiņš                           1045.81
+    103100 13-FEB-26          Vītols                            2881.33
+    103124 08-SEP-26          Liepa                             2131.89
+    103126 07-APR-26          Priede                            1065.09
+    103128 23-MAR-25          Egle                              1830.42
+    103129 24-MAY-26          Egle                              1483.29
+    103152 24-MAY-25          Zariņa                            2069.01
+    103155 15-MAY-25          Liepa                             2197.77
+    103159 14-OCT-25          Jansons                           2402.28
+    103175 26-NOV-25          Vītols                            3988.63
+    103201 20-JUL-26          Kalniņš                           1221.39
+    103227 27-MAR-26          Krūmiņš                           1187.37
+    103232 09-APR-26          Vītols                            1980.09
+    103250 04-OCT-26          Kalniņš                           1914.54
+    103254 16-MAR-25          Bērziņš                           1570.56
+    103256 30-JAN-25          Egle                              3698.08
+    103261 20-JUN-26          Jansons                           1817.78
+    103264 18-JAN-26          Priede                            3587.94
+    103265 18-MAR-25          Vītols                            1799.27
+    103274 04-JUL-25          Vītols                            1553.55
+    103277 07-DEC-25          Krūmiņš                            1097.1
+    103282 12-APR-25          Jansons                           1658.68
+    103299 21-MAR-25          Bērziņš                           1527.59
+    103302 09-FEB-26          Ozola                             1927.86
+    103308 13-OCT-25          Egle                               1549.5
+    103321 11-AUG-25          Egle                              3542.52
+    103329 11-JAN-26          Zariņa                            2580.56
+    103336 16-APR-26          Bērziņš                           2602.61
+    103340 24-FEB-26          Priede                             2338.9
+    103345 21-OCT-26          Priede                             1442.5
+    103352 15-OCT-25          Bērziņš                           2260.35
+    103359 21-FEB-26          Jansons                           1061.17
+    103375 19-MAY-25          Krūmiņš                           1321.23
+    103386 13-JUN-25          Priede                            1230.05
+    103388 02-OCT-26          Zariņa                            2883.99
+    103412 29-JUL-26          Jansons                           1161.52
+    103416 26-SEP-26          Ozola                             1254.92
+    103427 09-MAY-25          Egle                              3222.11
+    103440 01-AUG-25          Egle                              1409.11
+    103443 26-AUG-25          Priede                            2040.65
+    103494 26-JAN-25          Kalniņš                           2309.46
+    103497 17-OCT-26          Krūmiņš                           2119.35
+    103508 14-OCT-25          Vītols                            1436.16
+    103518 28-AUG-26          Priede                            2074.53
+    103519 12-JAN-25          Zariņa                            1432.59
+    103541 14-JUN-26          Krūmiņš                           3593.58
+    103565 07-JAN-26          Liepa                              1541.2
+    103584 15-JUL-25          Kalniņš                           1994.39
+    103600 07-JUL-26          Ozola                             2214.05
+    103601 09-JAN-25          Egle                              3144.95
+    103624 17-JUN-26          Egle                              1040.96
+    103632 29-OCT-26          Priede                            1971.98
+    103646 09-FEB-25          Kalniņš                           1248.07
+    103651 21-JUN-26          Priede                            1193.15
+    103706 23-DEC-25          Liepa                             1048.15
+    103708 19-JAN-26          Krūmiņš                           2304.34
+    103710 27-DEC-25          Priede                            3953.44
+    103741 17-MAY-26          Zariņa                            2041.58
+    103746 25-FEB-25          Ozola                             1029.11
+    103748 07-SEP-25          Krūmiņš                           4283.87
+    103766 28-OCT-25          Jansons                            1247.3
+    103767 24-MAY-25          Kalniņš                           2695.73
+    103775 18-AUG-25          Ozola                              1167.5
+    103794 13-MAY-26          Ozola                             3038.41
+    103801 23-OCT-25          Priede                            2461.15
+    103803 19-JUN-25          Kalniņš                           1947.77
+    103815 13-JAN-25          Ozola                             2475.73
+    103820 02-JAN-26          Krūmiņš                            2725.4
+    103829 29-NOV-25          Kalniņš                            2424.9
+    103834 26-MAR-26          Liepa                             1784.89
+    103840 30-JUL-26          Egle                              2329.41
+    103867 07-JUN-25          Kalniņš                           3002.11
+    103874 26-AUG-25          Liepa                             3823.92
+    103883 25-OCT-26          Vītols                            3503.44
+    103888 04-MAY-25          Bērziņš                           2833.16
+    103891 14-JUN-25          Vītols                            2249.44
+    103896 31-OCT-26          Egle                              1469.23
+    103899 01-SEP-26          Priede                            1150.53
+    103911 11-AUG-26          Kalniņš                           2603.39
+    103912 13-SEP-25          Zariņa                            3702.28
+    103932 29-JUL-26          Krūmiņš                           1148.15
+    103945 01-JUL-26          Bērziņš                           1033.02
+    103960 31-JAN-26          Krūmiņš                           2444.73
+    103964 19-OCT-26          Liepa                             2682.68
+    103967 11-NOV-25          Vītols                            1323.17
+    103989 14-FEB-25          Priede                             1864.3
+    103991 12-JUL-25          Ozola                             1198.94
+    104005 17-OCT-26          Ozola                             1514.75
+    104009 28-SEP-26          Jansons                           2966.83
+    104018 07-AUG-26          Egle                              2617.98
+    104030 01-JUN-26          Krūmiņš                           1202.37
+
+        NR DATUMS             UZVARDS                             SUMMA
+---------- ------------------ ------------------------------ ----------
+    104038 29-MAY-25          Jansons                           1447.67
+    104040 03-NOV-26          Priede                            2090.99
+    104056 03-AUG-26          Liepa                              1496.6
+    104067 22-OCT-26          Priede                            1141.97
+    104076 23-SEP-26          Kalniņš                           1726.75
+    104087 12-JUN-25          Jansons                           1175.13
+    104106 16-JUN-26          Ozola                             5048.04
+    104108 28-NOV-26          Priede                            1228.62
+    104120 28-JAN-26          Egle                                 2960
+    104136 23-JAN-25          Liepa                             2984.39
+    104152 23-JAN-25          Kalniņš                           1691.89
+    104165 26-DEC-25          Ozola                              1380.2
+    104175 01-SEP-25          Vītols                            2017.51
+    104180 23-JAN-25          Bērziņš                           3702.71
+    104202 17-OCT-26          Zariņa                             2117.9
+    104206 11-NOV-25          Kalniņš                           1990.96
+    104215 30-AUG-25          Ozola                             2333.48
+    104225 13-SEP-26          Kalniņš                           2958.33
+    104227 18-JAN-25          Kalniņš                           2418.93
+    104237 10-MAR-25          Priede                            3123.85
+    104239 13-SEP-26          Jansons                           1497.62
+    104249 06-JAN-26          Krūmiņš                            2364.8
+    104259 26-OCT-26          Priede                            1540.52
+    104260 12-MAR-25          Zariņa                               1413
+    104265 29-JUL-25          Vītols                            2572.07
+    104268 21-MAR-25          Liepa                             1158.82
+    104271 08-FEB-26          Zariņa                             4349.4
+    104295 23-OCT-25          Vītols                            3181.25
+    104310 02-NOV-25          Priede                            3253.49
+    104323 23-FEB-26          Liepa                             1046.41
+    104325 16-JAN-25          Bērziņš                            1806.1
+    104327 22-JUL-26          Zariņa                            2396.05
+    104330 23-JUN-26          Ozola                             1054.21
+    104336 23-OCT-25          Zariņa                            1160.19
+    104357 22-APR-25          Krūmiņš                           1353.87
+    104371 01-MAR-25          Krūmiņš                           1095.28
+    104372 17-NOV-25          Ozola                             2602.39
+    104384 21-OCT-25          Bērziņš                           1751.89
+    104386 29-MAR-26          Ozola                             2736.16
+    104406 04-JAN-25          Bērziņš                           1149.09
+    104437 14-MAY-26          Bērziņš                           1830.82
+    104459 13-APR-26          Liepa                             4105.92
+    104462 17-OCT-25          Jansons                            3305.1
+    104463 20-MAY-26          Liepa                             2631.97
+    104474 04-JAN-25          Priede                            2169.86
+    104483 03-APR-25          Bērziņš                            2127.4
+    104489 14-MAR-25          Priede                            2156.59
+    104493 16-APR-26          Ozola                             3170.19
+    104500 15-SEP-26          Krūmiņš                           1394.28
+    104505 28-NOV-25          Priede                            1038.01
+    104524 23-JUL-25          Liepa                             1421.44
+    104529 17-MAR-25          Bērziņš                            2852.9
+    104542 04-FEB-26          Liepa                              2918.6
+    104548 03-MAY-25          Krūmiņš                           2088.41
+    104565 09-JAN-26          Zariņa                            1631.09
+    104573 11-NOV-25          Priede                            1415.95
+    104576 16-AUG-26          Krūmiņš                           1571.56
+    104581 10-FEB-25          Priede                            3233.21
+    104588 19-FEB-26          Kalniņš                           1632.91
+    104608 29-AUG-26          Bērziņš                           2159.33
+    104632 25-MAY-26          Bērziņš                           2387.27
+    104642 16-FEB-26          Jansons                           2646.22
+    104643 24-APR-26          Ozola                             1901.93
+    104668 18-JUL-26          Krūmiņš                           1917.15
+    104673 16-JUL-25          Kalniņš                           1085.48
+    104687 21-FEB-25          Kalniņš                           1394.57
+    104709 23-FEB-26          Ozola                             1480.12
+    104725 23-JAN-26          Priede                            2329.68
+    104785 27-MAY-25          Kalniņš                           2060.24
+    104803 21-JAN-26          Kalniņš                           1122.95
+    104810 20-JUN-25          Bērziņš                           1299.49
+    104818 11-MAY-25          Zariņa                             1784.2
+    104829 23-OCT-25          Bērziņš                           4001.36
+    104844 26-SEP-25          Krūmiņš                           3131.74
+    104850 04-NOV-25          Vītols                            1372.85
+    104860 09-NOV-25          Vītols                            2626.87
+    104871 16-APR-25          Egle                              2979.98
+    104878 27-JUN-25          Ozola                             2901.08
+    104880 29-JUN-26          Liepa                             1086.83
+    104884 02-DEC-25          Zariņa                            2199.64
+    104892 10-JUN-26          Priede                            1265.19
+    104927 24-JAN-26          Ozola                             1861.64
+    104938 30-MAY-25          Vītols                            2604.91
+    104940 22-MAY-25          Jansons                           2534.74
+    104945 24-JAN-26          Kalniņš                           2004.02
+    104951 14-JUL-26          Krūmiņš                           2143.38
+    104959 16-NOV-25          Priede                             1113.1
+    104961 17-AUG-25          Vītols                            1390.41
+    104964 04-JUN-25          Vītols                            3987.38
+    104977 18-AUG-26          Krūmiņš                            1968.8
+    104998 27-NOV-26          Priede                            2168.78
+    104999 25-AUG-25          Jansons                           3102.75
+
+486 rows selected.
+
+SQL> 
+SQL> -- [JC2] (atbilst C2) JSON_VALUE + grupēšana
+SQL> select JSON_VALUE(pj.DOK, '$.piegade.veids' RETURNING varchar2(10)) veids,
+  2         count(*) skaits,
+  3         sum(JSON_VALUE(pj.DOK, '$.summa' RETURNING number(10,2))) kopsumma,
+  4         round(avg(JSON_VALUE(pj.DOK, '$.summa' RETURNING number(10,2))), 2) vid_summa
+  5  from PASUTIJUMI_JSON pj
+  6  group by JSON_VALUE(pj.DOK, '$.piegade.veids' RETURNING varchar2(10))
+  7  order by veids;
+
+VEIDS          SKAITS   KOPSUMMA  VID_SUMMA
+---------- ---------- ---------- ----------
+kurjers          1254 1970988.17    1571.76
+pakomāts         2490  3977739.5    1597.49
+veikals          1256 2001494.39    1593.55
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

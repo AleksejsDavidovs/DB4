@@ -1,14 +1,183 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:05 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:30 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:04 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 08_transformacijas.sql : XML -> relāciju dati un relāciju dati -> XML (un JSON)
+SQL> 
+SQL> -- [8] XML dokumentu datu transformēšana relāciju datos.
+SQL> -- No pasūtījumu dokumentiem ar XMLTable tiek izveidotas divas parastas relāciju tabulas:
+SQL> -- PASUTIJUMI_REL (pasūtījuma galva) un RINDAS_REL (pasūtījuma rindas, 1:N).
+SQL> create table PASUTIJUMI_REL as
+  2  select x.*
+  3  from PASUTIJUMI_XML px,
+  4       XMLTable('/pasutijums' PASSING px.DOK
+  5         COLUMNS nr        number(6)     PATH '@nr',
+  6                 statuss   varchar2(12)  PATH '@statuss',
+  7                 datums    date          PATH 'datums',
+  8                 klients   varchar2(5)   PATH 'klients/@id',
+  9                 uzvards   varchar2(30)  PATH 'klients/uzvards',
+ 10                 pilseta   varchar2(20)  PATH 'klients/pilseta',
+ 11                 piegade   varchar2(10)  PATH 'piegade/@veids',
+ 12                 summa     number(10,2)  PATH 'summa') x;
+
+Table created.
+
+SQL> 
+SQL> create table RINDAS_REL as
+  2  select x.nr, r.*
+  3  from PASUTIJUMI_XML px,
+  4       XMLTable('/pasutijums' PASSING px.DOK
+  5         COLUMNS nr     number(6) PATH '@nr',
+  6                 rindas XMLType   PATH 'rindas') x,
+  7       XMLTable('/rindas/rinda' PASSING x.rindas
+  8         COLUMNS rindas_nr for ordinality,
+  9                 produkts  varchar2(5)  PATH '@produkts',
+ 10                 daudzums  number(3)    PATH '@daudzums',
+ 11                 cena      number(8,2)  PATH '@cena') r;
+
+Table created.
+
+SQL> 
+SQL> alter table PASUTIJUMI_REL add constraint PASUT_REL_PK primary key (nr);
+
+Table altered.
+
+SQL> alter table RINDAS_REL add constraint RINDAS_REL_FK foreign key (nr) references PASUTIJUMI_REL;
+
+Table altered.
+
+SQL> 
+SQL> select (select count(*) from PASUTIJUMI_REL) pasutijumi, (select count(*) from RINDAS_REL) rindas from dual;
+
+PASUTIJUMI     RINDAS
+---------- ----------
+      5000      15002
+
+SQL> 
+SQL> -- [9] Relāciju datu transformēšana XML formātā.
+SQL> -- Katram Valmieras klientam tiek izveidots XML dokuments ar viņa piegādātajiem pasūtījumiem:
+SQL> -- XMLElement - elements, XMLAttributes - atribūti, XMLForest - vairāki elementi no kolonām,
+SQL> -- XMLAgg - apakšelementu apvienošana no vairākām rindām.
+SQL> select XMLSerialize(DOCUMENT
+  2           XMLElement("klients",
+  3             XMLAttributes(p.klients as "id"),
+  4             XMLElement("uzvards", max(p.uzvards)),
+  5             XMLElement("pasutijumi",
+  6               XMLAgg(
+  7                 XMLElement("pasutijums",
+  8                   XMLAttributes(p.nr as "nr"),
+  9                   XMLForest(to_char(p.datums, 'YYYY-MM-DD') as "datums", p.summa as "summa",
+ 10                             (select count(*) from RINDAS_REL r where r.nr = p.nr) as "rindas"))
+ 11                 order by p.datums)),
+ 12             XMLElement("kopsumma", sum(p.summa)))
+ 13           AS clob INDENT SIZE = 2) klienta_xml
+ 14  from PASUTIJUMI_REL p
+ 15  where p.pilseta = 'Valmiera'
+ 16    and p.statuss = 'piegādāts'
+ 17  group by p.klients
+ 18  order by p.klients
+ 19  fetch first 2 rows only;
+
+KLIENTA_XML
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+<klients id="K0007">
+  <uzvards>Priede</uzvards>
+  <pasutijumi>
+    <pasutijums nr="103435">
+      <datums>2026-01-27</datums>
+      <summa>1075.55</summa>
+      <rindas>2</rindas>
+    </pasutijums>
+  </pasutijumi>
+  <kopsumma>1075.55</kopsumma>
+</klients>
+
+
+<klients id="K0015">
+  <uzvards>Zariņa</uzvards>
+  <pasutijumi>
+    <pasutijums nr="100218">
+      <datums>2025-07-01</datums>
+      <summa>4111.22</summa>
+      <rindas>5</rindas>
+    </pasutijums>
+    <pasutijums nr="103484">
+      <datums>2026-05-20</datums>
+      <summa>2079.78</summa>
+      <rindas>5</rindas>
+    </pasutijums>
+  </pasutijumi>
+  <kopsumma>6191</kopsumma>
+</klients>
+
+
+
+SQL> 
+SQL> -- Tas pats ar JSON funkcijām (salīdzinājumam): JSON_OBJECT, JSON_ARRAYAGG
+SQL> select JSON_SERIALIZE(
+  2           JSON_OBJECT('id' value p.klients,
+  3                       'uzvards' value max(p.uzvards),
+  4                       'pasutijumi' value JSON_ARRAYAGG(
+  5                          JSON_OBJECT('nr' value p.nr,
+  6                                      'datums' value to_char(p.datums, 'YYYY-MM-DD'),
+  7                                      'summa' value p.summa,
+  8                                      'rindas' value (select count(*) from RINDAS_REL r where r.nr = p.nr))
+  9                          order by p.datums),
+ 10                       'kopsumma' value sum(p.summa))
+ 11           RETURNING clob PRETTY) klienta_json
+ 12  from PASUTIJUMI_REL p
+ 13  where p.pilseta = 'Valmiera'
+ 14    and p.statuss = 'piegādāts'
+ 15  group by p.klients
+ 16  order by p.klients
+ 17  fetch first 2 rows only;
+
+KLIENTA_JSON
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+{
+  "id" : "K0007",
+  "uzvards" : "Priede",
+  "pasutijumi" :
+  [
+    {
+      "nr" : 103435,
+      "datums" : "2026-01-27",
+      "summa" : 1075.55,
+      "rindas" : 2
+    }
+  ],
+  "kopsumma" : 1075.55
+}
+
+{
+  "id" : "K0015",
+  "uzvards" : "Zariņa",
+  "pasutijumi" :
+  [
+    {
+      "nr" : 100218,
+      "datums" : "2025-07-01",
+      "summa" : 4111.22,
+      "rindas" : 5
+    },
+    {
+      "nr" : 103484,
+      "datums" : "2026-05-20",
+      "summa" : 2079.78,
+      "rindas" : 5
+    }
+  ],
+  "kopsumma" : 6191
+}
+
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

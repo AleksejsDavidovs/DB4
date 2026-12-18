@@ -1,14 +1,107 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:53:51 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:30 +00:00
+Last Successful login time: Fri Dec 18 2026 11:53:50 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 04_ievade.sql : datu ievade XML un JSON tabulās, ievades laika mērīšana.
+SQL> -- Produkti (300) tiek ievadīti no BLOB (faila saturs baitos), pasūtījumi (5000) - no teksta (CLOB).
+SQL> -- Abos formātos tiek ievadīti tie paši dati (DATI pakete ģenerē identisku saturu).
+SQL> set serveroutput on
+SQL> declare
+  2    t0 timestamp(6);
+  3    function MS(t timestamp) return number is
+  4    begin
+  5      return round(extract(second from (systimestamp - t)) * 1000 + extract(minute from (systimestamp - t)) * 60000);
+  6    end;
+  7  begin
+  8    -- 1) BLOB variants: dokumenta teksts tiek pārvērsts baitos (UTF-8) un ielikts starptabulā DOK_FAILI,
+  9    --    tad no BLOB tiek izveidots XMLType ar norādītu rakstzīmju kopu (nls_charset_id).
+ 10    for i in 1 .. 300 loop
+ 11      insert into DOK_FAILI values ('produkts_P' || lpad(i, 4, '0') || '.xml',
+ 12                                    utl_i18n.string_to_raw(DATI.PRODUKTS_XML(i), 'AL32UTF8'));
+ 13    end loop;
+ 14    t0 := systimestamp;
+ 15    insert into PRODUKTI_XML
+ 16    select XMLType(SATURS, nls_charset_id('AL32UTF8')) from DOK_FAILI;
+ 17    dbms_output.put_line('#;PRODUKTI_XML;blob;' || sql%rowcount || ';' || MS(t0));
+ 18    delete from DOK_FAILI;
+ 19  
+ 20    for i in 1 .. 300 loop
+ 21      insert into DOK_FAILI values ('produkts_P' || lpad(i, 4, '0') || '.json',
+ 22                                    utl_i18n.string_to_raw(DATI.PRODUKTS_JSON(i), 'AL32UTF8'));
+ 23    end loop;
+ 24    t0 := systimestamp;
+ 25    insert into PRODUKTI_JSON
+ 26    select json_value(SATURS, '$.kods'), JSON(SATURS) from DOK_FAILI;
+ 27    dbms_output.put_line('#;PRODUKTI_JSON;blob;' || sql%rowcount || ';' || MS(t0));
+ 28    delete from DOK_FAILI;
+ 29    commit;
+ 30  
+ 31    -- 2) Teksta variants: dokuments tiek ģenerēts kā CLOB un pārveidots par XMLType / JSON.
+ 32    --    Lai atdalītu ģenerēšanas laiku, vispirms tiek izmērīts tikai ģenerēšanas laiks.
+ 33    t0 := systimestamp;
+ 34    for i in 1 .. 5000 loop
+ 35      if length(DATI.PASUTIJUMS_XML(i)) = 0 then null; end if;
+ 36    end loop;
+ 37    dbms_output.put_line('#;GEN_XML;-;5000;' || MS(t0));
+ 38    t0 := systimestamp;
+ 39    for i in 1 .. 5000 loop
+ 40      if length(DATI.PASUTIJUMS_JSON(i)) = 0 then null; end if;
+ 41    end loop;
+ 42    dbms_output.put_line('#;GEN_JSON;-;5000;' || MS(t0));
+ 43  
+ 44    t0 := systimestamp;
+ 45    for i in 1 .. 5000 loop
+ 46      insert into PASUTIJUMI_XML values (i, 'teksts', XMLType(DATI.PASUTIJUMS_XML(i)));
+ 47    end loop;
+ 48    commit;
+ 49    dbms_output.put_line('#;PASUTIJUMI_XML;teksts;5000;' || MS(t0));
+ 50  
+ 51    t0 := systimestamp;
+ 52    for i in 1 .. 5000 loop
+ 53      insert into PASUTIJUMI_JSON values (i, 'teksts', JSON(DATI.PASUTIJUMS_JSON(i)));
+ 54    end loop;
+ 55    commit;
+ 56    dbms_output.put_line('#;PASUTIJUMI_JSON;teksts;5000;' || MS(t0));
+ 57  end;
+ 58  /
+#;PRODUKTI_XML;blob;300;203
+#;PRODUKTI_JSON;blob;300;17
+#;GEN_XML;-;5000;1359
+#;GEN_JSON;-;5000;1185
+#;PASUTIJUMI_XML;teksts;5000;3413
+#;PASUTIJUMI_JSON;teksts;5000;1641
+
+PL/SQL procedure successfully completed.
+
+SQL> begin
+  2    dbms_stats.gather_table_stats(user, 'PRODUKTI_XML');
+  3    dbms_stats.gather_table_stats(user, 'PASUTIJUMI_XML');
+  4    dbms_stats.gather_table_stats(user, 'PRODUKTI_JSON');
+  5    dbms_stats.gather_table_stats(user, 'PASUTIJUMI_JSON');
+  6  end;
+  7  /
+
+PL/SQL procedure successfully completed.
+
+SQL> select 'PRODUKTI_XML' tabula, count(*) from PRODUKTI_XML union all
+  2  select 'PASUTIJUMI_XML', count(*) from PASUTIJUMI_XML union all
+  3  select 'PRODUKTI_JSON', count(*) from PRODUKTI_JSON union all
+  4  select 'PASUTIJUMI_JSON', count(*) from PASUTIJUMI_JSON;
+
+TABULA            COUNT(*)
+--------------- ----------
+PRODUKTI_XML           300
+PASUTIJUMI_XML        5000
+PRODUKTI_JSON          300
+PASUTIJUMI_JSON       5000
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

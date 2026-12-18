@@ -1,14 +1,187 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:53:50 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:30 +00:00
+Last Successful login time: Fri Dec 18 2026 11:53:50 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 03_generators.sql : testa datu ģenerators.
+SQL> -- Katrs dokuments tiek veidots no dbms_random ar sākumvērtību = dokumenta numurs, tāpēc
+SQL> -- XML un JSON versija ar vienu numuru satur tieši tos pašus datus (svarīgi salīdzinājumam).
+SQL> create or replace package DATI as
+  2    function PRODUKTS_XML(i pls_integer) return clob;
+  3    function PRODUKTS_JSON(i pls_integer) return clob;
+  4    function PASUTIJUMS_XML(i pls_integer) return clob;
+  5    function PASUTIJUMS_JSON(i pls_integer) return clob;
+  6    function CENA(p pls_integer) return number;
+  7  end DATI;
+  8  /
+
+Package created.
+
+SQL> create or replace package body DATI as
+  2  
+  3    type t_saraksts is table of varchar2(40);
+  4    KATEG   t_saraksts := t_saraksts('Elektronika','Mājsaimniecība','Sports','Grāmatas','Apģērbs','Rotaļlietas');
+  5    RAZOT   t_saraksts := t_saraksts('Nordtek','Baltix','Kvant','Lumo','Vento','Arka','Dzintars','Polaris');
+  6    VALSTS  t_saraksts := t_saraksts('LV','LT','EE','DE','PL','CN','LV','FI');
+  7    VIETAS  t_saraksts := t_saraksts('Rīga','Liepāja','Daugavpils');
+  8    KRASAS  t_saraksts := t_saraksts('melna','balta','sarkana','zila','zaļa','pelēka');
+  9    MATER   t_saraksts := t_saraksts('plastmasa','metāls','koks','kokvilna','stikls');
+ 10    VARDI   t_saraksts := t_saraksts('Jānis','Anna','Pēteris','Laura','Mārtiņš','Elīza','Andris','Līga','Roberts','Kristīne');
+ 11    UZVARDI t_saraksts := t_saraksts('Bērziņš','Ozola','Kalniņš','Liepa','Krūmiņš','Zariņa','Vītols','Egle','Jansons','Priede');
+ 12    PILSETAS t_saraksts := t_saraksts('Rīga','Rīga','Rīga','Liepāja','Daugavpils','Jelgava','Ventspils','Valmiera');
+ 13    STATUSI t_saraksts := t_saraksts('piegādāts','piegādāts','piegādāts','nosūtīts','apmaksāts','jauns','atcelts');
+ 14    PIEGVEIDI t_saraksts := t_saraksts('kurjers','pakomāts','pakomāts','veikals');
+ 15    IELAS   t_saraksts := t_saraksts('Brīvības iela','Lāčplēša iela','Raiņa bulvāris','Liela iela','Skolas iela','Dzirnavu iela');
+ 16  
+ 17    function NOUN(k pls_integer, j pls_integer) return varchar2 is
+ 18    begin
+ 19      return case k
+ 20        when 1 then case j when 0 then 'Austiņas' when 1 then 'Viedpulkstenis' when 2 then 'Monitors' else 'Tastatūra' end
+ 21        when 2 then case j when 0 then 'Tējkanna' when 1 then 'Blenderis' when 2 then 'Putekļsūcējs' else 'Gludeklis' end
+ 22        when 3 then case j when 0 then 'Velosipēda ķivere' when 1 then 'Jogas paklājs' when 2 then 'Hanteles' else 'Mugursoma' end
+ 23        when 4 then case j when 0 then 'Romāns' when 1 then 'Pavārgrāmata' when 2 then 'Mācību grāmata' else 'Ceļvedis' end
+ 24        when 5 then case j when 0 then 'Jaka' when 1 then 'Džemperis' when 2 then 'Cepure' else 'Šalle' end
+ 25        else        case j when 0 then 'Konstruktors' when 1 then 'Puzle' when 2 then 'Galda spēle' else 'Lelle' end
+ 26      end;
+ 27    end;
+ 28  
+ 29    function R(a number, b number) return pls_integer is      -- vesels gadījuma skaitlis [a; b]
+ 30    begin
+ 31      return trunc(dbms_random.value(a, b + 1));
+ 32    end;
+ 33  
+ 34    function N2(x number) return varchar2 is                   -- skaitlis ar 2 zīmēm aiz punkta
+ 35    begin
+ 36      return to_char(x, 'FM999990.00', 'NLS_NUMERIC_CHARACTERS=''.,''');
+ 37    end;
+ 38  
+ 39    -- produkta cena ir deterministiska funkcija no numura, lai pasūtījuma rindās būtu īstā cena
+ 40    function CENA(p pls_integer) return number is
+ 41    begin
+ 42      return round(2.99 + mod(p * 7919, 39700) / 100, 2);
+ 43    end;
+ 44  
+ 45    -- kopīgie produkta dati (ģenerēti vienādi XML un JSON variantam)
+ 46    procedure PRODUKTA_DATI(i pls_integer, kat out pls_integer, nos out varchar2, raz out pls_integer,
+ 47                            aktivs out boolean) is
+ 48    begin
+ 49      dbms_random.seed(i);
+ 50      kat := mod(i - 1, 6) + 1;
+ 51      raz := R(1, 8);
+ 52      nos := RAZOT(raz) || ' ' || NOUN(kat, R(0, 3)) || ' ' || chr(65 + R(0, 25)) || to_char(R(100, 999));
+ 53      aktivs := mod(i, 10) <> 0;
+ 54    end;
+ 55  
+ 56    function PRODUKTS_XML(i pls_integer) return clob is
+ 57      kat pls_integer; nos varchar2(100); raz pls_integer; akt boolean; x clob; n pls_integer;
+ 58    begin
+ 59      PRODUKTA_DATI(i, kat, nos, raz, akt);
+ 60      x := '<produkts kods="P' || lpad(i, 4, '0') || '" aktivs="' || case when akt then 'true' else 'false' end || '">'
+ 61        || '<nosaukums>' || nos || '</nosaukums>'
+ 62        || '<kategorija>' || KATEG(kat) || '</kategorija>'
+ 63        || '<razotajs valsts="' || VALSTS(raz) || '">' || RAZOT(raz) || '</razotajs>'
+ 64        || '<cena valuta="EUR">' || N2(CENA(i)) || '</cena><noliktava>';
+ 65      n := R(1, 3);
+ 66      for j in 1 .. n loop
+ 67        x := x || '<atlikums vieta="' || VIETAS(j) || '">' || R(0, 40) || '</atlikums>';
+ 68      end loop;
+ 69      x := x || '</noliktava><ipasibas>';
+ 70      x := x || '<ipasiba nosaukums="Krāsa">' || KRASAS(R(1, 6)) || '</ipasiba>';
+ 71      x := x || '<ipasiba nosaukums="Garantija">' || (R(1, 3) * 12) || ' mēn.</ipasiba>';
+ 72      if R(0, 1) = 1 then
+ 73        x := x || '<ipasiba nosaukums="Materiāls">' || MATER(R(1, 5)) || '</ipasiba>';
+ 74      end if;
+ 75      return x || '</ipasibas></produkts>';
+ 76    end;
+ 77  
+ 78    function PRODUKTS_JSON(i pls_integer) return clob is
+ 79      kat pls_integer; nos varchar2(100); raz pls_integer; akt boolean; x clob; n pls_integer;
+ 80    begin
+ 81      PRODUKTA_DATI(i, kat, nos, raz, akt);
+ 82      x := '{"kods":"P' || lpad(i, 4, '0') || '","aktivs":' || case when akt then 'true' else 'false' end
+ 83        || ',"nosaukums":"' || nos || '","kategorija":"' || KATEG(kat) || '"'
+ 84        || ',"razotajs":{"nosaukums":"' || RAZOT(raz) || '","valsts":"' || VALSTS(raz) || '"}'
+ 85        || ',"cena":{"summa":' || N2(CENA(i)) || ',"valuta":"EUR"},"noliktava":[';
+ 86      n := R(1, 3);
+ 87      for j in 1 .. n loop
+ 88        x := x || case when j > 1 then ',' end || '{"vieta":"' || VIETAS(j) || '","atlikums":' || R(0, 40) || '}';
+ 89      end loop;
+ 90      x := x || '],"ipasibas":[';
+ 91      x := x || '{"nosaukums":"Krāsa","vertiba":"' || KRASAS(R(1, 6)) || '"}';
+ 92      x := x || ',{"nosaukums":"Garantija","vertiba":"' || (R(1, 3) * 12) || ' mēn."}';
+ 93      if R(0, 1) = 1 then
+ 94        x := x || ',{"nosaukums":"Materiāls","vertiba":"' || MATER(R(1, 5)) || '"}';
+ 95      end if;
+ 96      return x || ']}';
+ 97    end;
+ 98  
+ 99    -- kopīgie pasūtījuma dati
+100    procedure PASUT_DATI(i pls_integer, stat out varchar2, dat out date, kid out pls_integer,
+101                         pieg out varchar2, adr out varchar2, pcena out number, pils out varchar2) is
+102    begin
+103      dbms_random.seed(100000 + i);
+104      stat  := STATUSI(R(1, 7));
+105      dat   := date '2025-01-01' + R(0, 700);
+106      kid   := R(1, 800);
+107      pils  := PILSETAS(mod(kid, 8) + 1);
+108      pieg  := PIEGVEIDI(R(1, 4));
+109      adr   := IELAS(R(1, 6)) || ' ' || R(1, 120) || ', ' || pils;
+110      pcena := case pieg when 'kurjers' then 4.99 when 'pakomāts' then 2.99 else 0 end;
+111    end;
+112  
+113    function PASUTIJUMS_XML(i pls_integer) return clob is
+114      stat varchar2(20); dat date; kid pls_integer; pieg varchar2(20); adr varchar2(80); pcena number;
+115      pils varchar2(30); x clob; n pls_integer; p pls_integer; d pls_integer; summa number;
+116    begin
+117      PASUT_DATI(i, stat, dat, kid, pieg, adr, pcena, pils);
+118      x := '<pasutijums nr="' || (100000 + i) || '" statuss="' || stat || '">'
+119        || '<datums>' || to_char(dat, 'YYYY-MM-DD') || '</datums>'
+120        || '<klients id="K' || lpad(kid, 4, '0') || '"><vards>' || VARDI(mod(kid, 10) + 1) || '</vards>'
+121        || '<uzvards>' || UZVARDI(mod(kid * 7, 10) + 1) || '</uzvards>'
+122        || '<epasts>klients' || kid || '@pasts.lv</epasts><pilseta>' || pils || '</pilseta></klients>'
+123        || '<piegade veids="' || pieg || '"><adrese>' || adr || '</adrese><cena>' || N2(pcena) || '</cena></piegade><rindas>';
+124      summa := pcena;
+125      n := R(1, 5);
+126      for j in 1 .. n loop
+127        p := R(1, 300); d := R(1, 4);
+128        x := x || '<rinda produkts="P' || lpad(p, 4, '0') || '" daudzums="' || d || '" cena="' || N2(CENA(p)) || '"/>';
+129        summa := summa + d * CENA(p);
+130      end loop;
+131      return x || '</rindas><summa>' || N2(summa) || '</summa></pasutijums>';
+132    end;
+133  
+134    function PASUTIJUMS_JSON(i pls_integer) return clob is
+135      stat varchar2(20); dat date; kid pls_integer; pieg varchar2(20); adr varchar2(80); pcena number;
+136      pils varchar2(30); x clob; n pls_integer; p pls_integer; d pls_integer; summa number;
+137    begin
+138      PASUT_DATI(i, stat, dat, kid, pieg, adr, pcena, pils);
+139      x := '{"nr":' || (100000 + i) || ',"statuss":"' || stat || '","datums":"' || to_char(dat, 'YYYY-MM-DD') || '"'
+140        || ',"klients":{"id":"K' || lpad(kid, 4, '0') || '","vards":"' || VARDI(mod(kid, 10) + 1) || '"'
+141        || ',"uzvards":"' || UZVARDI(mod(kid * 7, 10) + 1) || '","epasts":"klients' || kid || '@pasts.lv"'
+142        || ',"pilseta":"' || pils || '"}'
+143        || ',"piegade":{"veids":"' || pieg || '","adrese":"' || adr || '","cena":' || N2(pcena) || '},"rindas":[';
+144      summa := pcena;
+145      n := R(1, 5);
+146      for j in 1 .. n loop
+147        p := R(1, 300); d := R(1, 4);
+148        x := x || case when j > 1 then ',' end
+149               || '{"produkts":"P' || lpad(p, 4, '0') || '","daudzums":' || d || ',"cena":' || N2(CENA(p)) || '}';
+150        summa := summa + d * CENA(p);
+151      end loop;
+152      return x || '],"summa":' || N2(summa) || '}';
+153    end;
+154  
+155  end DATI;
+156  /
+
+Package body created.
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

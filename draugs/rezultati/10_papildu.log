@@ -1,14 +1,225 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:48 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:31 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:47 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 10_papildu.sql : papildu eksperimenti (FreeSQL skriptiem, kas satur &&, jāsāk ar SET DEFINE OFF)
+SQL> 
+SQL> -- Procedūra patvaļīga vaicājuma teksta mērīšanai (tāda pati kā MERIJUMI.VIENS)
+SQL> create or replace procedure MERIT_TXT(p_kods varchar2, p_sql varchar2, p_reizes pls_integer) is
+  2    c integer; ign integer; cnt integer; d dbms_sql.desc_tab2; v varchar2(4000); s varchar2(32767);
+  3    n number; chk number; t0 timestamp(6); t1 timestamp(6); ms number;
+  4  begin
+  5    for r in 1 .. p_reizes loop
+  6      n := 0; chk := 0;
+  7      t0 := systimestamp;
+  8      c := dbms_sql.open_cursor;
+  9      dbms_sql.parse(c, p_sql, dbms_sql.native);
+ 10      dbms_sql.describe_columns2(c, cnt, d);
+ 11      for i in 1 .. cnt loop dbms_sql.define_column(c, i, v, 4000); end loop;
+ 12      ign := dbms_sql.execute(c);
+ 13      loop
+ 14        exit when dbms_sql.fetch_rows(c) = 0;
+ 15        n := n + 1; s := null;
+ 16        for i in 1 .. cnt loop dbms_sql.column_value(c, i, v); s := s || '|' || v; end loop;
+ 17        chk := mod(chk + dbms_utility.get_hash_value(s, 0, 1073741824), 1000000000000);
+ 18      end loop;
+ 19      dbms_sql.close_cursor(c);
+ 20      t1 := systimestamp;
+ 21      ms := extract(minute from (t1 - t0)) * 60000 + extract(second from (t1 - t0)) * 1000;
+ 22      dbms_output.put_line('#;' || p_kods || ';' || r || ';' || to_char(ms, 'FM999990.00') || ';' || n || ';' || chk);
+ 23    end loop;
+ 24  end MERIT_TXT;
+ 25  /
+
+Procedure created.
+
+SQL> 
+SQL> -- E1. T2/JT2 pārrakstīšana. Izpildes plānā T2 un JT2 produktu tabula tiek savienota ar MERGE JOIN CARTESIAN,
+SQL> -- t.i., katram pasūtījumam tiek no jauna apstrādāti visi 300 produktu dokumenti. Pārrakstītajā variantā
+SQL> -- produktu kodi un kategorijas vienreiz tiek izvilkti relāciju formā (WITH ... MATERIALIZE), un tikai tad
+SQL> -- savienoti ar pasūtījumu rindām.
+SQL> declare
+  2    t2b varchar2(4000) := q'~with pr as (
+  3    select /*+ MATERIALIZE */ p.kods, p.kategorija
+  4    from PRODUKTI_XML x,
+  5         XMLTable('/produkts' PASSING x.OBJECT_VALUE
+  6           COLUMNS kods varchar2(5) PATH '@kods', kategorija varchar2(30) PATH 'kategorija') p)
+  7  select pr.kategorija, count(*) rindu_sk, sum(r.daudzums) gab, sum(r.daudzums * r.cena) ienemumi
+  8  from PASUTIJUMI_XML px,
+  9       XMLTable('/pasutijums' PASSING px.DOK
+ 10         COLUMNS statuss varchar2(12) PATH '@statuss', datums date PATH 'datums', rindas XMLType PATH 'rindas') o,
+ 11       XMLTable('/rindas/rinda' PASSING o.rindas
+ 12         COLUMNS produkts varchar2(5) PATH '@produkts', daudzums number(3) PATH '@daudzums',
+ 13                 cena number(8,2) PATH '@cena') r,
+ 14       pr
+ 15  where o.statuss = 'piegādāts' and o.datums >= date '2026-01-01' and r.produkts = pr.kods
+ 16  group by pr.kategorija
+ 17  order by ienemumi desc~';
+ 18    jt2b varchar2(4000) := q'~with pr as (
+ 19    select /*+ MATERIALIZE */ p.kods, p.kategorija
+ 20    from PRODUKTI_JSON j,
+ 21         JSON_TABLE(j.DOK, '$' COLUMNS (kods varchar2(5) PATH '$.kods', kategorija varchar2(30) PATH '$.kategorija')) p)
+ 22  select pr.kategorija, count(*) rindu_sk, sum(o.daudzums) gab, sum(o.daudzums * o.cena) ienemumi
+ 23  from PASUTIJUMI_JSON pj,
+ 24       JSON_TABLE(pj.DOK, '$'
+ 25         COLUMNS (statuss varchar2(12) PATH '$.statuss', datums date PATH '$.datums',
+ 26                  NESTED PATH '$.rindas[*]'
+ 27                    COLUMNS (produkts varchar2(5) PATH '$.produkts', daudzums number(3) PATH '$.daudzums',
+ 28                             cena number(8,2) PATH '$.cena'))) o,
+ 29       pr
+ 30  where o.statuss = 'piegādāts' and o.datums >= date '2026-01-01' and o.produkts = pr.kods
+ 31  group by pr.kategorija
+ 32  order by ienemumi desc~';
+ 33  begin
+ 34    for r in 1 .. 5 loop
+ 35      MERIT_TXT('T2B', t2b, 1);
+ 36      MERIT_TXT('JT2B', jt2b, 1);
+ 37    end loop;
+ 38  end;
+ 39  /
+#;T2B;1;3990.66;6;5008302880
+#;JT2B;1;25.31;6;5008302880
+#;T2B;1;3957.31;6;5008302880
+#;JT2B;1;20.97;6;5008302880
+#;T2B;1;3971.98;6;5008302880
+#;JT2B;1;17.33;6;5008302880
+#;T2B;1;4012.80;6;5008302880
+#;JT2B;1;16.86;6;5008302880
+#;T2B;1;3982.82;6;5008302880
+#;JT2B;1;16.72;6;5008302880
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> -- XML variantā MATERIALIZE norāde netika ievērota (plāns nemainījās). Pārbaudīju, cik ilgi aizņem tikai
+SQL> -- pasūtījumu rindu izvēršana (bez savienojuma ar produktiem):
+SQL> declare
+  2    a varchar2(4000) := q'~select count(*), sum(r.daudzums * r.cena) from PASUTIJUMI_XML px,
+  3       XMLTable('/pasutijums' PASSING px.DOK COLUMNS statuss varchar2(12) PATH '@statuss', datums date PATH 'datums',
+  4                rindas XMLType PATH 'rindas') o,
+  5       XMLTable('/rindas/rinda' PASSING o.rindas COLUMNS produkts varchar2(5) PATH '@produkts',
+  6                daudzums number(3) PATH '@daudzums', cena number(8,2) PATH '@cena') r
+  7  where o.statuss = 'piegādāts' and o.datums >= date '2026-01-01'~';
+  8  begin
+  9    MERIT_TXT('XA', a, 3);
+ 10  end;
+ 11  /
+#;XA;1;35.26;1;453246663
+#;XA;2;25.13;1;453246663
+#;XA;3;24.95;1;453246663
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> -- T2E: abi saraksti WITH apakšvaicājumos ar "where rownum > 0" - tas aizliedz apakšvaicājuma apvienošanu
+SQL> -- ar galveno vaicājumu, tāpēc rindas vispirms tiek iegūtas relāciju formā un tikai tad savienotas.
+SQL> declare
+  2    d varchar2(4000) := q'~with pr as (
+  3    select p.kods, p.kategorija from PRODUKTI_XML x,
+  4         XMLTable('/produkts' PASSING x.OBJECT_VALUE COLUMNS kods varchar2(5) PATH '@kods',
+  5                  kategorija varchar2(30) PATH 'kategorija') p
+  6    where rownum > 0),
+  7  r as (
+  8    select o.produkts, o.daudzums, o.cena from PASUTIJUMI_XML px,
+  9         XMLTable('/pasutijums' PASSING px.DOK COLUMNS statuss varchar2(12) PATH '@statuss', datums date PATH 'datums',
+ 10                  rindas XMLType PATH 'rindas') h,
+ 11         XMLTable('/rindas/rinda' PASSING h.rindas COLUMNS produkts varchar2(5) PATH '@produkts',
+ 12                  daudzums number(3) PATH '@daudzums', cena number(8,2) PATH '@cena') o
+ 13    where h.statuss = 'piegādāts' and h.datums >= date '2026-01-01' and rownum > 0)
+ 14  select pr.kategorija, count(*) rindu_sk, sum(r.daudzums) gab, sum(r.daudzums * r.cena) ienemumi
+ 15  from r, pr
+ 16  where r.produkts = pr.kods
+ 17  group by pr.kategorija
+ 18  order by ienemumi desc~';
+ 19  begin
+ 20    MERIT_TXT('T2E', d, 5);
+ 21  end;
+ 22  /
+#;T2E;1;48.74;6;5008302880
+#;T2E;2;28.37;6;5008302880
+#;T2E;3;28.85;6;5008302880
+#;T2E;4;28.52;6;5008302880
+#;T2E;5;28.32;6;5008302880
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> -- E2. Indeksi: XMLIndex ar strukturēto komponenti (XML) un funkciju indekss (JSON)
+SQL> create index PAS_XML_IX on PASUTIJUMI_XML(DOK) indextype is XDB.XMLIndex
+  2    parameters ('XMLTable PAS_XML_ST ''/pasutijums''
+  3                   COLUMNS statuss varchar2(12) PATH ''@statuss'',
+  4                           summa   number(10,2) PATH ''summa'',
+  5                           veids   varchar2(10) PATH ''piegade/@veids''');
+
+Index created.
+
+SQL> create index PAS_XML_ST_IX on PAS_XML_ST(statuss, summa);
+
+Index created.
+
+SQL> create index PAS_JSON_IX on PASUTIJUMI_JSON(
+  2    json_value(DOK, '$.statuss' returning varchar2(12)),
+  3    json_value(DOK, '$.summa'   returning number(10,2)));
+
+Index created.
+
+SQL> begin
+  2    dbms_stats.gather_table_stats(user, 'PASUTIJUMI_XML', cascade => true);
+  3    dbms_stats.gather_table_stats(user, 'PAS_XML_ST', cascade => true);
+  4    dbms_stats.gather_table_stats(user, 'PASUTIJUMI_JSON', cascade => true);
+  5  end;
+  6  /
+
+PL/SQL procedure successfully completed.
+
+SQL> begin
+  2    MERIJUMI.IZPILDIT('C1,JC1,C2,JC2', 1, 'ar_indeksu');
+  3    MERIJUMI.IZPILDIT('C1,JC1,C2,JC2', 5);
+  4  end;
+  5  /
+#;C1;1;31.40;486;255268842075
+#;JC1;1;7.31;486;255268842075
+#;C2;1;41.37;3;1208038221
+#;JC2;1;5.83;3;1208038221
+#;C1;1;17.68;486;255268842075
+#;JC1;1;6.42;486;255268842075
+#;C2;1;40.49;3;1208038221
+#;JC2;1;5.17;3;1208038221
+#;C1;2;17.12;486;255268842075
+#;JC1;2;5.10;486;255268842075
+#;C2;2;40.48;3;1208038221
+#;JC2;2;4.36;3;1208038221
+#;C1;3;8.98;486;255268842075
+#;JC1;3;4.72;486;255268842075
+#;C2;3;34.56;3;1208038221
+#;JC2;3;4.66;3;1208038221
+#;C1;4;9.39;486;255268842075
+#;JC1;4;4.74;486;255268842075
+#;C2;4;34.06;3;1208038221
+#;JC2;4;4.12;3;1208038221
+#;C1;5;9.34;486;255268842075
+#;JC1;5;5.02;486;255268842075
+#;C2;5;33.97;3;1208038221
+#;JC2;5;4.26;3;1208038221
+
+PL/SQL procedure successfully completed.
+
+SQL> -- pēc eksperimenta indeksi izdzēsti (vietas dēļ)
+SQL> drop index PAS_XML_IX;
+
+Index dropped.
+
+SQL> drop index PAS_JSON_IX;
+
+Index dropped.
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

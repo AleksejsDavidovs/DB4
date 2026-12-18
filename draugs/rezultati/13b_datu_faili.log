@@ -1,14 +1,17 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:39 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:31 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:39 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
 
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 13b_datu_faili.sql : SQL*Loader datu failu izveide no tā paša ģeneratora DATI (tie paši 5000 pasūtījumi).
+SQL> -- Katrā rindā: ID|dokuments (dokuments ir vienā rindā, simbols | tajā neparādās).
+SQL> set echo off feedback off heading off pagesize 0 termout off trimspool on
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

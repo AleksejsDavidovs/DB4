@@ -1,14 +1,52 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:47 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:31 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:47 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 14_sqlldr_parbaude.sql : SQL*Loader ievades rezultāta pārbaude.
+SQL> -- Rindu skaits un tas, vai ar SQL*Loader ievadītie dokumenti sakrīt ar 6.2. nodaļā (teksts) ievadītajiem.
+SQL> select 'PASUTIJUMI_XML_SL' tabula, count(*) rindas from PASUTIJUMI_XML_SL union all
+  2  select 'PASUTIJUMI_JSON_SL', count(*) from PASUTIJUMI_JSON_SL;
+
+TABULA                 RINDAS
+------------------ ----------
+PASUTIJUMI_XML_SL        5000
+PASUTIJUMI_JSON_SL       5000
+
+SQL> 
+SQL> -- Atšķirīgo dokumentu skaits (salīdzina serializētu saturu pēc ID); gaidāms 0
+SQL> select count(*) xml_atskiras
+  2  from PASUTIJUMI_XML a join PASUTIJUMI_XML_SL b on a.ID = b.ID
+  3  where XMLSerialize(DOCUMENT a.DOK as varchar2(4000)) <> XMLSerialize(DOCUMENT b.DOK as varchar2(4000));
+
+XML_ATSKIRAS
+------------
+           0
+
+SQL> select count(*) json_atskiras
+  2  from PASUTIJUMI_JSON a join PASUTIJUMI_JSON_SL b on a.ID = b.ID
+  3  where json_serialize(a.DOK returning varchar2(4000)) <> json_serialize(b.DOK returning varchar2(4000));
+
+JSON_ATSKIRAS
+-------------
+            0
+
+SQL> 
+SQL> -- Tabulas pēc pārbaudes izdzēstas (lai nepaliktu dubulti dati)
+SQL> drop table PASUTIJUMI_XML_SL purge;
+
+Table dropped.
+
+SQL> drop table PASUTIJUMI_JSON_SL purge;
+
+Table dropped.
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

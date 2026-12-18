@@ -1,14 +1,58 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:31 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:36 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:52:31 +00:00
+Last Successful login time: Fri Dec 18 2026 11:54:35 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 12_izmeri.sql : dokumentu izmērs teksta formā un aizņemtā vieta datu bāzē (15. nodaļa)
+SQL> -- 1) Vidējais pasūtījuma dokumenta garums tekstā (baiti UTF-8), visi 5000 dokumenti
+SQL> select round(avg(utl_raw.length(utl_i18n.string_to_raw(dbms_lob.substr(DATI.PASUTIJUMS_XML(level), 4000, 1), 'AL32UTF8')))) xml_teksts_b,
+  2         round(avg(utl_raw.length(utl_i18n.string_to_raw(dbms_lob.substr(DATI.PASUTIJUMS_JSON(level), 4000, 1), 'AL32UTF8')))) json_teksts_b
+  3  from dual connect by level <= 5000;
+
+XML_TEKSTS_B JSON_TEKSTS_B
+------------ -------------
+         514           422
+
+SQL> 
+SQL> -- 2) Segmenti: tabula + tās LOB segmenti (binārais XML un OSON glabājas LOB segmentos)
+SQL> column tabula format a20
+SQL> select t.table_name tabula,
+  2         round(sum(s.bytes) / 1024) kopa_kb,
+  3         round(sum(case when s.segment_type like 'LOB%' then s.bytes end) / 1024) lob_kb
+  4  from user_tables t
+  5  join user_segments s
+  6    on s.segment_name = t.table_name
+  7    or s.segment_name in (select l.segment_name from user_lobs l where l.table_name = t.table_name)
+  8    or s.segment_name in (select l.index_name   from user_lobs l where l.table_name = t.table_name)
+  9  where t.table_name in ('PRODUKTI_XML','PASUTIJUMI_XML','PRODUKTI_JSON','PASUTIJUMI_JSON')
+ 10  group by t.table_name
+ 11  order by t.table_name;
+
+TABULA                  KOPA_KB     LOB_KB
+-------------------- ---------- ----------
+PASUTIJUMI_JSON            3392        320
+PASUTIJUMI_XML             2368        320
+PRODUKTI_JSON               512        320
+
+SQL> 
+SQL> -- 3) Vidējais rindas garums pēc optimizētāja statistikas
+SQL> select table_name tabula, num_rows, avg_row_len
+  2  from user_tables
+  3  where table_name in ('PRODUKTI_XML','PASUTIJUMI_XML','PRODUKTI_JSON','PASUTIJUMI_JSON')
+  4  order by table_name;
+
+TABULA                 NUM_ROWS AVG_ROW_LEN
+-------------------- ---------- -----------
+PASUTIJUMI_JSON            5000         474
+PASUTIJUMI_XML             5000         271
+PRODUKTI_JSON               300         417
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0

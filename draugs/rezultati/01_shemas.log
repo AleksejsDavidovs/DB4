@@ -1,5 +1,5 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:52:30 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:53:48 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
@@ -8,6 +8,168 @@ Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
+
+SQL> SQL> SQL> SQL> SQL> SQL> SQL> SQL> -- 01_shemas.sql : XSD shēmu reģistrēšana datu bāzē binārai XML glabāšanai
+SQL> -- LOCAL => TRUE  - shēma redzama tikai lietotāja shēmā
+SQL> -- GENTYPES/GENTABLES => FALSE - netiek veidoti objektu tipi un tabulas (tie vajadzīgi tikai objektu-relāciju glabāšanai)
+SQL> -- OPTIONS => REGISTER_BINARYXML - shēma tiek reģistrēta binārajai XML glabāšanai
+SQL> begin
+  2    dbms_xmlschema.registerSchema(
+  3      schemaurl => 'produkts.xsd',
+  4      schemadoc => q'~<?xml version="1.0" encoding="UTF-8"?>
+  5  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  6    <xs:element name="produkts">
+  7      <xs:complexType>
+  8        <xs:sequence>
+  9          <xs:element name="nosaukums" type="xs:string"/>
+ 10          <xs:element name="kategorija" type="xs:string"/>
+ 11          <xs:element name="razotajs">
+ 12            <xs:complexType>
+ 13              <xs:simpleContent>
+ 14                <xs:extension base="xs:string">
+ 15                  <xs:attribute name="valsts" type="xs:string" use="required"/>
+ 16                </xs:extension>
+ 17              </xs:simpleContent>
+ 18            </xs:complexType>
+ 19          </xs:element>
+ 20          <xs:element name="cena">
+ 21            <xs:complexType>
+ 22              <xs:simpleContent>
+ 23                <xs:extension base="xs:decimal">
+ 24                  <xs:attribute name="valuta" type="xs:string" use="required"/>
+ 25                </xs:extension>
+ 26              </xs:simpleContent>
+ 27            </xs:complexType>
+ 28          </xs:element>
+ 29          <xs:element name="noliktava">
+ 30            <xs:complexType>
+ 31              <xs:sequence>
+ 32                <xs:element name="atlikums" maxOccurs="unbounded">
+ 33                  <xs:complexType>
+ 34                    <xs:simpleContent>
+ 35                      <xs:extension base="xs:integer">
+ 36                        <xs:attribute name="vieta" type="xs:string" use="required"/>
+ 37                      </xs:extension>
+ 38                    </xs:simpleContent>
+ 39                  </xs:complexType>
+ 40                </xs:element>
+ 41              </xs:sequence>
+ 42            </xs:complexType>
+ 43          </xs:element>
+ 44          <xs:element name="ipasibas">
+ 45            <xs:complexType>
+ 46              <xs:sequence>
+ 47                <xs:element name="ipasiba" minOccurs="0" maxOccurs="unbounded">
+ 48                  <xs:complexType>
+ 49                    <xs:simpleContent>
+ 50                      <xs:extension base="xs:string">
+ 51                        <xs:attribute name="nosaukums" type="xs:string" use="required"/>
+ 52                      </xs:extension>
+ 53                    </xs:simpleContent>
+ 54                  </xs:complexType>
+ 55                </xs:element>
+ 56              </xs:sequence>
+ 57            </xs:complexType>
+ 58          </xs:element>
+ 59        </xs:sequence>
+ 60        <xs:attribute name="kods" type="xs:string" use="required"/>
+ 61        <xs:attribute name="aktivs" type="xs:boolean" use="required"/>
+ 62      </xs:complexType>
+ 63    </xs:element>
+ 64  </xs:schema>
+ 65  ~',
+ 66      local     => true,
+ 67      gentypes  => false,
+ 68      gentables => false,
+ 69      options   => dbms_xmlschema.REGISTER_BINARYXML);
+ 70    dbms_xmlschema.registerSchema(
+ 71      schemaurl => 'pasutijums.xsd',
+ 72      schemadoc => q'~<?xml version="1.0" encoding="UTF-8"?>
+ 73  <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+ 74    <xs:element name="pasutijums">
+ 75      <xs:complexType>
+ 76        <xs:sequence>
+ 77          <xs:element name="datums" type="xs:date"/>
+ 78          <xs:element name="klients">
+ 79            <xs:complexType>
+ 80              <xs:sequence>
+ 81                <xs:element name="vards" type="xs:string"/>
+ 82                <xs:element name="uzvards" type="xs:string"/>
+ 83                <xs:element name="epasts" type="xs:string"/>
+ 84                <xs:element name="pilseta" type="xs:string"/>
+ 85              </xs:sequence>
+ 86              <xs:attribute name="id" type="xs:string" use="required"/>
+ 87            </xs:complexType>
+ 88          </xs:element>
+ 89          <xs:element name="piegade">
+ 90            <xs:complexType>
+ 91              <xs:sequence>
+ 92                <xs:element name="adrese" type="xs:string"/>
+ 93                <xs:element name="cena" type="xs:decimal"/>
+ 94              </xs:sequence>
+ 95              <xs:attribute name="veids" use="required">
+ 96                <xs:simpleType>
+ 97                  <xs:restriction base="xs:string">
+ 98                    <xs:enumeration value="kurjers"/>
+ 99                    <xs:enumeration value="pakomāts"/>
+100                    <xs:enumeration value="veikals"/>
+101                  </xs:restriction>
+102                </xs:simpleType>
+103              </xs:attribute>
+104            </xs:complexType>
+105          </xs:element>
+106          <xs:element name="rindas">
+107            <xs:complexType>
+108              <xs:sequence>
+109                <xs:element name="rinda" maxOccurs="unbounded">
+110                  <xs:complexType>
+111                    <xs:attribute name="produkts" type="xs:string" use="required"/>
+112                    <xs:attribute name="daudzums" type="xs:positiveInteger" use="required"/>
+113                    <xs:attribute name="cena" type="xs:decimal" use="required"/>
+114                  </xs:complexType>
+115                </xs:element>
+116              </xs:sequence>
+117            </xs:complexType>
+118          </xs:element>
+119          <xs:element name="summa" type="xs:decimal"/>
+120        </xs:sequence>
+121        <xs:attribute name="nr" type="xs:positiveInteger" use="required"/>
+122        <xs:attribute name="statuss" use="required">
+123          <xs:simpleType>
+124            <xs:restriction base="xs:string">
+125              <xs:enumeration value="jauns"/>
+126              <xs:enumeration value="apmaksāts"/>
+127              <xs:enumeration value="nosūtīts"/>
+128              <xs:enumeration value="piegādāts"/>
+129              <xs:enumeration value="atcelts"/>
+130            </xs:restriction>
+131          </xs:simpleType>
+132        </xs:attribute>
+133      </xs:complexType>
+134    </xs:element>
+135  </xs:schema>
+136  ~',
+137      local     => true,
+138      gentypes  => false,
+139      gentables => false,
+140      options   => dbms_xmlschema.REGISTER_BINARYXML);
+141  end;
+142  /
+
+PL/SQL procedure successfully completed.
+
+SQL> select schema_url, local, binary from user_xml_schemas;
+
+SCHEMA_URL
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LOC BIN
+--- ---
+produkts.xsd
+YES YES
+
+pasutijums.xsd
+YES YES
+
 
 SQL> Disconnected from Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
 Version 23.26.4.0.0
