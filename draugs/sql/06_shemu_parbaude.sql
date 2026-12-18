@@ -24,6 +24,6 @@ insert into PASUTIJUMI_JSON values (900004, 'tests',
   JSON(replace(replace(DATI.PASUTIJUMS_JSON(1), ',"datums":"2025-11-05"', ''),
                ',"piegade":', ',"datums":"2025-11-05","piegade":')));
 
-select ID, json_serialize(DOK returning varchar2(400)) dok from PASUTIJUMI_JSON where ID = 900004;
+select ID, json_serialize(DOK returning varchar2(4000)) dok from PASUTIJUMI_JSON where ID = 900004;
 rollback;
 select count(*) testa_rindas from PASUTIJUMI_JSON where ID > 900000;

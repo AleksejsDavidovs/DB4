@@ -9,7 +9,7 @@ column tabula format a20
 select t.table_name tabula,
        round(sum(s.bytes) / 1024) kopa_kb,
        round(sum(case when s.segment_type like 'LOB%' then s.bytes end) / 1024) lob_kb
-from user_tables t
+from (select table_name from user_tables union all select table_name from user_object_tables) t
 join user_segments s
   on s.segment_name = t.table_name
   or s.segment_name in (select l.segment_name from user_lobs l where l.table_name = t.table_name)
@@ -20,6 +20,8 @@ order by t.table_name;
 
 -- 3) Vidējais rindas garums pēc optimizētāja statistikas
 select table_name tabula, num_rows, avg_row_len
-from user_tables
+from (select table_name, num_rows, avg_row_len from user_tables
+      union all
+      select table_name, num_rows, avg_row_len from user_object_tables)
 where table_name in ('PRODUKTI_XML','PASUTIJUMI_XML','PRODUKTI_JSON','PASUTIJUMI_JSON')
 order by table_name;
