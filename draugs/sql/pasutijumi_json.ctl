@@ -1,0 +1,13 @@
+-- SQL*Loader vadības fails: pasūtījumu ievade tabulā PASUTIJUMI_JSON_SL (ieraksts: ID|dokuments)
+OPTIONS (ROWS=500, BINDSIZE=20000000, READSIZE=20000000, ERRORS=0)
+LOAD DATA
+CHARACTERSET AL32UTF8
+INFILE '/opt/oracle/dati/pasutijumi_json.dat'
+APPEND
+INTO TABLE PASUTIJUMI_JSON_SL
+FIELDS TERMINATED BY '|'
+(
+  ID      INTEGER EXTERNAL,
+  IEVADE  CONSTANT 'sqlldr',
+  DOK     CHAR(20000)
+)

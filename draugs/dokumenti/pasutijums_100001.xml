@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pasutijums nr="100001" statuss="piegādāts">
+  <datums>2025-11-05</datums>
+  <klients id="K0418">
+    <vards>Roberts</vards>
+    <uzvards>Vītols</uzvards>
+    <epasts>klients418@pasts.lv</epasts>
+    <pilseta>Rīga</pilseta>
+  </klients>
+  <piegade veids="veikals">
+    <adrese>Skolas iela 1, Rīga</adrese>
+    <cena>0.00</cena>
+  </piegade>
+  <rindas>
+    <rinda produkts="P0040" daudzums="4" cena="391.59"/>
+    <rinda produkts="P0059" daudzums="3" cena="308.20"/>
+    <rinda produkts="P0042" daudzums="1" cena="152.97"/>
+    <rinda produkts="P0263" daudzums="1" cena="185.96"/>
+    <rinda produkts="P0036" daudzums="2" cena="74.83"/>
+  </rindas>
+  <summa>2979.55</summa>
+</pasutijums>

@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "properties": {
+    "nr": {
+      "type": "integer"
+    },
+    "statuss": {
+      "type": "string",
+      "enum": [
+        "jauns",
+        "apmaksāts",
+        "nosūtīts",
+        "piegādāts",
+        "atcelts"
+      ]
+    },
+    "datums": {
+      "type": "string"
+    },
+    "klients": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "vards": {
+          "type": "string"
+        },
+        "uzvards": {
+          "type": "string"
+        },
+        "epasts": {
+          "type": "string"
+        },
+        "pilseta": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "epasts",
+        "id",
+        "pilseta",
+        "uzvards",
+        "vards"
+      ]
+    },
+    "piegade": {
+      "type": "object",
+      "properties": {
+        "veids": {
+          "type": "string",
+          "enum": [
+            "kurjers",
+            "pakomāts",
+            "veikals"
+          ]
+        },
+        "adrese": {
+          "type": "string"
+        },
+        "cena": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "adrese",
+        "cena",
+        "veids"
+      ]
+    },
+    "rindas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "produkts": {
+            "type": "string"
+          },
+          "daudzums": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cena": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "cena",
+          "daudzums",
+          "produkts"
+        ]
+      },
+      "minItems": 1
+    },
+    "summa": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "datums",
+    "klients",
+    "nr",
+    "piegade",
+    "rindas",
+    "statuss",
+    "summa"
+  ]
+}

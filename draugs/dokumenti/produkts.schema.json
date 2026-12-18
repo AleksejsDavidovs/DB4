@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "properties": {
+    "kods": {
+      "type": "string"
+    },
+    "aktivs": {
+      "type": "boolean"
+    },
+    "nosaukums": {
+      "type": "string"
+    },
+    "kategorija": {
+      "type": "string"
+    },
+    "razotajs": {
+      "type": "object",
+      "properties": {
+        "nosaukums": {
+          "type": "string"
+        },
+        "valsts": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "nosaukums",
+        "valsts"
+      ]
+    },
+    "cena": {
+      "type": "object",
+      "properties": {
+        "summa": {
+          "type": "number"
+        },
+        "valuta": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summa",
+        "valuta"
+      ]
+    },
+    "noliktava": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "vieta": {
+            "type": "string"
+          },
+          "atlikums": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "atlikums",
+          "vieta"
+        ]
+      },
+      "minItems": 1
+    },
+    "ipasibas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nosaukums": {
+            "type": "string"
+          },
+          "vertiba": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "nosaukums",
+          "vertiba"
+        ]
+      }
+    }
+  },
+  "required": [
+    "aktivs",
+    "cena",
+    "ipasibas",
+    "kategorija",
+    "kods",
+    "noliktava",
+    "nosaukums",
+    "razotajs"
+  ]
+}

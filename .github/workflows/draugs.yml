@@ -1,0 +1,44 @@
+name: Drauga darba skripti (Oracle Free + SQL*Loader)
+
+on:
+  push:
+    branches: [ 'claude/**' ]
+    paths: [ 'draugs/sql/**', 'draugs/dokumenti/**', 'draugs/run.sh', 'draugs/kopsavilkums.py', '.github/workflows/draugs.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rīki
+        run: |
+          sudo apt-get install -y libxml2-utils bc > /dev/null
+          pip install jsonschema > /dev/null
+      - name: Start Oracle Database Free
+        run: |
+          mkdir -p draugs/work draugs/rezultati
+          chmod 777 draugs/work draugs/rezultati
+          docker run -d --name ora2 -p 1521:1521 \
+            -e ORACLE_PASSWORD=Sys_Parole1 -e APP_USER=DRAUGS -e APP_USER_PASSWORD=Draugs_Parole1 \
+            -v "$PWD/draugs/work:/opt/oracle/dati" -v "$PWD/draugs/rezultati:/opt/oracle/rezultati" \
+            gvenzl/oracle-free:23
+          for i in $(seq 1 120); do
+            if docker logs ora2 2>&1 | grep -q "DATABASE IS READY TO USE"; then echo ready; break; fi
+            sleep 5
+          done
+          docker logs ora2 2>&1 | tail -3
+      - name: Run scripts
+        run: bash draugs/run.sh
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f draugs/rezultati
+          git commit -m "Drauga darba Oracle rezultāti (run ${{ github.run_number }})" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

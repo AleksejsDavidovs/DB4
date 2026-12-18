@@ -1,0 +1,34 @@
+{
+  "kods": "P0007",
+  "aktivs": true,
+  "nosaukums": "Nordtek Austiņas K943",
+  "kategorija": "Elektronika",
+  "razotajs": {
+    "nosaukums": "Nordtek",
+    "valsts": "LV"
+  },
+  "cena": {
+    "summa": 160.32,
+    "valuta": "EUR"
+  },
+  "noliktava": [
+    {
+      "vieta": "Rīga",
+      "atlikums": 21
+    },
+    {
+      "vieta": "Liepāja",
+      "atlikums": 10
+    }
+  ],
+  "ipasibas": [
+    {
+      "nosaukums": "Krāsa",
+      "vertiba": "zaļa"
+    },
+    {
+      "nosaukums": "Garantija",
+      "vertiba": "12 mēn."
+    }
+  ]
+}
