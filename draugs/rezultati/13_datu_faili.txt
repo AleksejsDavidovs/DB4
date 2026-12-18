@@ -1,5 +1,5 @@
    5000 work/pasutijumi_xml.dat
    5000 work/pasutijumi_json.dat
   10000 total
--rw-r--r-- 1 54321 54321 2137759 Dec 18 11:54 work/pasutijumi_json.dat
--rw-r--r-- 1 54321 54321 2597767 Dec 18 11:54 work/pasutijumi_xml.dat
+-rw-r--r-- 1 54321 54321 2137759 Dec 18 11:57 work/pasutijumi_json.dat
+-rw-r--r-- 1 54321 54321 2597767 Dec 18 11:57 work/pasutijumi_xml.dat

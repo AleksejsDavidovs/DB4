@@ -1,10 +1,10 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:54:04 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:56:55 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:53:59 +00:00
+Last Successful login time: Fri Dec 18 2026 11:56:51 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
@@ -80,13 +80,16 @@ SQL> insert into PASUTIJUMI_JSON values (900004, 'tests',
 1 row created.
 
 SQL> 
-SQL> select ID, json_serialize(DOK returning varchar2(400)) dok from PASUTIJUMI_JSON where ID = 900004;
-select ID, json_serialize(DOK returning varchar2(400)) dok from PASUTIJUMI_JSON where ID = 900004
-                                                                *
-ERROR at line 1:
-ORA-40478: output value too large (maximum: 400)
-JZN-00018: XDK-00018
-Help: https://docs.oracle.com/error-help/db/ora-40478/
+SQL> select ID, json_serialize(DOK returning varchar2(4000)) dok from PASUTIJUMI_JSON where ID = 900004;
+
+        ID
+----------
+DOK
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    900004
+{"nr":100001,"statuss":"piegādāts","klients":{"id":"K0418","vards":"Roberts","uzvards":"Vītols","epasts":"klients418@pasts.lv","pilseta":"Rīga"},"datums":"2025-11-05","piegade":{"veids":"veikals","adrese":"Skolas iela 1, Rīga","cena":0},"rindas":[{"p
+rodukts":"P0040","daudzums":4,"cena":391.59},{"produkts":"P0059","daudzums":3,"cena":308.2},{"produkts":"P0042","daudzums":1,"cena":152.97},{"produkts":"P0263","daudzums":1,"cena":185.96},{"produkts":"P0036","daudzums":2,"cena":74.83}],"summa":2979.5
+5}
 
 
 SQL> rollback;

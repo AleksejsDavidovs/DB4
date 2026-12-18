@@ -1,2 +1,2 @@
-sqlldr pasutijumi_xml: 3.879273560 s
-sqlldr pasutijumi_json: .602796151 s
+sqlldr pasutijumi_xml: 2.737828756 s
+sqlldr pasutijumi_json: .301775829 s

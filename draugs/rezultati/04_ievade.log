@@ -1,10 +1,10 @@
 
-SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:53:51 2026
+SQL*Plus: Release 23.26.4.0.0 - Production on Fri Dec 18 11:56:45 2026
 Version 23.26.4.0.0
 
 Copyright (c) 1982, 2026, Oracle.  All rights reserved.
 
-Last Successful login time: Fri Dec 18 2026 11:53:50 +00:00
+Last Successful login time: Fri Dec 18 2026 11:56:45 +00:00
 
 Connected to:
 Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
@@ -72,12 +72,12 @@ SQL> declare
  56    dbms_output.put_line('#;PASUTIJUMI_JSON;teksts;5000;' || MS(t0));
  57  end;
  58  /
-#;PRODUKTI_XML;blob;300;203
+#;PRODUKTI_XML;blob;300;305
 #;PRODUKTI_JSON;blob;300;17
-#;GEN_XML;-;5000;1359
-#;GEN_JSON;-;5000;1185
-#;PASUTIJUMI_XML;teksts;5000;3413
-#;PASUTIJUMI_JSON;teksts;5000;1641
+#;GEN_XML;-;5000;930
+#;GEN_JSON;-;5000;963
+#;PASUTIJUMI_XML;teksts;5000;2199
+#;PASUTIJUMI_JSON;teksts;5000;1175
 
 PL/SQL procedure successfully completed.
 
