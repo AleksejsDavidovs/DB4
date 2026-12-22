@@ -1,5 +1,5 @@
 <mxfile host="127.0.0.1">
-  <diagram id="jfI5rbFA2YTytKRTNA0s" name="Uzņemšanas process">
+  <diagram id="_uBm9V9anh6oMs_YtFYd" name="Uzņemšanas process">
     <mxGraphModel dx="6838" dy="4888" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="6730" pageHeight="1490" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -232,7 +232,7 @@
         <mxCell id="T12" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=businessRule;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt datus un atlasīt kandidātus" vertex="1">
           <mxGeometry height="76" width="130" x="2345" y="42" as="geometry" />
         </mxCell>
-        <mxCell id="D13" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Nolasītās&lt;br&gt;atzīmes, uzņemšanas&lt;br&gt;noteikumi" vertex="1">
+        <mxCell id="D13" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Nolasītās atzīmes,&lt;br&gt;uzņemšanas&lt;br&gt;noteikumi" vertex="1">
           <mxGeometry height="50" width="36" x="2392" y="165" as="geometry" />
         </mxCell>
         <mxCell id="G3" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Kandidāts&lt;br&gt;atbilst?" vertex="1">
@@ -736,10 +736,10 @@
         <mxCell id="e65" edge="1" parent="1" source="D13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=8;labelBackgroundColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=1 3;endArrow=openThin;endFill=0;endSize=8;startArrow=none;strokeWidth=1.3;" target="T12" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e66" edge="1" parent="1" source="T12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=8;labelBackgroundColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;exitX=0.8846;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=1 3;endArrow=openThin;endFill=0;endSize=8;startArrow=none;strokeWidth=1.3;" target="Dst" value="">
+        <mxCell id="e66" edge="1" parent="1" source="T12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=8;labelBackgroundColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;exitX=0.9385;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;dashPattern=1 3;endArrow=openThin;endFill=0;endSize=8;startArrow=none;strokeWidth=1.3;" target="Dst" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2530" y="938" />
+              <mxPoint x="2537" y="938" />
             </Array>
           </mxGeometry>
         </mxCell>
