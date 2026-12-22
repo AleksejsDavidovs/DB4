@@ -1,5 +1,5 @@
 <mxfile host="127.0.0.1">
-  <diagram id="_uBm9V9anh6oMs_YtFYd" name="Uzņemšanas process">
+  <diagram id="i7VA2irCGxD5Q2oU7Ame" name="Uzņemšanas process">
     <mxGraphModel dx="6838" dy="4888" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="6730" pageHeight="1490" math="0" shadow="0">
       <root>
         <mxCell id="0" />
@@ -40,13 +40,13 @@
         <mxCell id="A0" parent="APP" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=standard;symbol=message;fillColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Uzņemšana&lt;br&gt;izsludināta" vertex="1">
           <mxGeometry height="36" width="36" x="707" y="115" as="geometry" />
         </mxCell>
-        <mxCell id="A1" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Samaksāt pieteikuma maksu" vertex="1">
+        <mxCell id="A1" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Samaksāt pieteikuma maksu" vertex="1">
           <mxGeometry height="76" width="130" x="790" y="95" as="geometry" />
         </mxCell>
         <mxCell id="Ma1" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="945" y="108" as="geometry" />
         </mxCell>
-        <mxCell id="A2" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iesniegt pieteikumu" vertex="1">
+        <mxCell id="A2" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iesniegt pieteikumu" vertex="1">
           <mxGeometry height="76" width="130" x="1020" y="95" as="geometry" />
         </mxCell>
         <mxCell id="Ea" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=catching;symbol=multiple;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
@@ -79,7 +79,7 @@
         <mxCell id="Ma3" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="3220" y="108" as="geometry" />
         </mxCell>
-        <mxCell id="A3" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Parakstīt studiju līgumu" vertex="1">
+        <mxCell id="A3" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Parakstīt studiju līgumu" vertex="1">
           <mxGeometry height="76" width="130" x="3295" y="95" as="geometry" />
         </mxCell>
         <mxCell id="Eg" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=catching;symbol=multiple;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
@@ -94,7 +94,7 @@
         <mxCell id="Ma4" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="3905" y="108" as="geometry" />
         </mxCell>
-        <mxCell id="A4" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Samaksāt studiju maksu" vertex="1">
+        <mxCell id="A4" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Samaksāt studiju maksu" vertex="1">
           <mxGeometry height="76" width="130" x="3980" y="95" as="geometry" />
         </mxCell>
         <mxCell id="Eh" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=catching;symbol=multiple;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
@@ -118,7 +118,7 @@
         <mxCell id="Ma2" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="5240" y="108" as="geometry" />
         </mxCell>
-        <mxCell id="A5" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Augšupielādēt portreta fotoattēlu" vertex="1">
+        <mxCell id="A5" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Augšupielādēt portreta fotoattēlu" vertex="1">
           <mxGeometry height="76" width="130" x="5315" y="95" as="geometry" />
         </mxCell>
         <mxCell id="Ed" parent="APP" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=catching;symbol=multiple;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
@@ -133,7 +133,7 @@
         <mxCell id="Ec9" parent="APP" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=catching;symbol=message;fillColor=#FFFFFF;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Mobilā karte&lt;br&gt;saņemta" vertex="1">
           <mxGeometry height="36" width="36" x="6262" y="115" as="geometry" />
         </mxCell>
-        <mxCell id="A6" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=receive;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Saņemt studenta apliecību" vertex="1">
+        <mxCell id="A6" parent="APP" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Saņemt studenta apliecību" vertex="1">
           <mxGeometry height="76" width="130" x="6425" y="95" as="geometry" />
         </mxCell>
         <mxCell id="Z4" parent="APP" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=end;symbol=general;fillColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontFamily=Helvetica;" value="Apliecība&lt;br&gt;saņemta" vertex="1">
@@ -151,13 +151,13 @@
         <mxCell id="D1" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Programmas, kvotas,&lt;br&gt;noteikumi, termiņi,&lt;br&gt;studiju maksa" vertex="1">
           <mxGeometry height="50" width="36" x="177" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T2" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Validēt uzņemšanas iestatījumus" vertex="1">
+        <mxCell id="T2" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Validēt uzņemšanas iestatījumus" vertex="1">
           <mxGeometry height="76" width="130" x="295" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D2" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Apstiprinātie&lt;br&gt;iestatījumi" vertex="1">
           <mxGeometry height="50" width="36" x="427" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T3" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Publicēt uzņemšanas portālu" vertex="1">
+        <mxCell id="T3" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Publicēt uzņemšanas portālu" vertex="1">
           <mxGeometry height="76" width="130" x="465" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D3" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Portāla&lt;br&gt;lapas" vertex="1">
@@ -166,7 +166,7 @@
         <mxCell id="DL" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Pieprasījumu&lt;br&gt;žurnāls" vertex="1">
           <mxGeometry height="50" width="36" x="512" y="275" as="geometry" />
         </mxCell>
-        <mxCell id="T4" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Ieplānot un nosūtīt e‑pasta un SMS paziņojumus" vertex="1">
+        <mxCell id="T4" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Ieplānot un nosūtīt e‑pasta un SMS paziņojumus" vertex="1">
           <mxGeometry height="76" width="130" x="630" y="42" as="geometry" />
         </mxCell>
         <mxCell id="N4" parent="IS" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;right=0;fillColor=none;align=left;verticalAlign=middle;spacingLeft=5;fontSize=11;fontFamily=Helvetica;" value="Saņem arī: sabiedrība, mārketinga komanda" vertex="1">
@@ -178,25 +178,25 @@
         <mxCell id="E1" parent="IS" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=catching;symbol=message;fillColor=#FFFFFF;labelPosition=right;verticalLabelPosition=top;verticalAlign=bottom;align=left;spacingBottom=22;spacingLeft=2;fontSize=12;fontFamily=Helvetica;" value="Pieteikums&lt;br&gt;saņemts" vertex="1">
           <mxGeometry height="36" width="36" x="1037" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="T5" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt veidlapas pilnīgumu" vertex="1">
+        <mxCell id="T5" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt veidlapas pilnīgumu" vertex="1">
           <mxGeometry height="76" width="130" x="1110" y="42" as="geometry" />
         </mxCell>
         <mxCell id="G2" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Veidlapa&lt;br&gt;pilnīga?" vertex="1">
           <mxGeometry height="50" width="50" x="1270" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T8" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt pieteikuma labojumus" vertex="1">
+        <mxCell id="T8" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt pieteikuma labojumus" vertex="1">
           <mxGeometry height="76" width="130" x="1230" y="262" as="geometry" />
         </mxCell>
-        <mxCell id="T6" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Nolasīt atzīmes ar OCR" vertex="1">
+        <mxCell id="T6" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Nolasīt atzīmes ar OCR" vertex="1">
           <mxGeometry height="76" width="130" x="1360" y="42" as="geometry" />
         </mxCell>
-        <mxCell id="T7" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Verificēt pieteikuma maksājumu" vertex="1">
+        <mxCell id="T7" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Verificēt pieteikuma maksājumu" vertex="1">
           <mxGeometry height="76" width="130" x="1530" y="42" as="geometry" />
         </mxCell>
-        <mxCell id="T9" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot profilu, piešķirt ID un sagatavot e-kvīti" vertex="1">
+        <mxCell id="T9" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot profilu, piešķirt ID un sagatavot e-kvīti" vertex="1">
           <mxGeometry height="76" width="130" x="1700" y="42" as="geometry" />
         </mxCell>
-        <mxCell id="T10" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Nosūtīt pieteikuma apstiprinājumu" vertex="1">
+        <mxCell id="T10" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Nosūtīt pieteikuma apstiprinājumu" vertex="1">
           <mxGeometry height="76" width="130" x="1870" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D5" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Pieteikuma&lt;br&gt;dati" vertex="1">
@@ -220,7 +220,7 @@
         <mxCell id="P1" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=parallel;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="2025" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T11" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iegūt oficiālos izglītības datus" vertex="1">
+        <mxCell id="T11" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iegūt oficiālos izglītības datus" vertex="1">
           <mxGeometry height="76" width="130" x="2105" y="42" as="geometry" />
         </mxCell>
         <mxCell id="P2" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=parallel;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
@@ -229,7 +229,7 @@
         <mxCell id="D11" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Oficiālie&lt;br&gt;izglītības dati" vertex="1">
           <mxGeometry height="50" width="36" x="2222" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T12" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=businessRule;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt datus un atlasīt kandidātus" vertex="1">
+        <mxCell id="T12" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt datus un atlasīt kandidātus" vertex="1">
           <mxGeometry height="76" width="130" x="2345" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D13" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Nolasītās atzīmes,&lt;br&gt;uzņemšanas&lt;br&gt;noteikumi" vertex="1">
@@ -238,7 +238,7 @@
         <mxCell id="G3" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Kandidāts&lt;br&gt;atbilst?" vertex="1">
           <mxGeometry height="50" width="50" x="2505" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T14" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Aprēķināt konkursa punktus un atjaunināt statusu" vertex="1">
+        <mxCell id="T14" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Aprēķināt konkursa punktus un atjaunināt statusu" vertex="1">
           <mxGeometry height="76" width="130" x="2595" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D14" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Ranžētais&lt;br&gt;saraksts" vertex="1">
@@ -256,13 +256,13 @@
         <mxCell id="M3" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="2765" y="275" as="geometry" />
         </mxCell>
-        <mxCell id="T16" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Paziņot par atteikumu vai gaidīšanas sarakstu" vertex="1">
+        <mxCell id="T16" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Paziņot par atteikumu vai gaidīšanas sarakstu" vertex="1">
           <mxGeometry height="76" width="130" x="2845" y="262" as="geometry" />
         </mxCell>
         <mxCell id="Z1" parent="IS" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=end;symbol=general;fillColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontFamily=Helvetica;" value="Nav uzņemts vai&lt;br&gt;gaida sarakstā" vertex="1">
           <mxGeometry height="36" width="36" x="3027" y="282" as="geometry" />
         </mxCell>
-        <mxCell id="T17" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Sagatavot un nosūtīt piedāvājumu un studiju līgumu" vertex="1">
+        <mxCell id="T17" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Sagatavot un nosūtīt piedāvājumu un studiju līgumu" vertex="1">
           <mxGeometry height="76" width="130" x="3060" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D17" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Piedāvājums un&lt;br&gt;studiju līgums" vertex="1">
@@ -277,7 +277,7 @@
         <mxCell id="D18" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Parakstīts&lt;br&gt;līgums" vertex="1">
           <mxGeometry height="50" width="36" x="3412" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T19" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt elektronisko parakstu" vertex="1">
+        <mxCell id="T19" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt elektronisko parakstu" vertex="1">
           <mxGeometry height="76" width="130" x="3490" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D19r" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Pārbaudes&lt;br&gt;rezultāts" vertex="1">
@@ -286,10 +286,10 @@
         <mxCell id="GS" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Paraksts&lt;br&gt;derīgs?" vertex="1">
           <mxGeometry height="50" width="50" x="3655" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T19b" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt atkārtotu parakstīšanu" vertex="1">
+        <mxCell id="T19b" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt atkārtotu parakstīšanu" vertex="1">
           <mxGeometry height="76" width="130" x="3615" y="262" as="geometry" />
         </mxCell>
-        <mxCell id="TI" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Nosūtīt studiju maksas rēķinu" vertex="1">
+        <mxCell id="TI" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Nosūtīt studiju maksas rēķinu" vertex="1">
           <mxGeometry height="76" width="130" x="3750" y="42" as="geometry" />
         </mxCell>
         <mxCell id="DI" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Studiju maksas&lt;br&gt;rēķins" vertex="1">
@@ -304,7 +304,7 @@
         <mxCell id="D19" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Maksājuma&lt;br&gt;apstiprinājums" vertex="1">
           <mxGeometry height="50" width="36" x="4102" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T20" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Salīdzināt maksājumu ar virsgrāmatu" vertex="1">
+        <mxCell id="T20" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Salīdzināt maksājumu ar virsgrāmatu" vertex="1">
           <mxGeometry height="76" width="130" x="4180" y="42" as="geometry" />
         </mxCell>
         <mxCell id="DS" parent="IS" style="shape=datastore;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Finanšu&lt;br&gt;virsgrāmata" vertex="1">
@@ -316,10 +316,10 @@
         <mxCell id="GM" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Maksājums&lt;br&gt;apstiprināts?" vertex="1">
           <mxGeometry height="50" width="50" x="4345" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T20b" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt atkārtotu maksājumu" vertex="1">
+        <mxCell id="T20b" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt atkārtotu maksājumu" vertex="1">
           <mxGeometry height="76" width="130" x="4305" y="262" as="geometry" />
         </mxCell>
-        <mxCell id="T21" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Apstiprināt imatrikulāciju un informēt studentu" vertex="1">
+        <mxCell id="T21" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Apstiprināt imatrikulāciju un informēt studentu" vertex="1">
           <mxGeometry height="76" width="130" x="4435" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D21" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Studenta ieraksts,&lt;br&gt;apmaksāts rēķins" vertex="1">
@@ -328,7 +328,7 @@
         <mxCell id="N21" parent="IS" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;right=0;fillColor=none;align=left;verticalAlign=middle;spacingLeft=5;fontSize=11;fontFamily=Helvetica;" value="Saņem arī: lietvedība, finanšu departaments" vertex="1">
           <mxGeometry height="44" width="116" x="4452" y="268" as="geometry" />
         </mxCell>
-        <mxCell id="T22" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Piešķirt studenta apliecības numuru" vertex="1">
+        <mxCell id="T22" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Piešķirt studenta apliecības numuru" vertex="1">
           <mxGeometry height="76" width="130" x="4605" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D22a" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Fakultāšu&lt;br&gt;sadales noteikumi" vertex="1">
@@ -337,13 +337,13 @@
         <mxCell id="D22" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Studenta&lt;br&gt;numurs" vertex="1">
           <mxGeometry height="50" width="36" x="4737" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T23" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot e‑pasta, Wi‑Fi un LMS kontus" vertex="1">
+        <mxCell id="T23" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot e‑pasta, Wi‑Fi un LMS kontus" vertex="1">
           <mxGeometry height="76" width="130" x="4775" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D23" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Lietotāja konti,&lt;br&gt;SSO dati" vertex="1">
           <mxGeometry height="50" width="36" x="4907" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T24" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iestatīt atļaujas un nosūtīt piekļuves datus" vertex="1">
+        <mxCell id="T24" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iestatīt atļaujas un nosūtīt piekļuves datus" vertex="1">
           <mxGeometry height="76" width="130" x="4945" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D24a" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Piekļuves&lt;br&gt;politikas" vertex="1">
@@ -364,7 +364,7 @@
         <mxCell id="D25" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Portreta&lt;br&gt;fotoattēls" vertex="1">
           <mxGeometry height="50" width="36" x="5332" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T26" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt fotoattēla kvalitāti" vertex="1">
+        <mxCell id="T26" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pārbaudīt fotoattēla kvalitāti" vertex="1">
           <mxGeometry height="76" width="130" x="5405" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D26" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Pārbaudes&lt;br&gt;rezultāts" vertex="1">
@@ -373,13 +373,13 @@
         <mxCell id="G5" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=exclusive;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="Fotoattēls&lt;br&gt;derīgs?" vertex="1">
           <mxGeometry height="50" width="50" x="5570" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T27" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt jaunu fotoattēlu" vertex="1">
+        <mxCell id="T27" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Pieprasīt jaunu fotoattēlu" vertex="1">
           <mxGeometry height="76" width="130" x="5530" y="262" as="geometry" />
         </mxCell>
         <mxCell id="PJ" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=parallel;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="5685" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T29" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iekodēt studenta ID un atslēgas mikroshēmā" vertex="1">
+        <mxCell id="T29" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iekodēt studenta ID un atslēgas mikroshēmā" vertex="1">
           <mxGeometry height="76" width="130" x="5855" y="262" as="geometry" />
         </mxCell>
         <mxCell id="D29" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Studenta ID un&lt;br&gt;drošības atslēgas" vertex="1">
@@ -394,13 +394,13 @@
         <mxCell id="PE" parent="IS" style="shape=mxgraph.bpmn.gateway2;html=1;perimeter=rhombusPerimeter;outlineConnect=0;fillColor=#FFFFFF;outline=none;symbol=none;gwType=parallel;verticalLabelPosition=top;verticalAlign=bottom;align=center;fontSize=12;fontFamily=Helvetica;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="6110" y="55" as="geometry" />
         </mxCell>
-        <mxCell id="T28" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot mobilā maka karti un tās marķieri" vertex="1">
+        <mxCell id="T28" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot mobilā maka karti un tās marķieri" vertex="1">
           <mxGeometry height="76" width="130" x="5930" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D28" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Mobilā karte&lt;br&gt;un marķieris" vertex="1">
           <mxGeometry height="50" width="36" x="6027" y="165" as="geometry" />
         </mxCell>
-        <mxCell id="T31" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=send;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Aktivizēt atļaujas un nosūtīt mobilo karti" vertex="1">
+        <mxCell id="T31" parent="IS" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Aktivizēt atļaujas un nosūtīt mobilo karti" vertex="1">
           <mxGeometry height="76" width="130" x="6185" y="42" as="geometry" />
         </mxCell>
         <mxCell id="D31" parent="IS" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Durvju un&lt;br&gt;laboratoriju&lt;br&gt;atļaujas" vertex="1">
@@ -415,13 +415,13 @@
         <mxCell id="S0" parent="SL" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=standard;symbol=general;fillColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontFamily=Helvetica;" value="Sācies&lt;br&gt;uzņemšanas&lt;br&gt;periods" vertex="1">
           <mxGeometry height="36" width="36" x="57" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="T1" parent="SL" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iesniegt uzņemšanas iestatījumus" vertex="1">
+        <mxCell id="T1" parent="SL" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Iesniegt uzņemšanas iestatījumus" vertex="1">
           <mxGeometry height="76" width="130" x="130" y="22" as="geometry" />
         </mxCell>
         <mxCell id="FAC" parent="UNI" style="swimlane;html=1;horizontal=0;startSize=40;collapsible=0;whiteSpace=wrap;fontFamily=Helvetica;swimlaneFillColor=#ffffff;fillColor=#F5F5F5;strokeColor=#000000;fontSize=12;fontStyle=1;" value="Fakultātes vērtētājs" vertex="1">
           <mxGeometry height="105" width="6620" x="30" y="530" as="geometry" />
         </mxCell>
-        <mxCell id="F1" parent="FAC" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=user;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Ievadīt pārrunu un pārbaudījumu rezultātus" vertex="1">
+        <mxCell id="F1" parent="FAC" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Ievadīt pārrunu un pārbaudījumu rezultātus" vertex="1">
           <mxGeometry height="76" width="130" x="2105" y="14" as="geometry" />
         </mxCell>
         <mxCell id="DF" parent="FAC" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Rezultāti un&lt;br&gt;vērtēšanas formulas" vertex="1">
@@ -430,13 +430,13 @@
         <mxCell id="PRN" parent="UNI" style="swimlane;html=1;horizontal=0;startSize=40;collapsible=0;whiteSpace=wrap;fontFamily=Helvetica;swimlaneFillColor=#ffffff;fillColor=#F5F5F5;strokeColor=#000000;fontSize=12;fontStyle=1;" value="Viedkaršu printeris" vertex="1">
           <mxGeometry height="110" width="6620" x="30" y="635" as="geometry" />
         </mxCell>
-        <mxCell id="K0" parent="PRN" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot savienojumu ar informācijas sistēmu" vertex="1">
+        <mxCell id="K0" parent="PRN" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izveidot savienojumu ar informācijas sistēmu" vertex="1">
           <mxGeometry height="76" width="130" x="5405" y="17" as="geometry" />
         </mxCell>
         <mxCell id="DK0" parent="PRN" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Savienojuma&lt;br&gt;statuss" vertex="1">
           <mxGeometry height="50" width="36" x="5562" y="42" as="geometry" />
         </mxCell>
-        <mxCell id="K1" parent="PRN" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=service;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izdrukāt studenta apliecību" vertex="1">
+        <mxCell id="K1" parent="PRN" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izdrukāt studenta apliecību" vertex="1">
           <mxGeometry height="76" width="130" x="5965" y="17" as="geometry" />
         </mxCell>
         <mxCell id="CARD" parent="UNI" style="swimlane;html=1;horizontal=0;startSize=40;collapsible=0;whiteSpace=wrap;fontFamily=Helvetica;swimlaneFillColor=#ffffff;fillColor=#F5F5F5;strokeColor=#000000;fontSize=12;fontStyle=1;" value="Karšu izsniegšanas punkts" vertex="1">
@@ -445,7 +445,7 @@
         <mxCell id="DK" parent="CARD" style="shape=mxgraph.bpmn.data2;size=12;html=1;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fillColor=#FFFFFF;fontSize=11;fontFamily=Helvetica;" value="Studenta&lt;br&gt;apliecība" vertex="1">
           <mxGeometry height="50" width="36" x="6012" y="27" as="geometry" />
         </mxCell>
-        <mxCell id="C1" parent="CARD" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=manual;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izsniegt studenta apliecību" vertex="1">
+        <mxCell id="C1" parent="CARD" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;expand=0;collapsible=0;taskMarker=abstract;spacingLeft=4;spacingRight=4;spacingTop=12;fillColor=#FFFFFF;fontSize=12;fontFamily=Helvetica;" value="Izsniegt studenta apliecību" vertex="1">
           <mxGeometry height="76" width="130" x="6395" y="24" as="geometry" />
         </mxCell>
         <mxCell id="Z3" parent="CARD" style="shape=mxgraph.bpmn.event;html=1;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=end;symbol=general;fillColor=#FFFFFF;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontFamily=Helvetica;" value="Apliecība&lt;br&gt;izsniegta" vertex="1">
